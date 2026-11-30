@@ -1,3 +1,6 @@
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_CHARS_REGEX = /^\+?[0-9\s\-().]+$/;
+
 const contactValidator = (data) => {
   const { name, email, phone, service, message, turnstileToken } = data || {};
 
@@ -30,6 +33,22 @@ const contactValidator = (data) => {
     message.length > 3000
   ) {
     return "One or more fields are too long.";
+  }
+
+  // Check email format
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return "Please provide a valid email address.";
+  }
+
+  // Check phone format (allowed characters and 7–15 digits)
+  const trimmedPhone = phone.trim();
+  const phoneDigits = trimmedPhone.replace(/\D/g, "");
+  if (
+    !PHONE_CHARS_REGEX.test(trimmedPhone) ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15
+  ) {
+    return "Please provide a valid phone number.";
   }
 
   return null;
