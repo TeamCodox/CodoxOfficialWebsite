@@ -4,10 +4,12 @@ import cors from "cors";
 import { env } from "./config/env.js";
 import contactRoutes from "./routes/contact.routes.js";
 import errorHandler from "./middleware/errorHandler.js";
+import requestLogger from "./middleware/requestLogger.js";
 
 const app = express();
 
 // Global middleware
+app.use(requestLogger);
 app.use(express.json({ limit: "10kb" }));
 
 app.use(

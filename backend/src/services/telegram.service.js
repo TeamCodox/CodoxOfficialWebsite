@@ -1,7 +1,8 @@
 import { env } from "../config/env.js";
 import { URLS } from "../config/urls.js";
+import { logger } from "../utils/logger.js";
 
-const sendTelegramMessage = async (message) => {
+const sendTelegramMessage = async (message, requestId) => {
   const response = await fetch(URLS.telegram.sendMessage, {
     method: "POST",
     headers: {
@@ -17,7 +18,12 @@ const sendTelegramMessage = async (message) => {
   const data = await response.json();
 
   if (!response.ok || !data.ok) {
-    console.error("Telegram API error:", data);
+    logger.error("Telegram API error", {
+      requestId,
+      status: response.status,
+      errorCode: data.error_code,
+      description: data.description,
+    });
 
     throw new Error("Failed to send Telegram notification.");
   }

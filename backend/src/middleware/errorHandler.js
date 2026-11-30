@@ -1,7 +1,18 @@
-const errorHandler = (err, req, res, next) => {
-  console.error("Server Error:", err);
+import { logger } from "../utils/logger.js";
 
+const errorHandler = (err, req, res, next) => {
   const statusCode = err.status || err.statusCode || 500;
+
+  logger.error("Unhandled server error", {
+    requestId: req.id,
+    method: req.method,
+    path: req.originalUrl,
+    ip: req.ip,
+    statusCode,
+    errorName: err.name,
+    errorMessage: err.message,
+    stack: err.stack,
+  });
 
   let message = "Something went wrong.";
   if (statusCode === 413) {
