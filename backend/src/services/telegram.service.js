@@ -11,6 +11,7 @@ const sendTelegramMessage = async (message) => {
       chat_id: env.telegramChatId,
       text: message,
     }),
+    signal: AbortSignal.timeout(5000),
   });
 
   const data = await response.json();
