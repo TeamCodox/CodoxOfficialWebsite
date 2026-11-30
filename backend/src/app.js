@@ -13,6 +13,7 @@ app.use(express.json({ limit: "10kb" }));
 app.use(
   cors({
     origin: env.frontendUrl,
+    methods: ["POST"],
   })
 );
 
