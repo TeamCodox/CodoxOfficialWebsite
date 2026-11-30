@@ -1,13 +1,13 @@
 import contactValidator from "../validators/contact.validator.js";
 import sendTelegramMessage from "../services/telegram.service.js";
+import verifyTurnstileToken from "../services/turnstile.service.js";
 
 const submitContactForm = async (req, res, next) => {
   try {
-    const { name, email, phone, service, message } = req.body;
+    const { name, email, phone, service, message, turnstileToken } = req.body;
 
-    // Validate request
+    // Step 1: Validate all fields (including token presence check)
     const validationError = contactValidator(req.body);
-
     if (validationError) {
       return res.status(400).json({
         success: false,
@@ -15,7 +15,19 @@ const submitContactForm = async (req, res, next) => {
       });
     }
 
-    // Prepare Telegram message
+    // Step 2: Verify Turnstile token with Cloudflare's server
+    // Pass visitor IP for stricter validation (works behind proxies with trust proxy enabled)
+    const clientIp = req.ip;
+    const isHuman = await verifyTurnstileToken(turnstileToken, clientIp);
+
+    if (!isHuman) {
+      return res.status(403).json({
+        success: false,
+        message: "Security verification failed. Please try again.",
+      });
+    }
+
+    // Step 3: Prepare and send Telegram notification
     const telegramMessage = `
 🔔 NEW INQUIRY
 
@@ -29,7 +41,6 @@ const submitContactForm = async (req, res, next) => {
 ${message.trim()}
 `;
 
-    // Send Telegram notification
     await sendTelegramMessage(telegramMessage);
 
     return res.status(200).json({

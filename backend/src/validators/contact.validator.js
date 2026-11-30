@@ -1,5 +1,10 @@
 const contactValidator = (data) => {
-  const { name, email, phone, service, message } = data || {};
+  const { name, email, phone, service, message, turnstileToken } = data || {};
+
+  // Check Turnstile token is present (actual verification happens in controller)
+  if (typeof turnstileToken !== "string" || !turnstileToken.trim()) {
+    return "Security verification token is missing.";
+  }
 
   // Check required fields
   const requiredFields = {

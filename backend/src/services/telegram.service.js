@@ -1,9 +1,8 @@
 import { env } from "../config/env.js";
+import { URLS } from "../config/urls.js";
 
 const sendTelegramMessage = async (message) => {
-  const telegramUrl = `https://api.telegram.org/bot${env.telegramBotToken}/sendMessage`;
-
-  const response = await fetch(telegramUrl, {
+  const response = await fetch(URLS.telegram.sendMessage, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
