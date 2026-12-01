@@ -1,8 +1,101 @@
-import React from "react";
-import { SectionBadge } from "../ui";
+import React, { useCallback, useState } from "react";
+import { SectionBadge, TurnstileWidget } from "../ui";
 import { CONTACT_INFO, CONTACT_SOCIALS } from "../../constants/contact";
+import { SERVICES } from "../../constants/services";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5001";
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
+
+const INITIAL_FORM_STATE = {
+  name: "",
+  email: "",
+  phone: "",
+  service: SERVICES[0]?.title || "Web Development",
+  message: "",
+};
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState(INITIAL_FORM_STATE);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetTrigger, setTurnstileResetTrigger] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState({ type: "", message: "" });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleTurnstileVerify = useCallback((token) => {
+    setTurnstileToken(token);
+    setStatus((prev) => (prev.type === "error" ? { type: "", message: "" } : prev));
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
+
+  const handleTurnstileError = useCallback(() => {
+    setTurnstileToken("");
+    setStatus({
+      type: "error",
+      message: "Security verification failed to load. Please refresh and try again.",
+    });
+  }, []);
+
+  const resetTurnstile = () => {
+    setTurnstileToken("");
+    setTurnstileResetTrigger((prev) => prev + 1);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!turnstileToken) {
+      setStatus({
+        type: "error",
+        message: "Please complete the security verification before submitting.",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus({ type: "", message: "" });
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          turnstileToken,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to send inquiry. Please try again.");
+      }
+
+      setFormData(INITIAL_FORM_STATE);
+      setStatus({
+        type: "success",
+        message: data.message || "Inquiry submitted successfully!",
+      });
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: error.message || "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+      resetTurnstile();
+    }
+  };
   return (
     <section
       id="contact"
@@ -131,7 +224,7 @@ export default function ContactSection() {
 
         <div className="relative">
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
             className="relative rounded-3xl p-5 sm:p-8 md:p-10 lg:p-12 shadow-2xl space-y-6 sm:space-y-8 transition-all duration-500 bg-[#0a0a0a] border border-primary/20 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.8)]"
           >
             <div className="space-y-5 sm:space-y-6">
@@ -149,29 +242,86 @@ export default function ContactSection() {
                     type="text"
                     autoComplete="name"
                     required
+                    maxLength={100}
+                    value={formData.name}
+                    onChange={handleChange}
                     placeholder="Enter your name"
                     className="w-full min-h-[48px] bg-white/5 border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white placeholder:text-secondary/50 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
                   />
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="text-secondary/50 text-[10px] font-bold uppercase tracking-[0.3em] ml-1 block"
+                  >
+                    Email Address
+                  </label>
+                  <div className="relative group/input">
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      maxLength={254}
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="your@email.com"
+                      className="w-full min-h-[48px] bg-white/5 border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white placeholder:text-secondary/50 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-phone"
+                    className="text-secondary/50 text-[10px] font-bold uppercase tracking-[0.3em] ml-1 block"
+                  >
+                    Phone Number
+                  </label>
+                  <div className="relative group/input">
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      required
+                      maxLength={15}
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+1 555 123 4567"
+                      className="w-full min-h-[48px] bg-white/5 border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white placeholder:text-secondary/50 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="space-y-2">
                 <label
-                  htmlFor="contact-email"
+                  htmlFor="contact-service"
                   className="text-secondary/50 text-[10px] font-bold uppercase tracking-[0.3em] ml-1 block"
                 >
-                  Email Address
+                  Service
                 </label>
                 <div className="relative group/input">
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
+                  <select
+                    id="contact-service"
+                    name="service"
                     required
-                    placeholder="your@email.com"
-                    className="w-full min-h-[48px] bg-white/5 border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white placeholder:text-secondary/50 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
-                  />
+                    value={formData.service}
+                    onChange={handleChange}
+                    className="w-full min-h-[48px] bg-[#141414] border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
+                  >
+                    {SERVICES.map((item) => (
+                      <option key={item.slug} value={item.title}>
+                        {item.title}
+                      </option>
+                    ))}
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
               </div>
 
@@ -188,17 +338,44 @@ export default function ContactSection() {
                     name="message"
                     rows="4"
                     required
+                    maxLength={3000}
+                    value={formData.message}
+                    onChange={handleChange}
                     placeholder="How can we help you?"
                     className="w-full bg-white/5 border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white placeholder:text-secondary/50 focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
                   />
                 </div>
               </div>
+
+              <div className="pt-1">
+                <TurnstileWidget
+                  siteKey={TURNSTILE_SITE_KEY}
+                  onVerify={handleTurnstileVerify}
+                  onExpire={handleTurnstileExpire}
+                  onError={handleTurnstileError}
+                  resetTrigger={turnstileResetTrigger}
+                />
+              </div>
             </div>
+
+            {status.message && (
+              <div
+                role="alert"
+                className={`rounded-xl px-4 py-3 text-sm font-medium border ${
+                  status.type === "success"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : "bg-red-500/10 border-red-500/30 text-red-300"
+                }`}
+              >
+                {status.message}
+              </div>
+            )}
 
             <div className="space-y-4">
               <button
                 type="submit"
-                className="w-full py-4 rounded-full font-display-lg font-bold flex items-center justify-center gap-2 transition-all duration-300 bg-white text-surface hover:scale-105 hover:shadow-[0_0_25px_rgba(173,198,255,0.4)] relative z-10 group/submit"
+                disabled={isSubmitting}
+                className="w-full py-4 rounded-full font-display-lg font-bold flex items-center justify-center gap-2 transition-all duration-300 bg-white text-surface hover:scale-105 hover:shadow-[0_0_25px_rgba(173,198,255,0.4)] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 relative z-10 group/submit"
                 style={{
                   boxShadow:
                     "rgba(255, 255, 255, 0.4) 0px 1px 1px inset, rgba(0, 0, 0, 0.2) 0px -1px 1px inset, rgba(173, 198, 255, 0.15) 0px 4px 12px",
@@ -206,7 +383,7 @@ export default function ContactSection() {
                     "linear-gradient(rgb(226, 226, 226) 0%, rgb(198, 198, 199) 100%)",
                 }}
               >
-                Submit Request
+                {isSubmitting ? "Submitting..." : "Submit Request"}
                 <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover/submit:translate-x-1">
                   arrow_forward
                 </span>
