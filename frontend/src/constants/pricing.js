@@ -5,7 +5,7 @@ export const PRICING_PLANS = [
   {
     number: "01",
     currency: "₹",
-    price: "5,000",
+    price: "4,999",
     plus: true,
     period: "/ Project",
     title: "Beginner",
@@ -26,7 +26,7 @@ export const PRICING_PLANS = [
   {
     number: "02",
     currency: "₹",
-    price: "15,000",
+    price: "14,999",
     plus: false,
     period: "/ project",
     title: "Professional",

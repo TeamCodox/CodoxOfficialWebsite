@@ -23,7 +23,7 @@ export default function PricingSection() {
           titlePrefix="Plans built for"
           titleHighlight="your growth"
           subtitleEyebrow="Choose your level"
-          subtitleDescription="Simple, transparent plans for bringing the right AI capabilities to your business."
+          subtitleDescription="Simple, transparent plans, so you always know what you're paying for."
           titleSize="compact"
         />
 

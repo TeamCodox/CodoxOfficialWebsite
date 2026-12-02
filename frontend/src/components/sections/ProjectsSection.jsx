@@ -132,8 +132,8 @@ export default function ProjectsSection() {
       <div className="relative z-10 mx-auto max-w-container-max">
         <SectionHeader
           badge="selected work"
-          titlePrefix="Case Studies"
-          titleHighlight="& Projects"
+          titlePrefix="Our Work,"
+          titleHighlight="Up Close"
           subtitleEyebrow="Built, not promised"
           subtitleDescription="A closer look at digital products and brand experiences built to make a lasting impact."
         />
