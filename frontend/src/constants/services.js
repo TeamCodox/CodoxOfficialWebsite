@@ -19,7 +19,7 @@ export const SERVICES = [
     code: "// services.web()",
     title: "Web Development",
     description:
-      "Fast, accessible websites and web apps built to turn great ideas into lasting digital experiences.",
+      "Your website should work as hard as you do. We build ones that do.",
   },
   {
     slug: "mobile-development",
@@ -29,7 +29,7 @@ export const SERVICES = [
     code: "// services.mobile()",
     title: "Mobile Development",
     description:
-      "Intuitive iOS and Android apps that feel right at home in your customers' hands.",
+      "Your idea, in your customers' pockets. Smooth, fast apps that feel native on both platforms.",
   },
   {
     slug: "ui-ux-design",
@@ -39,7 +39,7 @@ export const SERVICES = [
     code: "// services.ui()",
     title: "UI/UX Design",
     description:
-      "Thoughtful, research-led interfaces that make every interaction clear, useful, and enjoyable.",
+      "Interfaces that feel easy on day one and still feel good on day one hundred.",
   },
   {
     slug: "admin-panel-development",
@@ -49,7 +49,7 @@ export const SERVICES = [
     code: "// services.backend()",
     title: "Admin Panel Dev",
     description:
-      "Powerful dashboards that bring your workflows, data, and day-to-day operations together.",
+      "Run your whole business from one screen, without waiting on a developer.",
   },
   {
     slug: "seo-services",
@@ -59,7 +59,7 @@ export const SERVICES = [
     code: "// services.seo()",
     title: "SEO Services",
     description:
-      "Technical SEO and content strategy to help the right people find you and choose you.",
+      "People already search for what you sell. We make sure they land on your site.",
   },
   {
     slug: "brand-identity",
