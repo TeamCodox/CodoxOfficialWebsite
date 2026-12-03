@@ -374,7 +374,7 @@ export default function HeroSection() {
                 className="text-on-surface font-medium text-[9.5px] sm:text-[11px] tracking-[0.07em] sm:tracking-[0.1em] uppercase leading-tight text-center"
                 style={{ fontFamily: "Poppins, sans-serif" }}
               >
-                Pioneering Next-Gen Digital Infrastructure
+                Designed for Growth. Built to Last.
               </span>
             </div>
           </div>
@@ -401,7 +401,7 @@ export default function HeroSection() {
             </div>
 
             <h1
-              className="font-display-lg font-bold text-[clamp(2.25rem,1.1rem+5vw,4.875rem)] text-on-surface tracking-tight mb-5 sm:mb-6"
+              className="font-display-lg font-bold text-[clamp(.25rem,1.1rem+5vw,4.675rem)] text-on-surface tracking-tight mb-5 sm:mb-6"
               style={{
                 textShadow: "rgba(0, 0, 0, 0.3) 0px 4px 12px",
                 fontFamily: "Poppins, sans-serif",
@@ -410,24 +410,24 @@ export default function HeroSection() {
                 textWrap: "balance",
               }}
             >
-              Building the next
-              <span className="relative inline-block">
-                <span
-                  className="italic font-medium text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-fixed-dim to-primary-container"
-                  style={{
-                    fontFamily: '"Playfair Display", serif',
-                    marginLeft: "0.16em",
-                    paddingRight: "0.1em",
-                    paddingBottom: "0.12em",
-                    display: "inline-block",
-                  }}
-                >
-                  generation
-                </span>
-                <span className="absolute left-0 w-full h-[2px] bg-gradient-to-r from-primary/0 via-primary/40 to-primary/0 bottom-1" />
-              </span>
+              We build what the next
               <span className="mt-1 sm:mt-1.5 block" style={{ letterSpacing: "-0.025em" }}>
-                of digital excellence
+                <span className="relative inline-block">
+                  <span
+                    className="italic font-medium text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-fixed-dim to-primary-container"
+                    style={{
+                      fontFamily: '"Playfair Display", serif',
+                      marginLeft: "0.16em",
+                      paddingRight: "0.1em",
+                      paddingBottom: "0.12em",
+                      display: "inline-block",
+                    }}
+                  >
+                    generation
+                  </span>
+                  <span className="absolute left-0 w-full h-[2px] bg-gradient-to-r from-primary/0 via-primary/40 to-primary/0 bottom-1" />
+                </span>
+                of users expects
               </span>
             </h1>
 
