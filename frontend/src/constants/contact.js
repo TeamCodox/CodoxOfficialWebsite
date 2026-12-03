@@ -4,12 +4,12 @@
 
 export const CONTACT_INFO = {
   badge: "say hello",
-  title: "Get in touch",
-  description: "Have questions or ready to transform your business with AI automation?",
+  title: "Let's Build Together",
+  description: "Got an idea, a question, or just a rough thought? Tell us, we'd love to hear it.",
   gridTitle: "Join the Grid",
-  gridDescription: "Sync with our digital ecosystem for the latest breakthroughs in AI innovation and decentralized engineering.",
+  gridDescription: "Follow along for our latest work and honest tips, or just drop us a message. We'd love to hear from you.",
   headquarters: {
-    label: "Headquarters",
+    label: "Based In",
     location: "Crosby Street, NY, US",
   },
 };
