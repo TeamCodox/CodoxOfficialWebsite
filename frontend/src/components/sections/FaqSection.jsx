@@ -23,7 +23,7 @@ export default function FaqSection() {
           titleHighlight="answers"
           titleSuffix="."
           subtitleEyebrow="No guesswork"
-          subtitleDescription="A little more clarity before you get started. And if something’s still on your mind, we’re just a message away."
+          subtitleDescription="Everything you need to know before you start, and we're just a message away for anything else."
         />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-6">
