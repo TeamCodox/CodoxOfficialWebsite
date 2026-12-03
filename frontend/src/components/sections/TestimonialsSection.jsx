@@ -49,7 +49,7 @@ export default function TestimonialsSection() {
         badge="CLIENT STORIES"
         titlePrefix="Voice of our"
         titleHighlight="Clients"
-        subtitleDescription="Hear from the visionary leaders and engineering teams we've partnered with to build the future of digital excellence."
+        subtitleDescription="Great work is nice, but a smooth process matters more. Hear it from the people we've worked with."
       />
 
       <div className="relative z-10 mx-auto max-w-container-max space-y-4">
