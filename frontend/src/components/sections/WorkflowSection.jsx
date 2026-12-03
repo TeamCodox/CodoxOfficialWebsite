@@ -34,7 +34,7 @@ export default function WorkflowSection() {
           titlePrefix="Our Strategic"
           titleHighlight="Workflow"
           subtitleEyebrow="From idea to impact"
-          subtitleDescription="Outcome-focused delivery with a clear, collaborative process designed to turn ambitious ideas into lasting results."
+          subtitleDescription="A stress-free process that gets your business online faster than you'd expect."
         />
 
         <div className="relative mt-12 md:mt-16">

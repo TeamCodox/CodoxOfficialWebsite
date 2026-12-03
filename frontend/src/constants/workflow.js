@@ -24,7 +24,7 @@ export const WORKFLOW = [
     code: "// workflow.design()",
     title: "Creative Design",
     description:
-      "We shape thoughtful experiences and polished visual systems that feel distinctive, clear, and easy to use.",
+      "We shape a look that earns trust at first glance, and you guide every choice.",
   },
   {
     number: "03",
@@ -32,7 +32,7 @@ export const WORKFLOW = [
     code: "// workflow.development()",
     title: "Agile Development",
     description:
-      "We build robust, scalable products with clean code, modern technology, and steady progress you can see.",
+      "Watch your screens turn into a real, working product, with updates along the way so you're never left guessing.",
   },
   {
     number: "04",
@@ -40,7 +40,7 @@ export const WORKFLOW = [
     code: "// workflow.testing()",
     title: "Quality Assurance",
     description:
-      "We test every detail for performance, accessibility, security, and a consistently excellent experience.",
+      "Customers decide in seconds. We make sure those seconds show your business at its absolute best.",
   },
   {
     number: "05",
@@ -48,6 +48,6 @@ export const WORKFLOW = [
     code: "// workflow.launch()",
     title: "Launch & Optimize",
     description:
-      "We deliver a smooth launch, measure real impact, and keep improving until your product performs at its best.",
+      "We don't hand over the keys and vanish. We're with you before, during, and after launch.",
   },
 ];
