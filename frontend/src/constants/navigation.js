@@ -5,7 +5,7 @@
 
 export const NAV_ITEMS = [
   { href: "#services", label: "Services" },
-  { href: "#projects", label: "Work" },
+  { href: "/portfolio", label: "Work" },
   { href: "#testimonials", label: "Clients" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
@@ -35,7 +35,7 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "#" },
-      { label: "Cookie Policy", href: "#" },
+      // { label: "Cookie Policy", href: "#" },
     ],
   },
 ];
