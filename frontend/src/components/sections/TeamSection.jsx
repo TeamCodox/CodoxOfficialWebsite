@@ -82,7 +82,7 @@ export default function TeamSection() {
 
       <div className="relative z-10 max-w-container-max mx-auto">
         <SectionHeader
-          badge="behind the scenes"
+          badge="meet the minds behind codox"
           titlePrefix="Meet Our"
           titleHighlight="Team Members"
           subtitleEyebrow="People behind the work"

@@ -28,17 +28,17 @@ export const TEAM_MEMBERS = [
       website: "#",
     },
   },
-  {
-    id: "julian-kross",
-    name: "Julian Kross",
-    role: "Lead Engineer",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCDe1S0qmUx2LFGuK1LlScilKTQElJuJX6Amv1BHe5oGD5SZKNkIXmolJMlu7wyZE_kahxexFVOajU9HuQmovzK2FNwwx4pttd5lco7e2g2udS7qzduTKUyXMuDhBuii50hesox62N408rDP7cO2B_RKsFFyAu0aM2AXdMUSMV2KcCScWs2u_7EN4jYzg-0V4-PhGDyBuyA_Qq4-_WlSJuJaa7yw8LA7bYmDTDfdTtzE56ovdmpiSziL3Jvt1R9PgZWMPaBk2_LxwB4YgI",
-    bio: "Architecture specialist focused on scalable decentralized infrastructure and high-performance engineering for the next generation of the web.",
-    socials: {
-      linkedin: "#",
-      github: "#",
-      website: "#",
-    },
-  },
+  // {
+  //   id: "julian-kross",
+  //   name: "Julian Kross",
+  //   role: "Lead Engineer",
+  //   image:
+  //     "https://lh3.googleusercontent.com/aida-public/AB6AXuCDe1S0qmUx2LFGuK1LlScilKTQElJuJX6Amv1BHe5oGD5SZKNkIXmolJMlu7wyZE_kahxexFVOajU9HuQmovzK2FNwwx4pttd5lco7e2g2udS7qzduTKUyXMuDhBuii50hesox62N408rDP7cO2B_RKsFFyAu0aM2AXdMUSMV2KcCScWs2u_7EN4jYzg-0V4-PhGDyBuyA_Qq4-_WlSJuJaa7yw8LA7bYmDTDfdTtzE56ovdmpiSziL3Jvt1R9PgZWMPaBk2_LxwB4YgI",
+  //   bio: "Architecture specialist focused on scalable decentralized infrastructure and high-performance engineering for the next generation of the web.",
+  //   socials: {
+  //     linkedin: "#",
+  //     github: "#",
+  //     website: "#",
+  //   },
+  // },
 ];
