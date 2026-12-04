@@ -6,6 +6,7 @@ import UrbanPlekImage from "../assets/projects/urbanplek.png";
 import KookiesFactoryImage from "../assets/projects/kookiesfactory.png";
 import MundadaPolychemImage from "../assets/projects/mundadapolychem.png";
 import LaddhaDevelopersImage from "../assets/projects/laddhadevelopers.png";
+import DhananjayEnterprisesImage from "../assets/projects/dhananjayenterprises.png";
 
 export const PROJECTS = [
   {
@@ -49,6 +50,19 @@ export const PROJECTS = [
   },
   {
     number: "04",
+    title: "Dhananjay Enterprises",
+    category: "Corporate Website",
+    code: "// SAFETY.PROTECT()",
+    image:
+      DhananjayEnterprisesImage,
+    imagePosition: "top center",
+    description:
+      "A website for a fire and life safety company, showcasing their services and experience to industrial and commercial clients.",
+    tags: ["Service Showcase", "Brand Trust", "Enquiry Form", "Mobile Friendly"],
+    link: "https://dhananjay-enterprises-fronten-git-31e3cb-ritiksingh30s-projects.vercel.app/",
+  },
+  {
+    number: "05",
     title: "Laddha Developers Landing Page",
     category: "Corporate Website",
     code: "// PROJECTS.BROWSE()",
