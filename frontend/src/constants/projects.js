@@ -1,53 +1,63 @@
 /**
- * Selected Case Studies and Portfolio Projects.
+ * Portfolio Projects.
  */
+
+import UrbanPlekImage from "../assets/projects/urbanplek.png";
+import KookiesFactoryImage from "../assets/projects/kookiesfactory.png";
+import MundadaPolychemImage from "../assets/projects/mundadapolychem.png";
+import LaddhaDevelopersImage from "../assets/projects/laddhadevelopers.png";
+
 export const PROJECTS = [
   {
     number: "01",
-    title: "rivvl.ai",
-    category: "Product Platform",
-    code: "// product.compare()",
+    title: "UrbanPlek",
+    category: "Real Estate Platform",
+    code: "// PROPERTY.SEARCH()",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAoiSOHZfhkusm27MFCmOTr1MDktDytooR8gm_6l5aL-yb1gpyQ983CX7DjLzcYSMUAez7BbOSRoSaZwr-x-9CppuW-7r9b4tm2m_-NssVm5lOgEIPytBvSWm3z5LzorPue_8HAVT8FtN-Kt7SjQTvSbXoON3MnGOWYz-IXtS7-GE5sKtw2AnJJsmzvk7QTUrDHyoTsBrfqq1opNVmj9QNSJBMZLn7d3r_UCcQsiMojT6r6NKw8ApvcusJvCFMVjLOFoKxzXingVSRLyPw",
+      UrbanPlekImage,
     imagePosition: "top center",
     description:
-      "An intelligent comparison platform helping buyers compare any vehicle or real estate side-by-side with comprehensive data reports.",
-    tags: ["Next.js", "Tailwind CSS v4", "Comparison Reports"],
+      "A property platform that helps people find their dream home in the Wine Capital, with a simple, smarter way to search.",
+    tags: ["Property Search", "Easy Browsing", "Home Listings", "Smart Search"],
+    link: "https://urban-plek.vercel.app/",
   },
   {
     number: "02",
-    title: "Pathway",
-    category: "Digital Experience",
-    code: "// experience.motion()",
+    title: "Kookies Factory",
+    category: "Product Platform",
+    code: "// STORE.ORDER()",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDooHpwcuLPwDrgjGGhqCdL7uxy_Y9M-5WdxOKZeLr46E51Au07i7z32NiH7bm3nKtsccWBrgCKZvULNi03srDRETYoEsS4HMZmw1D5JI0FrsJhKHrTfUt9RERukQ5dw9fmxAjK9AfDMKFPVmrzewj1t6TbSRCAjzZOK5Jbj83HUK-OqKZxWob_UqDc8RZQ5n6CJ3joYsNHTJnEOG3gWlXHs9-l2VBvdYrEbpHw1QI4hG4Bdr6iKFR6VNG3QJ-X0mJ-Yk61kanL2dAwOL0",
+      KookiesFactoryImage,
     imagePosition: "top center",
     description:
-      "An elegant, motion-heavy landing page showcasing a task tracking and productivity application with floating metallic 3D shapes.",
-    tags: ["Framer Motion", "Landing Page Design", "Tailwind"],
+      "An e-commerce platform where you can easily order premium, fresh-baked handcrafted cookies delivered straight to you.",
+    tags: ["Online Ordering", "Fast Checkout", "Smooth Shopping", "Easy Browsing"],
+    link: "https://kookiesfactory.vercel.app/",
   },
   {
     number: "03",
-    title: "Nebula DeFi Protocol",
-    category: "DeFi Protocol",
-    code: "// protocol.liquidity()",
+    title: "Mundada Polychem Website",
+    category: "Corporate Website",
+    code: "// BRAND.SHOWCASE()",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDNGTfIbZQlzfak4RCMvir1vN5a4xu0CLJdKYBVXJ6vKDxJxwHYcoxFD-l7bM3CapxDRGmpekY4IjY5_1baTjtxA8v8h8Mi85FVjqZKToo5hwqcn4ybBJW067kmbXesUaW9C6bk4UVcKwIYqfFhKAZXGBPnZCjT2t51Bhp8wlN_JQihaDxuK7DSKhmfKmfUKrVXqKZ1tEVF_XvjptUw5l81dCIj2w6PSD3d1fA4WLc6HWH1ehsbpi3d9zd5cUgwM7oCKQJSPG4Yek1jHm0",
+      MundadaPolychemImage,
     imagePosition: "top center",
     description:
-      "A revolutionary decentralized liquidity engine built for the next era of finance, featuring high-performance yield optimization and military-grade security.",
-    tags: ["Solidity", "Rust", "Zero Knowledge"],
+      "A website for an irrigation manufacturer, with a product catalog, farmer testimonials, and an investor section.",
+    tags: ["Product Catalog", "Brand Presence", "Investor Section", "Mobile Friendly"],
+    link: "https://mundadapolychem.com/",
   },
   {
     number: "04",
-    title: "Lumina Brand Identity",
-    category: "Brand Identity",
-    code: "// identity.visual()",
+    title: "Laddha Developers Landing Page",
+    category: "Corporate Website",
+    code: "// PROJECTS.BROWSE()",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCaT0Ahz7mV8QWrXBM5tjhL0wk6_IApFDXo29KmxMNhrm_gnC4Y2PtFtxAVN4-PZ-jVOetMcJ3dVGh5KT6rjlKHXrb9A3aCGowKumHSnv4wRHgJxN4l-zlXZzLMvhDE-ACINPPB1VNHcIm_OiERj6dxbtPD3NVQdbxWf4FeEl3R-nrJ2QXGjDFn-PbSVpIhYiljXNX8P4Lz3u_HjQlA1HzDNa4mi5vp-Pr0OPdgOcX6whILraM056toe8bFmRo9zVhUGvSskR3JVwmsNUo",
+      LaddhaDevelopersImage,
     imagePosition: "top center",
     description:
-      "Crafting a timeless visual language for a global leader in sustainable energy, blending high-fidelity design with strategic brand positioning.",
-    tags: ["Brand Strategy", "Visual Identity", "Design Systems"],
+      "A website for a real estate developer, showcasing their projects and making it easy for buyers to explore properties and get in touch.",
+    tags: ["Landing Page", "Mobile Friendly", "Brand Trust"],
+    link: "https://laddhadevelopers.com/",
   },
 ];

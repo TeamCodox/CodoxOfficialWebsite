@@ -42,7 +42,7 @@ export function ProjectCard({ project }) {
         />
 
         <div className="relative z-10 flex h-full flex-col">
-          <div className="relative mb-4 sm:mb-5 aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#050505]">
+          <div className="relative mb-4 sm:mb-5 aspect-video w-full shrink-0 overflow-hidden rounded-md border border-white/[0.08] bg-[#050505]">
             <img
               src={image}
               alt={title}
