@@ -6,7 +6,7 @@ import { PROJECTS } from "../../constants/projects";
 export { PROJECTS };
 
 export function ProjectCard({ project }) {
-  const { number, title, category, code, image, imagePosition, description, tags } =
+  const { number, title, category, code, image, imagePosition, description, tags, link } =
     project;
 
   return (
@@ -42,6 +42,8 @@ export function ProjectCard({ project }) {
         />
 
         <div className="relative z-10 flex h-full flex-col">
+          <a href={link} target="_blank" rel="noopener noreferrer">
+
           <div className="relative mb-4 sm:mb-5 aspect-video w-full shrink-0 overflow-hidden rounded-md border border-white/[0.08] bg-[#050505]">
             <img
               src={image}
@@ -54,7 +56,6 @@ export function ProjectCard({ project }) {
               }}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
-
             <span className="absolute right-2.5 top-2.5 sm:right-3.5 sm:top-3.5 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-white/10 bg-black/65 text-white backdrop-blur-xl transition-all duration-500 group-hover:border-primary/35 group-hover:bg-primary/15 group-hover:text-primary">
               <ArrowUpRight
                 aria-hidden="true"
@@ -64,6 +65,7 @@ export function ProjectCard({ project }) {
               />
             </span>
           </div>
+          </a>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <span className="font-mono italic text-[10px] sm:text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.3em] text-primary whitespace-nowrap">
