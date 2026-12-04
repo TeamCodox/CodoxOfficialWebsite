@@ -32,7 +32,7 @@ export const PROJECTS = [
     description:
       "An e-commerce platform where you can easily order premium, fresh-baked handcrafted cookies delivered straight to you.",
     tags: ["Online Ordering", "Fast Checkout", "Smooth Shopping", "Easy Browsing"],
-    link: "https://kookiesfactory.vercel.app/",
+    link: "https://kookies-factory.vercel.app/",
   },
   {
     number: "03",
