@@ -6,7 +6,7 @@ import { SERVICES } from "../../constants/services";
 export default function ServicesSection() {
   return (
     <section
-      className="relative overflow-hidden bg-[#000000] px-margin-mobile py-16 sm:py-20 md:px-margin-desktop md:py-28"
+      className="relative overflow-hidden bg-[#000000] px-margin-mobile py-14 sm:py-16 md:px-margin-desktop md:py-24"
       style={{ fontFamily: "Poppins, sans-serif" }}
       id="services"
     >
@@ -24,43 +24,43 @@ export default function ServicesSection() {
           subtitleDescription="From first sketch to final launch, we build polished digital products that move your business forward."
         />
 
-        <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-12 md:gap-6">
+        <div className="grid auto-rows-fr grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-10 lg:gap-5">
           {SERVICES.map(({ slug, number, colSpan, icon: Icon, code, title, description }) => (
             <BentoCard key={number} colSpan={colSpan}>
               <WatermarkNumber number={number} />
 
               <div className="relative z-10 flex h-full flex-col">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary transition-all duration-500 group-hover:border-primary/30 group-hover:bg-primary/[0.14] group-hover:shadow-[0_0_24px_rgba(173,198,255,0.12)]">
+                <div className="flex items-center justify-between gap-2.5">
+                  <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/[0.08] text-primary transition-all duration-500 group-hover:border-primary/30 group-hover:bg-primary/[0.14] group-hover:shadow-[0_0_24px_rgba(173,198,255,0.12)]">
                     <Icon
                       aria-hidden="true"
-                      size={22}
+                      size={18}
                       strokeWidth={1.7}
                       className="transition-transform duration-500 group-hover:scale-110"
                     />
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-secondary/55">
+                  <span className="shrink-0 font-mono text-[10px] tracking-[0.1em] text-secondary/55">
                     {code}
                   </span>
                 </div>
 
-                <div className="mt-auto pt-8 sm:pt-10">
-                  <h3 className="mb-2.5 sm:mb-3 text-xl font-semibold tracking-tight text-white md:text-2xl">
+                <div className="mt-auto pt-5 sm:pt-6">
+                  <h3 className="mb-1.5 sm:mb-2 text-lg font-semibold tracking-tight text-white md:text-xl">
                     {title}
                   </h3>
-                  <p className="max-w-sm text-sm leading-6 sm:leading-7 text-secondary/75 md:text-[15px]">
+                  <p className="max-w-md text-[13px] leading-relaxed text-secondary/75 sm:text-sm">
                     {description}
                   </p>
                 </div>
 
                 <a
                   href={`/services/${slug}`}
-                  className="group/btn mt-5 sm:mt-6 inline-flex w-fit min-h-[36px] items-center gap-2 text-sm font-medium text-primary/90 transition-colors hover:text-white"
+                  className="group/btn mt-3.5 sm:mt-4 inline-flex w-fit min-h-[32px] items-center gap-1.5 text-xs sm:text-sm font-medium text-primary/90 transition-colors hover:text-white"
                 >
                   Learn More
                   <ArrowRight
                     aria-hidden="true"
-                    size={17}
+                    size={15}
                     strokeWidth={1.8}
                     className="transition-transform duration-300 group-hover/btn:translate-x-1"
                   />

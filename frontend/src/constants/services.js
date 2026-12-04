@@ -1,10 +1,13 @@
 import {
+  Bot,
   Code2,
   LayoutDashboard,
   PencilRuler,
   Search,
+  Server,
+  ShoppingCart,
   Smartphone,
-  Sparkles,
+  Wrench,
 } from "lucide-react";
 
 /**
@@ -14,7 +17,7 @@ export const SERVICES = [
   {
     slug: "web-development",
     number: "01",
-    colSpan: "lg:col-span-7",
+    colSpan: "md:col-span-2 lg:col-span-4",
     icon: Code2,
     code: "// services.web()",
     title: "Web Development",
@@ -24,7 +27,7 @@ export const SERVICES = [
   {
     slug: "mobile-development",
     number: "02",
-    colSpan: "lg:col-span-5",
+    colSpan: "lg:col-span-3",
     icon: Smartphone,
     code: "// services.mobile()",
     title: "Mobile Development",
@@ -34,7 +37,7 @@ export const SERVICES = [
   {
     slug: "ui-ux-design",
     number: "03",
-    colSpan: "lg:col-span-5",
+    colSpan: "lg:col-span-3",
     icon: PencilRuler,
     code: "// services.ui()",
     title: "UI/UX Design",
@@ -44,7 +47,7 @@ export const SERVICES = [
   {
     slug: "admin-panel-development",
     number: "04",
-    colSpan: "lg:col-span-7",
+    colSpan: "lg:col-span-3",
     icon: LayoutDashboard,
     code: "// services.backend()",
     title: "Admin Panel Dev",
@@ -54,7 +57,7 @@ export const SERVICES = [
   {
     slug: "seo-services",
     number: "05",
-    colSpan: "lg:col-span-6",
+    colSpan: "lg:col-span-3",
     icon: Search,
     code: "// services.seo()",
     title: "SEO Services",
@@ -62,14 +65,44 @@ export const SERVICES = [
       "People already search for what you sell. We make sure they land on your site.",
   },
   {
-    slug: "brand-identity",
+    slug: "ai-automation",
     number: "06",
-    colSpan: "lg:col-span-6",
-    icon: Sparkles,
-    code: "// services.branding()",
-    title: "Brand Identity",
+    colSpan: "lg:col-span-4",
+    icon: Bot,
+    code: "// services.ai()",
+    title: "AI Automation",
     description:
-      "Crafting iconic visual languages that resonate across the evolving digital landscape.",
+      "Hand the repetitive work to smart workflows, so your team can spend its time on what actually grows the business.",
+  },
+  {
+    slug: "ecommerce-development",
+    number: "07",
+    colSpan: "lg:col-span-4",
+    icon: ShoppingCart,
+    code: "// services.ecommerce()",
+    title: "E-commerce Development",
+    description:
+      "Online stores that help businesses showcase and sell their products.",
+  },
+  {
+    slug: "backend-development-apis",
+    number: "08",
+    colSpan: "lg:col-span-3",
+    icon: Server,
+    code: "// services.api()",
+    title: "Backend & APIs",
+    description:
+      "Reliable backend systems and API integrations that connect your applications.",
+  },
+  {
+    slug: "website-maintenance",
+    number: "09",
+    colSpan: "lg:col-span-3",
+    icon: Wrench,
+    code: "// services.maintain()",
+    title: "Website Maintenance",
+    description:
+      "Updates, fixes, and monitoring, so your site stays fast, secure, and online.",
   },
 ];
 
@@ -82,7 +115,10 @@ export const SERVICE_STACK_KEYS = {
   "ui-ux-design": "uiUxDesign",
   "admin-panel-development": "adminPanelDev",
   "seo-services": "seoServices",
-  "brand-identity": "brandIdentity",
+  "ai-automation": "aiAutomation",
+  "ecommerce-development": "ecommerceDevelopment",
+  "backend-development-apis": "backendApis",
+  "website-maintenance": "websiteMaintenance",
 };
 
 /**
@@ -184,23 +220,80 @@ export const SERVICE_CONTENT = {
     copy3:
       "We organize pages around relevant topics, clear answers, and useful connections between your website content.",
   },
-  "brand-identity": {
-    title1: "Brand",
-    title2: "Identity",
+  "ai-automation": {
+    title1: "AI",
+    title2: "Automation",
     intro:
-      "We shape visual identity systems that help your business look consistent, feel recognizable, and communicate with purpose.",
-    eyebrow: "Visual Identity",
-    mainlabel: "Distinctive by Design",
-    main: "Brand Identity<br/>& Direction",
+      "We design practical AI workflows that take repetitive tasks off your team's plate and keep your operations moving.",
+    eyebrow: "Smart Workflows",
+    mainlabel: "Work Smarter",
+    main: "AI-Powered<br/>Business Automation",
     maincopy:
-      "We bring together visual direction, typography, color, and practical brand rules to create a recognizable identity your team can use consistently.",
-    label2: "Brand Direction",
-    title2b: "Find Your<br/>Point of View",
+      "We build automations and AI assistants that handle routine work such as data entry, follow-ups, and reporting, so your team can focus on higher-value tasks.",
+    label2: "Process Automation",
+    title2b: "Less Manual<br/>Work",
     copy2:
-      "We clarify your audience, positioning, and personality to guide the identity in a meaningful direction.",
-    label3: "Visual System",
-    title3: "Consistent<br/>Recognition",
+      "We map your existing workflows and automate the repetitive steps, connecting the tools you already use into one smooth process.",
+    label3: "Intelligent Assistants",
+    title3: "Smarter<br/>Decisions",
     copy3:
-      "Logo, color, typography, and graphic elements work together as one flexible visual language across touchpoints.",
+      "Custom AI tools that read, summarize, and respond to your business data help your team find answers and act faster.",
+  },
+  "ecommerce-development": {
+    title1: "E-commerce",
+    title2: "Development",
+    intro:
+      "We build online stores that help businesses showcase and sell their products with a smooth, trustworthy buying experience.",
+    eyebrow: "Online Stores",
+    mainlabel: "Built to Sell",
+    main: "E-commerce Stores<br/>That Convert",
+    maincopy:
+      "We create fast, easy-to-manage online stores with clear product pages, simple checkout flows, and the features you need to grow your sales.",
+    label2: "Shopping Experience",
+    title2b: "Effortless<br/>Checkout",
+    copy2:
+      "Clean product browsing, intuitive carts, and a frictionless checkout help visitors turn into confident customers.",
+    label3: "Store Management",
+    title3: "Easy to<br/>Manage",
+    copy3:
+      "Manage products, orders, inventory, and payments from one place, with integrations that keep your store running smoothly.",
+  },
+  "backend-development-apis": {
+    title1: "Backend",
+    title2: "& APIs",
+    intro:
+      "We build reliable backend systems and API integrations that connect your applications and keep your data flowing.",
+    eyebrow: "Server Infrastructure",
+    mainlabel: "Solid Foundations",
+    main: "Reliable Backend<br/>Systems & APIs",
+    maincopy:
+      "We design secure, well-structured backends and APIs that power your web and mobile apps with dependable performance.",
+    label2: "API Integrations",
+    title2b: "Connected<br/>Systems",
+    copy2:
+      "We connect your product with payment gateways, CRMs, third-party services, and internal tools so everything works together.",
+    label3: "Security & Scale",
+    title3: "Secure &<br/>Scalable",
+    copy3:
+      "Authentication, data protection, and thoughtful architecture keep your systems safe today and ready to grow tomorrow.",
+  },
+  "website-maintenance": {
+    title1: "Website",
+    title2: "Maintenance",
+    intro:
+      "We keep your website secure, up to date, and running smoothly so you can focus on your business.",
+    eyebrow: "Ongoing Support",
+    mainlabel: "Always Running",
+    main: "Website Care<br/>& Support",
+    maincopy:
+      "We handle updates, bug fixes, backups, and performance checks so your website stays fast, secure, and available for your customers.",
+    label2: "Updates & Security",
+    title2b: "Stay Secure<br/>& Updated",
+    copy2:
+      "Regular updates, security monitoring, and backups protect your site from issues before they affect your visitors.",
+    label3: "Ongoing Improvements",
+    title3: "Continuous<br/>Support",
+    copy3:
+      "Content changes, small feature additions, and quick fixes are handled promptly, so your site never falls behind.",
   },
 };

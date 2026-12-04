@@ -25,6 +25,10 @@ const SERVICES = [
   { key: "uiUxDesign" },
   { key: "adminPanelDev" },
   { key: "seoServices" },
+  { key: "aiAutomation" },
+  { key: "ecommerceDevelopment" },
+  { key: "backendApis" },
+  { key: "websiteMaintenance" },
   { key: "brandIdentity" },
 ];
 
