@@ -8,9 +8,9 @@ export const PRICING_PLANS = [
     price: "4,999",
     plus: true,
     period: "/ Project",
-    title: "Beginner",
+    title: "Starter",
     description:
-      "Perfect for small businesses and startups looking to explore AI capabilities.",
+      "Everything you need to cover your basic requirements without unnecessary extras.",
     featuresLabel: "Core Features",
     features: [
       "Basic Predictive Analytics",
@@ -29,9 +29,9 @@ export const PRICING_PLANS = [
     price: "14,999",
     plus: false,
     period: "/ project",
-    title: "Professional",
+    title: "Pro",
     description:
-      "Ideal for growing businesses that need more advanced tools to enhance productivity.",
+      "An advanced solution for those who need more features, flexibility, and capabilities.",
     featuresLabel: "Advanced Features",
     features: [
       "Advanced Predictive Analytics",
@@ -52,7 +52,7 @@ export const PRICING_PLANS = [
     period: "/ bespoke",
     title: "Enterprise",
     description:
-      "Designed for enterprises requiring comprehensive AI solutions.",
+      "A tailored approach for businesses with unique needs and complex requirements.",
     featuresLabel: "Full Suite",
     features: [
       "Comprehensive Analytics",
