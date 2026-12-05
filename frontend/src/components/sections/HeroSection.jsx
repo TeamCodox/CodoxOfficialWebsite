@@ -453,16 +453,9 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto">
-              {HERO_ACTIONS.map((action) => (
-                <a
-                  href={action.href}
-                  onClick={(event) => handleHeroActionClick(event, action)}
-                  className={action.className}
-                  style={action.style}
-                  key={action.label}
-                >
-                  {action.label}
-                  {action.icon === "rocket" ? (
+              {HERO_ACTIONS.map((action) => {
+                const iconEl =
+                  action.icon === "rocket" ? (
                     <svg
                       width="18"
                       height="18"
@@ -481,9 +474,35 @@ export default function HeroSection() {
                     </svg>
                   ) : (
                     <span className="material-symbols-outlined text-[18px]">event</span>
-                  )}
-                </a>
-              ))}
+                  );
+
+                if (action.actionType === "calendly") {
+                  return (
+                    <button
+                      type="button"
+                      onClick={(event) => handleHeroActionClick(event, action)}
+                      className={action.className}
+                      style={action.style}
+                      key={action.label}
+                    >
+                      {action.label}
+                      {iconEl}
+                    </button>
+                  );
+                }
+
+                return (
+                  <a
+                    href={action.href}
+                    className={action.className}
+                    style={action.style}
+                    key={action.label}
+                  >
+                    {action.label}
+                    {iconEl}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

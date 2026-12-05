@@ -15,13 +15,26 @@ function lockBackgroundScroll() {
 
   const html = document.documentElement;
   const body = document.body;
+  const scrollY = window.scrollY;
+
   const prevHtmlOverflow = html.style.overflow;
-  const prevBodyOverflow = body.style.overflow;
   const prevHtmlOverscroll = html.style.overscrollBehavior;
+  const prevHtmlScrollBehavior = html.style.scrollBehavior;
+  const prevBodyPosition = body.style.position;
+  const prevBodyTop = body.style.top;
+  const prevBodyLeft = body.style.left;
+  const prevBodyRight = body.style.right;
+  const prevBodyWidth = body.style.width;
+  const prevBodyOverflow = body.style.overflow;
 
   html.style.overflow = "hidden";
-  body.style.overflow = "hidden";
   html.style.overscrollBehavior = "none";
+  body.style.position = "fixed";
+  body.style.top = `-${scrollY}px`;
+  body.style.left = "0";
+  body.style.right = "0";
+  body.style.width = "100%";
+  body.style.overflow = "hidden";
 
   let sawOverlay = Boolean(document.querySelector(".calendly-overlay"));
   let cleanedUp = false;
@@ -31,9 +44,20 @@ function lockBackgroundScroll() {
     cleanedUp = true;
     observer.disconnect();
     clearTimeout(safetyTimer);
+
     html.style.overflow = prevHtmlOverflow;
-    body.style.overflow = prevBodyOverflow;
     html.style.overscrollBehavior = prevHtmlOverscroll;
+    html.style.scrollBehavior = "auto";
+    body.style.position = prevBodyPosition;
+    body.style.top = prevBodyTop;
+    body.style.left = prevBodyLeft;
+    body.style.right = prevBodyRight;
+    body.style.width = prevBodyWidth;
+    body.style.overflow = prevBodyOverflow;
+
+    window.scrollTo(0, scrollY);
+    html.style.scrollBehavior = prevHtmlScrollBehavior;
+
     if (stopScrollLock === unlock) {
       stopScrollLock = null;
     }
@@ -61,13 +85,24 @@ function lockBackgroundScroll() {
 }
 
 function ensureCalendlyStyles() {
-  if (document.getElementById(CALENDLY_STYLE_ID)) return;
+  const existing = document.getElementById(CALENDLY_STYLE_ID);
+  if (existing) {
+    if (existing.sheet) return Promise.resolve();
+    return new Promise((resolve) => {
+      existing.addEventListener("load", resolve, { once: true });
+      existing.addEventListener("error", resolve, { once: true });
+    });
+  }
 
-  const link = document.createElement("link");
-  link.id = CALENDLY_STYLE_ID;
-  link.rel = "stylesheet";
-  link.href = CALENDLY_STYLE_HREF;
-  document.head.appendChild(link);
+  return new Promise((resolve) => {
+    const link = document.createElement("link");
+    link.id = CALENDLY_STYLE_ID;
+    link.rel = "stylesheet";
+    link.href = CALENDLY_STYLE_HREF;
+    link.onload = resolve;
+    link.onerror = resolve;
+    document.head.appendChild(link);
+  });
 }
 
 function loadCalendlyScript() {
@@ -78,8 +113,6 @@ function loadCalendlyScript() {
   if (calendlyLoadPromise) {
     return calendlyLoadPromise;
   }
-
-  ensureCalendlyStyles();
 
   calendlyLoadPromise = new Promise((resolve, reject) => {
     const existingScript = document.getElementById(CALENDLY_SCRIPT_ID);
@@ -114,7 +147,10 @@ export async function openCalendlyPopup(url) {
   if (!url) return false;
 
   try {
-    const calendly = await loadCalendlyScript();
+    const [, calendly] = await Promise.all([
+      ensureCalendlyStyles(),
+      loadCalendlyScript(),
+    ]);
     if (calendly?.initPopupWidget) {
       lockBackgroundScroll();
       calendly.initPopupWidget({ url });
