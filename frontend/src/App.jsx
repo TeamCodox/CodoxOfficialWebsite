@@ -11,7 +11,7 @@ import FaqSection from "./components/sections/FaqSection";
 import ContactSection from "./components/sections/ContactSection";
 import SiteFooter from "./components/sections/SiteFooter";
 import PortfolioPage from "./pages/PortfolioPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import LegalPage from "./pages/LegalPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import LoadingBar from "./components/ui/LoadingBar";
 import { LoadingProvider } from "./context/LoadingContext";
@@ -65,7 +65,11 @@ export default function App() {
 
   const renderContent = () => {
     if (normalizedPath === "/privacy-policy") {
-      return <PrivacyPolicyPage />;
+      return <LegalPage docKey="privacy" />;
+    }
+
+    if (normalizedPath === "/terms-of-service") {
+      return <LegalPage docKey="terms" />;
     }
 
     if (normalizedPath === "/portfolio") {

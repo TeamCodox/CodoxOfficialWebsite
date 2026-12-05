@@ -31,25 +31,22 @@ export default function SiteFooter() {
               Architecting the next generation of decentralized digital infrastructure.
             </p>
 
-            <div className="flex gap-5">
-              {FOOTER_SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  aria-label={social.name}
-                  className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary hover:text-primary hover:border-primary/40 transition-all duration-300"
-                >
-                  {social.type === "svg" ? (
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path d={social.path} />
-                    </svg>
-                  ) : (
-                    <span className="material-symbols-outlined text-[24px]">
-                      {social.iconName}
-                    </span>
-                  )}
-                </a>
-              ))}
+            <div className="flex flex-wrap gap-4 sm:gap-5">
+              {FOOTER_SOCIAL_LINKS.map(({ name, href, icon: Icon }) => {
+                const isExternal = href.startsWith("http");
+                return (
+                  <a
+                    key={name}
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    aria-label={name}
+                    className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary hover:text-primary hover:border-primary/40 transition-all duration-300"
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

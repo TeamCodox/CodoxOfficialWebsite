@@ -372,7 +372,10 @@ export default function ContactSection() {
 
               <p className="text-center text-secondary/60 text-[12px] font-body-md">
                 By submitting, you agree to our{" "}
-                <a href="#" className="underline hover:text-primary transition-colors">
+                <a
+                  href="/terms-of-service"
+                  className="underline hover:text-primary transition-colors"
+                >
                   Terms of Service
                 </a>{" "}
                 and{" "}
