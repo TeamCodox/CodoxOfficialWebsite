@@ -93,3 +93,30 @@ export const PRICING_PLANS = [
     examplesHref: "#projects",
   },
 ];
+
+/**
+ * Plan comparison data. `values` follow the order of PRICING_PLANS
+ * (Starter, Pro, Enterprise). true = included, false = not included, string = shown as text.
+ */
+export const COMPARISON_ROWS = [
+  { feature: "Number of Website Pages", values: ["1-3", "Up to 8", "Custom"] },
+  { feature: "Additional Page", values: ["Paid", "Paid", "As quoted"] },
+  { feature: "Custom UI / UX Design", values: ["Basic", "Custom", "Fully Custom"] },
+  { feature: "Mobile & Tablet Responsiveness", values: [true, true, true] },
+  { feature: "Contact Form Integration", values: [true, true, true] },
+  { feature: "WhatsApp Integration", values: [true, true, true] },
+  { feature: "Advanced Forms", values: [false, true, true] },
+  { feature: "E-commerce Development", values: [false, "Basic", true] },
+  { feature: "Content Management System (CMS)", values: [false, "Limited", true] },
+  { feature: "Analytics Integration", values: [false, "Basic", true] },
+  { feature: "SEO Setup", values: [true, true, true] },
+  { feature: "Google Search Console Setup", values: [false, true, true] },
+  { feature: "API Integration", values: [false, "Add-on", true] },
+  { feature: "Payment Gateway Integration", values: [false, "Add-on", true] },
+  { feature: "Custom Functionality", values: [false, "Limited", true] },
+  { feature: "Custom API Development", values: [false, "Limited", true] },
+  { feature: "Custom Backend Development", values: [false, "Limited", true] },
+  { feature: "AI Chatbot with Custom Knowledge Base", values: [false, "Add-on", true] },
+  { feature: "AI API Integration", values: [false, "Add-on", true] },
+  { feature: "Dedicated Technical Support", values: [false, false, true] },
+];
