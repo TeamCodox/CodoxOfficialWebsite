@@ -5,6 +5,10 @@ const CALENDLY_SCRIPT_SRC =
 const CALENDLY_STYLE_HREF =
   "https://assets.calendly.com/assets/external/widget.css";
 
+export const DEFAULT_CALENDLY_URL = "https://calendly.com/codoxofficial/30min";
+export const CALENDLY_URL =
+  import.meta.env.VITE_CALENDLY_URL?.trim() || DEFAULT_CALENDLY_URL;
+
 let calendlyLoadPromise = null;
 let stopScrollLock = null;
 
@@ -126,5 +130,21 @@ export async function openCalendlyPopup(url) {
   }
 
   window.open(url, "_blank", "noopener,noreferrer");
+  return true;
+}
+
+/**
+ * Shared click handler for booking links/buttons.
+ * Opens the Calendly popup when VITE_CALENDLY_URL is configured; otherwise allows
+ * the fallback anchor href (e.g. #contact) to proceed.
+ */
+export function handleCalendlyClick(event, url = CALENDLY_URL) {
+  if (!url) {
+    console.warn("VITE_CALENDLY_URL is not configured; falling back to contact section.");
+    return false;
+  }
+
+  event?.preventDefault?.();
+  openCalendlyPopup(url);
   return true;
 }

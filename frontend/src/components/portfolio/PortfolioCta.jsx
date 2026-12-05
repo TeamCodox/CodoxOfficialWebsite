@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { Magnetic } from "../ui";
+import { CALENDLY_URL } from "../../lib/calendly";
 
 export default function PortfolioCta({
   onStartProject,
@@ -246,8 +247,10 @@ export default function PortfolioCta({
                 </Magnetic>
 
                 <Magnetic>
-                  <button
-                    type="button"
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={onScheduleDemo}
                     className="group/btn2 relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 sm:px-8 py-3.5 sm:py-4 font-bold text-on-surface backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:shadow-[0_4px_20px_-12px_rgba(255,255,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.96]"
                     style={{ fontFamily: "Poppins, sans-serif" }}
@@ -263,7 +266,7 @@ export default function PortfolioCta({
                       calendar_today
                     </span>
                     <span className="relative">Schedule a Demo</span>
-                  </button>
+                  </a>
                 </Magnetic>
               </div>
 

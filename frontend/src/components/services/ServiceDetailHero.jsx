@@ -3,6 +3,7 @@ import Header from "../common/Header";
 import Marquee from "../common/Marquee";
 import { CalendarDays, Rocket } from "lucide-react";
 import { useLoading } from "../../context/LoadingContext";
+import { CALENDLY_URL } from "../../lib/calendly";
 
 /* Resize-handle positions: 4 corners + 4 edge midpoints (relative to the selection box) */
 const HANDLES = [
@@ -231,7 +232,9 @@ export default function ServiceDetailHero({ service, isLoading: propLoading }) {
             </a>
             <a
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0e0e0e] px-5 py-2.5 text-sm font-bold text-on-surface shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.28)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              href="/#contact"
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
               <CalendarDays

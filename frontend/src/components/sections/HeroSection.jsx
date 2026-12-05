@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Header from "../common/Header";
 import heroBackground from "../../assets/hero.png";
-import { openCalendlyPopup } from "../../lib/calendly";
+import { CALENDLY_URL } from "../../lib/calendly";
 import {
   CORNER_POSITIONS,
   FRAME_EDGES,
@@ -117,19 +117,6 @@ function CursorMark({ fill, stroke }) {
 
 export default function HeroSection() {
   const frameRef = useRef(null);
-  const calendlyUrl = import.meta.env.VITE_CALENDLY_URL || "";
-
-  const handleHeroActionClick = (event, action) => {
-    if (action.actionType !== "calendly") return;
-
-    if (!calendlyUrl) {
-      console.warn("VITE_CALENDLY_URL is not configured; falling back to #contact.");
-      return;
-    }
-
-    event.preventDefault();
-    openCalendlyPopup(calendlyUrl);
-  };
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -321,7 +308,7 @@ export default function HeroSection() {
           className="relative mx-auto w-full px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-14 lg:px-16 lg:py-16"
         >
           <svg
-            className="absolute inset-0 w-full h-full overflow-visible"
+            className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -372,7 +359,7 @@ export default function HeroSection() {
             </div>
           ))}
 
-          <div className="flex justify-center mb-5 sm:mb-6">
+          <div className="relative z-10 flex justify-center mb-5 sm:mb-6">
             <div
               className="inline-flex max-w-full items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 shadow-lg bg-surface-container/40 backdrop-blur-xl"
               style={{
@@ -393,7 +380,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="text-center mx-auto max-w-container-max">
+          <div className="relative z-10 text-center mx-auto max-w-container-max">
             <div className="absolute inset-0 pointer-events-none z-20 overflow-visible">
               {CURSOR_LABELS.map((item) => (
                 <div
@@ -453,37 +440,41 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto">
-              {HERO_ACTIONS.map((action) => (
-                <a
-                  href={action.href}
-                  onClick={(event) => handleHeroActionClick(event, action)}
-                  className={action.className}
-                  style={action.style}
-                  key={action.label}
-                >
-                  {action.label}
-                  {action.icon === "rocket" ? (
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="w-[18px] h-[18px] shrink-0"
-                    >
-                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                      <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
-                      <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
-                    </svg>
-                  ) : (
-                    <span className="material-symbols-outlined text-[18px]">event</span>
-                  )}
-                </a>
-              ))}
+              {HERO_ACTIONS.map((action) => {
+                const isCalendlyAction = action.actionType === "calendly";
+                return (
+                  <a
+                    href={isCalendlyAction ? CALENDLY_URL : action.href}
+                    target={isCalendlyAction ? "_blank" : undefined}
+                    rel={isCalendlyAction ? "noopener noreferrer" : undefined}
+                    className={action.className}
+                    style={action.style}
+                    key={action.label}
+                  >
+                    {action.label}
+                    {action.icon === "rocket" ? (
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="w-[18px] h-[18px] shrink-0"
+                      >
+                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                        <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
+                        <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
+                      </svg>
+                    ) : (
+                      <span className="material-symbols-outlined text-[18px]">event</span>
+                    )}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
