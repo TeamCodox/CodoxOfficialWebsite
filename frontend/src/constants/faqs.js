@@ -5,7 +5,7 @@ export const FAQS = [
   {
     question: "How much does a typical project cost?",
     answer:
-      "Project costs depend on scope and complexity. Our tailored solutions start from ₹5,000 for basic implementations, with bespoke quotes for larger projects. Tell us what you have in mind and we’ll put together a clear breakdown.",
+      "Project costs depend on scope and complexity. Our tailored solutions start from ₹4,999 for basic implementations, with bespoke quotes for larger projects. Tell us what you have in mind and we’ll put together a clear breakdown.",
   },
   {
     question: "Do you work with startups or only established companies?",
