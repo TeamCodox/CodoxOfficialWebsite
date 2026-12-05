@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Header from "../common/Header";
 import heroBackground from "../../assets/hero.png";
+import { openCalendlyPopup } from "../../lib/calendly";
 import {
   CORNER_POSITIONS,
   FRAME_EDGES,
@@ -116,6 +117,19 @@ function CursorMark({ fill, stroke }) {
 
 export default function HeroSection() {
   const frameRef = useRef(null);
+  const calendlyUrl = import.meta.env.VITE_CALENDLY_URL || "";
+
+  const handleHeroActionClick = (event, action) => {
+    if (action.actionType !== "calendly") return;
+
+    if (!calendlyUrl) {
+      console.warn("VITE_CALENDLY_URL is not configured; falling back to #contact.");
+      return;
+    }
+
+    event.preventDefault();
+    openCalendlyPopup(calendlyUrl);
+  };
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -442,6 +456,7 @@ export default function HeroSection() {
               {HERO_ACTIONS.map((action) => (
                 <a
                   href={action.href}
+                  onClick={(event) => handleHeroActionClick(event, action)}
                   className={action.className}
                   style={action.style}
                   key={action.label}
