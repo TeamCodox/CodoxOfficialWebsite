@@ -141,7 +141,7 @@ export default function ProjectsSection() {
         />
 
         <div className="relative z-10 grid auto-rows-fr grid-cols-1 gap-5 text-left md:grid-cols-2 md:gap-6">
-          {PROJECTS.map((project) => (
+          {PROJECTS.slice(0, 4).map((project) => (
             <ProjectCard key={project.number} project={project} />
           ))}
         </div>

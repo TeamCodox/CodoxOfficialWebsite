@@ -7,6 +7,7 @@ import KookiesFactoryImage from "../assets/projects/kookiesfactory.png";
 import MundadaPolychemImage from "../assets/projects/mundadapolychem.png";
 import LaddhaDevelopersImage from "../assets/projects/laddhadevelopers.png";
 import DhananjayEnterprisesImage from "../assets/projects/dhananjayenterprises.png";
+import YashKalantriImage from "../assets/projects/yashkalantri.png";
 
 export const PROJECTS = [
   {
@@ -74,4 +75,16 @@ export const PROJECTS = [
     tags: ["Landing Page", "Mobile Friendly", "Brand Trust"],
     link: "https://laddhadevelopers.com/",
   },
+  {
+    number: "06",
+    title: "CA Yash Kalantri Portfolio",
+    category: "Professional Portfolio",
+    code: "// ACCOUNTS.MANAGE()",
+    image: YashKalantriImage,
+    imagePosition: "top center",
+    description:
+      "A portfolio website for a Chartered Accountant and Managing Partner, presenting global bookkeeping for the US, UK and Australia, statutory audit, taxation, and debt syndication services.",
+    tags: ["Personal Branding", "Service Showcase", "Global Accounting", "Mobile Friendly"],
+    link: "https://yash-kalantri.netlify.app/",
+  }
 ];
