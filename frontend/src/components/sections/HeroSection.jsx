@@ -441,61 +441,17 @@ export default function HeroSection() {
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto">
               {HERO_ACTIONS.map((action) => {
-<<<<<<< HEAD
                 const isCalendlyAction = action.actionType === "calendly";
                 return (
                   <a
                     href={isCalendlyAction ? CALENDLY_URL : action.href}
                     target={isCalendlyAction ? "_blank" : undefined}
                     rel={isCalendlyAction ? "noopener noreferrer" : undefined}
-=======
-                const iconEl =
-                  action.icon === "rocket" ? (
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="w-[18px] h-[18px] shrink-0"
-                    >
-                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                      <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
-                      <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
-                    </svg>
-                  ) : (
-                    <span className="material-symbols-outlined text-[18px]">event</span>
-                  );
-
-                if (action.actionType === "calendly") {
-                  return (
-                    <button
-                      type="button"
-                      onClick={(event) => handleHeroActionClick(event, action)}
-                      className={action.className}
-                      style={action.style}
-                      key={action.label}
-                    >
-                      {action.label}
-                      {iconEl}
-                    </button>
-                  );
-                }
-
-                return (
-                  <a
-                    href={action.href}
->>>>>>> 16c4be6a941d407ea0b840b61af9cc46a79b3812
                     className={action.className}
                     style={action.style}
                     key={action.label}
                   >
                     {action.label}
-<<<<<<< HEAD
                     {action.icon === "rocket" ? (
                       <svg
                         width="18"
@@ -516,9 +472,6 @@ export default function HeroSection() {
                     ) : (
                       <span className="material-symbols-outlined text-[18px]">event</span>
                     )}
-=======
-                    {iconEl}
->>>>>>> 16c4be6a941d407ea0b840b61af9cc46a79b3812
                   </a>
                 );
               })}
