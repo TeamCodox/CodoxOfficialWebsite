@@ -7,9 +7,7 @@ function ComparisonValue({ value }) {
   if (value === true) {
     return (
       <>
-        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-          <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden="true" />
-        </span>
+        <Check className="inline h-4 w-4 text-emerald-400" strokeWidth={2.5} aria-hidden="true" />
         <span className="sr-only">Included</span>
       </>
     );
