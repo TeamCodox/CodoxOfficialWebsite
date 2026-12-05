@@ -189,10 +189,13 @@ dialog.pricing-modal-dialog[open] {
   display: flex;
   align-items: center;
   justify-content: center;
+  align-items: safe center;
+  justify-content: safe center;
 }
 
 /* ---------- Backdrop ---------- */
 dialog.pricing-modal-dialog::backdrop {
+  overflow: hidden;
   overscroll-behavior: contain;
   background:
     radial-gradient(90% 70% at 50% 38%, rgba(255, 255, 255, 0.04), transparent 65%),
@@ -232,7 +235,7 @@ dialog.pricing-modal-dialog[data-closing]::backdrop {
   position: relative;
   isolation: isolate;
   padding: 6px;
-  border-radius: 1.875rem;
+  border-radius: 1.5rem;
   background: linear-gradient(155deg, #27282c 0%, #161719 38%, #101112 70%, #1d1e21 100%);
   box-shadow:
     0 0 0 1px rgb(var(--accent) / var(--ring)),
@@ -306,7 +309,7 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 .pricing-modal-core {
   position: relative;
   z-index: 1;
-  border-radius: calc(1.875rem - 6px);
+  border-radius: calc(1.5rem - 6px);
   background:
     radial-gradient(130% 60% at 0% 0%, rgb(var(--accent) / 0.04), transparent 60%),
     radial-gradient(90% 50% at 100% 100%, rgb(var(--accent) / 0.02), transparent 70%),
@@ -411,16 +414,32 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
   mask-image: radial-gradient(110% 80% at 100% 0%, #000 0%, transparent 70%);
 }
 
+@media (min-width: 640px) {
+  .pricing-modal-card {
+    border-radius: 1.875rem;
+  }
+  .pricing-modal-core {
+    border-radius: calc(1.875rem - 6px);
+  }
+}
+
 /* Price plate — engraved into the panel */
 .pricing-modal-plate {
-  border-radius: 1.1rem;
-  padding: 0.95rem 1.1rem 1rem;
+  border-radius: 0.95rem;
+  padding: 0.7rem 0.9rem;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.14));
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.03),
     inset 0 -10px 18px -18px rgb(var(--accent) / 0.02),
     0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 640px) {
+  .pricing-modal-plate {
+    border-radius: 1.1rem;
+    padding: 0.95rem 1.1rem 1rem;
+  }
 }
 
 /* Raised glass tile */
@@ -470,9 +489,18 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 }
 
 .pricing-modal-scroll {
-  padding: 14px 8px 18px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+  padding: 10px 6px 14px;
+  scrollbar-gutter: stable;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 14px), transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .pricing-modal-scroll {
+    padding: 14px 8px 18px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+  }
 }
 
 .pricing-modal-scroll::-webkit-scrollbar {
@@ -496,14 +524,22 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 .pricing-feature-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.62rem 0.75rem;
-  border-radius: 0.85rem;
+  gap: 0.625rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.75rem;
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease;
   animation: pricing-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(240ms + var(--i, 0) * 32ms);
+}
+
+@media (min-width: 640px) {
+  .pricing-feature-item {
+    gap: 0.75rem;
+    padding: 0.62rem 0.75rem;
+    border-radius: 0.85rem;
+  }
 }
 
 .pricing-feature-index {
@@ -615,9 +651,9 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: 3rem;
+  min-height: 2.75rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -626,6 +662,13 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
     background 0.35s ease,
     box-shadow 0.35s ease,
     color 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .pricing-btn {
+    min-height: 3rem;
+    font-size: 0.875rem;
+  }
 }
 
 .pricing-btn > * {
@@ -646,7 +689,7 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 /* Primary — soft white slab with a button-in-button arrow */
 .pricing-btn-primary {
   justify-content: space-between;
-  padding: 0 7px 0 1.4rem;
+  padding: 0 5px 0 0.95rem;
   font-weight: 600;
   color: #0a0a0b;
   background: linear-gradient(180deg, #ffffff 0%, #e9e9ea 100%);
@@ -672,8 +715,9 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 .pricing-btn-icon {
   display: grid;
   place-items: center;
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 1.95rem;
+  height: 1.95rem;
+  flex-shrink: 0;
   border-radius: 9999px;
   color: #fff;
   background: linear-gradient(180deg, #1c1c1e, #0a0a0b);
@@ -683,14 +727,14 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 }
 
 .pricing-btn-icon .material-symbols-outlined {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 /* Secondary — glass pill */
 .pricing-btn-secondary {
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0 1.4rem;
+  gap: 0.35rem;
+  padding: 0 0.85rem;
   font-weight: 500;
   color: #fff;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
@@ -699,6 +743,23 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
     inset 0 -4px 8px -6px rgba(0, 0, 0, 0.06),
     0 0 0 1px rgba(255, 255, 255, 0.1),
     0 8px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 640px) {
+  .pricing-btn-primary {
+    padding: 0 7px 0 1.4rem;
+  }
+  .pricing-btn-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .pricing-btn-icon .material-symbols-outlined {
+    font-size: 17px;
+  }
+  .pricing-btn-secondary {
+    gap: 0.5rem;
+    padding: 0 1.4rem;
+  }
 }
 
 @media (hover: hover) {
@@ -735,15 +796,14 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
   }
 }
 
-/* Mobile: pin the actions to the bottom of the scrolling sheet */
-@media (max-width: 767px) {
-  .pricing-modal-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-    margin-top: 0.25rem;
-    padding: 1.1rem 0 max(1.25rem, env(safe-area-inset-bottom));
-    background: linear-gradient(to top, #0a0a0b 62%, rgba(10, 10, 11, 0));
+/* Short mobile viewports (e.g. landscape): allow the whole modal body to scroll */
+@media (max-width: 767px) and (max-height: 540px) {
+  .pricing-modal-layout {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pricing-modal-well {
+    min-height: 180px;
   }
 }
 

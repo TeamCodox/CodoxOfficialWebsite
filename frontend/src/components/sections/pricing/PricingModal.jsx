@@ -165,7 +165,7 @@ export default function PricingModal({
           ref={modalCardRef}
           onMouseMove={handleModalMouseMove}
           data-highlighted={activePlan.highlighted ? "true" : "false"}
-          className="pricing-modal-card w-[94vw] md:w-[min(92vw,740px)] lg:w-[min(88vw,780px)] md:aspect-square max-h-[88dvh] md:max-h-[90dvh] flex flex-col"
+          className="pricing-modal-card w-[94vw] sm:w-[min(90vw,520px)] md:w-[min(92vw,740px)] lg:w-[min(88vw,780px)] md:aspect-square max-h-[90dvh] flex flex-col"
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
           <div aria-hidden="true" className="pricing-modal-rim" />
@@ -174,39 +174,39 @@ export default function PricingModal({
             <div aria-hidden="true" className="pricing-modal-spotlight" />
             <div aria-hidden="true" className="pricing-modal-grain" />
 
-            {/* Two-Column Split: Left = Pricing & Identity | Right = Full Features & 2 Buttons */}
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 flex-1 min-h-0 overflow-y-auto overscroll-contain md:overflow-hidden">
-              {/* Left Column */}
-              <div className="pricing-modal-aside md:col-span-5 flex flex-col justify-between gap-6 p-6 sm:p-7 md:p-8 overflow-hidden">
+            {/* Two-Column Split on Desktop | Fixed-Header + Scrollable-List + Footer on Mobile */}
+            <div className="pricing-modal-layout relative z-10 flex flex-col md:grid md:grid-cols-12 flex-1 min-h-0 overflow-hidden">
+              {/* Left Column / Mobile Top Summary */}
+              <div className="pricing-modal-aside shrink-0 md:shrink md:col-span-5 flex flex-col justify-between gap-3 md:gap-6 p-4 sm:p-6 md:p-8 overflow-hidden">
                 {/* Giant Watermark Plan Number */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-6 -left-3 font-display-lg text-[8.5rem] md:text-[10.5rem] font-semibold leading-none tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white/10 via-white/[0.03] to-transparent"
+                  className="pointer-events-none select-none absolute -bottom-3 -left-2 md:-bottom-6 md:-left-3 font-display-lg text-[5.5rem] sm:text-[7rem] md:text-[10.5rem] font-semibold leading-none tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white/10 via-white/[0.03] to-transparent"
                 >
                   {activePlan.number}
                 </span>
 
-                {/* Mobile Close Button (Top Right on small screens) */}
+                {/* Mobile Close Button (Pinned in non-scrolling top summary) */}
                 <button
                   type="button"
                   onClick={() => closeModal()}
                   aria-label="Close plan details"
-                  className="pricing-close-btn md:hidden absolute top-4 right-4 z-20 flex items-center justify-center"
+                  className="pricing-close-btn md:hidden absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 flex items-center justify-center"
                 >
                   <X className="w-4 h-4" />
                 </button>
 
-                <div className="relative z-10 space-y-5">
+                <div className="relative z-10 space-y-2.5 sm:space-y-3.5 md:space-y-5">
                   <div
-                    className="pricing-rise flex flex-wrap items-center gap-2 pr-11 md:pr-0"
+                    className="pricing-rise flex flex-wrap items-center gap-1.5 sm:gap-2 pr-12 md:pr-0"
                     style={{ "--i": 0 }}
                   >
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] text-[10px] font-mono uppercase tracking-[0.18em] text-white/65">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border border-white/10 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] text-[10px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-white/65">
                       Tier {activePlan.number}
                       {activePlan.tierTag ? ` • ${activePlan.tierTag}` : ""}
                     </span>
                     {activePlan.badge && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_-6px_rgba(255,255,255,0.35)] text-[10px] font-semibold uppercase tracking-[0.14em]">
+                      <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_14px_-6px_rgba(255,255,255,0.35)] text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                         <Sparkles className="w-3 h-3" />
                         {activePlan.badge}
                       </span>
@@ -216,44 +216,47 @@ export default function PricingModal({
                   <div className="pricing-rise" style={{ "--i": 1 }}>
                     <h1
                       id="pricing-modal-title"
-                      className="text-white text-2xl sm:text-3xl font-semibold tracking-tight mb-2"
+                      className="text-white text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight mb-1 md:mb-2"
                       style={{ fontFamily: '"Hanken Grotesk", sans-serif' }}
                     >
                       {activePlan.title}
                     </h1>
-                    <p className="text-white/60 text-xs sm:text-sm leading-relaxed">
+                    <p className="text-white/60 text-xs sm:text-sm leading-snug md:leading-relaxed">
                       {activePlan.description}
                     </p>
                   </div>
 
-                  <div className="pricing-modal-plate pricing-rise" style={{ "--i": 2 }}>
+                  <div
+                    className="pricing-modal-plate pricing-rise flex items-baseline justify-between gap-3 md:block"
+                    style={{ "--i": 2 }}
+                  >
                     {activePlan.currency ? (
                       <div
-                        className="text-white text-4xl sm:text-5xl font-semibold tracking-tighter flex items-baseline gap-1"
+                        className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter flex items-baseline gap-1"
                         style={{
                           fontFamily: '"Hanken Grotesk", sans-serif',
                           letterSpacing: "-0.05em",
                         }}
                       >
-                        <span className="text-xl sm:text-2xl font-medium text-white/55 mr-0.5">
+                        <span className="text-lg sm:text-xl md:text-2xl font-medium text-white/55 mr-0.5">
                           {activePlan.currency}
                         </span>
                         {activePlan.price}
                         {activePlan.plus && (
-                          <span className="text-xl sm:text-2xl font-medium text-white/70 ml-0.5 self-center">
+                          <span className="text-lg sm:text-xl md:text-2xl font-medium text-white/70 ml-0.5 self-center">
                             +
                           </span>
                         )}
                       </div>
                     ) : (
                       <div
-                        className="text-white text-4xl sm:text-5xl font-semibold tracking-tighter"
+                        className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tighter"
                         style={{ fontFamily: '"Hanken Grotesk", sans-serif' }}
                       >
                         {activePlan.price}
                       </div>
                     )}
-                    <div className="text-white/45 text-[11px] uppercase tracking-widest mt-1.5 font-mono">
+                    <div className="text-white/45 text-[10px] sm:text-[11px] uppercase tracking-widest md:mt-1.5 font-mono shrink-0">
                       {activePlan.period}
                     </div>
                   </div>
@@ -291,9 +294,9 @@ export default function PricingModal({
               </div>
 
               {/* Right Column */}
-              <div className="md:col-span-7 relative flex flex-col gap-4 min-h-0 p-5 pb-0 sm:p-6 sm:pb-0 md:p-7 md:pb-7">
+              <div className="md:col-span-7 relative flex flex-col flex-1 min-h-0 gap-2.5 sm:gap-3.5 md:gap-4 p-4 pt-3 sm:p-6 sm:pt-4 md:p-7">
                 {/* Header Row */}
-                <div className="flex items-center justify-between gap-3 shrink-0 pt-1 max-md:pr-0">
+                <div className="flex items-center justify-between gap-3 shrink-0 pt-0.5 md:pt-1">
                   <div className="pricing-rise flex items-center gap-2.5" style={{ "--i": 0 }}>
                     <p className="text-white/60 font-medium text-[10px] sm:text-[11px] uppercase tracking-[0.22em]">
                       {activePlan.featuresLabel}
@@ -322,7 +325,7 @@ export default function PricingModal({
                   className="pricing-modal-well pricing-rise flex flex-col flex-1 min-h-0"
                   style={{ "--i": 1 }}
                 >
-                  <div className="pricing-modal-scroll flex-1 min-h-0 md:overflow-y-auto">
+                  <div className="pricing-modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain">
                     <ul className="space-y-0.5">
                       {activePlan.features.map((feature, index) => (
                         <li
@@ -345,7 +348,7 @@ export default function PricingModal({
 
                 {/* 2 Action Buttons */}
                 <div
-                  className="pricing-modal-footer pricing-rise shrink-0 flex flex-col sm:flex-row gap-3"
+                  className="pricing-modal-footer pricing-rise shrink-0 grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3"
                   style={{ "--i": 2 }}
                 >
                   <a
