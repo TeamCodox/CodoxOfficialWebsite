@@ -84,6 +84,7 @@ export const HERO_ACTIONS = [
   {
     href: "#contact",
     label: "Book Demo",
+    actionType: "calendly",
     className:
       "w-full sm:w-auto justify-center px-6 sm:px-7 py-3 sm:py-3.5 text-[14px] sm:text-[15px] rounded-full font-bold flex items-center gap-2 transition-all duration-300 border border-white/10 text-on-surface backdrop-blur-xl bg-surface-container/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] hover:bg-surface-container/60 hover:scale-[1.03] hover:shadow-[0_0_25px_rgba(255,255,255,0.1)]",
     style: { fontFamily: "Poppins, sans-serif" },
