@@ -359,7 +359,7 @@ export const PRIVACY_CONTACT = {
   "introduction": "If you have questions, concerns, or requests regarding this Privacy Policy or your personal information, you may contact our Grievance Officer:",
   "team": "[Insert legal entity name]",
   "emailLabel": "Email",
-  "email": "buildwithcodox@gmail.com",
+  "email": "codoxofficial@gmail.com",
   "officeLabel": "Registered Address",
   "officeLines": [
     "[Insert full registered address; \"Bengaluru, Karnataka, India\" alone is not sufficient]"
@@ -724,7 +724,7 @@ export const TERMS_SECTIONS = [
   {
     "title": "25. Notices",
     "paragraphs": [
-      "Formal notices under these Terms (including notices of breach, suspension, or termination) must be in writing and sent by email to buildwithcodox@gmail.com (for notices to Codox) or to the Client's email address on file (for notices to the Client), and are deemed received one (1) Business Day after sending, unless the sender receives a delivery-failure notification. Routine day-to-day project communication may continue through email, project-management software, or other approved channels under Clause 5, but does not by itself constitute a formal notice under this Clause."
+      "Formal notices under these Terms (including notices of breach, suspension, or termination) must be in writing and sent by email to codoxofficial@gmail.com (for notices to Codox) or to the Client's email address on file (for notices to the Client), and are deemed received one (1) Business Day after sending, unless the sender receives a delivery-failure notification. Routine day-to-day project communication may continue through email, project-management software, or other approved channels under Clause 5, but does not by itself constitute a formal notice under this Clause."
     ]
   },
   {
@@ -789,7 +789,7 @@ export const TERMS_CONTACT = {
   "introduction": "For questions regarding these Terms, or to raise a grievance, please contact:",
   "team": "Codox",
   "emailLabel": "Email",
-  "email": "buildwithcodox@gmail.com",
+  "email": "codoxofficial@gmail.com",
   "officeLabel": "Location",
   "officeLines": [
     "Bengaluru, Karnataka, India"
@@ -830,7 +830,7 @@ export const LEGAL_DOCUMENTS = {
       lastUpdated: "Effective Date: [Insert Date Upon Publishing]",
       sectionTag: "Terms / 01",
       subtitle:
-        "Bengaluru, Karnataka, India  |  buildwithcodox@gmail.com",
+        "Bengaluru, Karnataka, India  |  codoxofficial@gmail.com",
       effectiveDate: "Effective Date: [Insert Date Upon Publishing]",
       footerLabel: "Codox Terms & Conditions",
       navAriaLabel: "Terms of service sections",
