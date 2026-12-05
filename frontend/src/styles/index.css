@@ -160,3 +160,619 @@ nav.nav-scrolled {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* ==========================================================================
+   Pricing Modal — "machined glass" panel
+   Native top-layer <dialog>. Enter/exit are pure CSS animations:
+     • open  → dialog[open]
+     • close → JS adds [data-closing], waits for the exit animation, then
+               calls dialog.close()  (no reliance on allow-discrete/overlay)
+   Neutral dark theme: --accent is a white "r g b" triplet (no colour tint).
+   ========================================================================== */
+
+/* ---------- Dialog shell ---------- */
+dialog.pricing-modal-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  color: inherit;
+}
+
+dialog.pricing-modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pricing-modal-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Backdrop ---------- */
+dialog.pricing-modal-dialog::backdrop {
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(90% 70% at 50% 38%, rgba(255, 255, 255, 0.04), transparent 65%),
+    rgba(4, 4, 5, 0.74);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  animation: pricing-backdrop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+dialog.pricing-modal-dialog[data-closing]::backdrop {
+  animation: pricing-backdrop-out 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes pricing-backdrop-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px) saturate(1);
+    -webkit-backdrop-filter: blur(0px) saturate(1);
+  }
+}
+
+@keyframes pricing-backdrop-out {
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px) saturate(1);
+    -webkit-backdrop-filter: blur(0px) saturate(1);
+  }
+}
+
+/* ---------- Outer bezel (the "frame" of the modal) ---------- */
+.pricing-modal-card {
+  --accent: 255 255 255;
+  --glow: 0.04;
+  --ring: 0.1;
+  --edge: 0.5;
+
+  position: relative;
+  isolation: isolate;
+  padding: 6px;
+  border-radius: 1.875rem;
+  background: linear-gradient(155deg, #27282c 0%, #161719 38%, #101112 70%, #1d1e21 100%);
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / var(--ring)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 24px 48px -16px rgba(0, 0, 0, 0.75),
+    0 70px 140px -30px rgba(0, 0, 0, 0.8),
+    0 0 90px -24px rgb(var(--accent) / var(--glow));
+  transform-origin: 50% 55%;
+  animation: pricing-card-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.pricing-modal-card[data-highlighted="true"] {
+  --glow: 0.1;
+  --ring: 0.24;
+  --edge: 0.95;
+}
+
+dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
+  animation: pricing-card-out 0.28s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+
+/* Enter/exit travel a few px toward the pricing card that opened the modal
+   (--enter-x / --enter-y are set from JS). Uniform scale only — never stretches. */
+@keyframes pricing-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 0px), calc(var(--enter-y, 0px) + 28px), 0) scale(0.94);
+  }
+}
+
+@keyframes pricing-card-out {
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--enter-x, 0px) * 0.5), calc(var(--enter-y, 0px) * 0.5 + 14px), 0)
+      scale(0.965);
+  }
+}
+
+@keyframes pricing-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pricing-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Cursor-tracked rim light — only the 6px bezel ring shows it */
+.pricing-modal-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent) / 0.32),
+    transparent 70%
+  );
+}
+
+/* ---------- Inner panel (recessed core) ---------- */
+.pricing-modal-core {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.875rem - 6px);
+  background:
+    radial-gradient(130% 60% at 0% 0%, rgb(var(--accent) / 0.04), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgb(var(--accent) / 0.02), transparent 70%),
+    linear-gradient(180deg, #111112 0%, #0a0a0b 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.015),
+    inset 0 14px 28px -24px rgb(var(--accent) / 0.015),
+    inset 0 -24px 40px -36px rgba(0, 0, 0, 0.09),
+    inset 0 0 16px rgba(0, 0, 0, 0.03);
+}
+
+/* Top edge light — grows out from the centre on open */
+.pricing-modal-core::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  pointer-events: none;
+  opacity: var(--edge);
+  background: linear-gradient(90deg, transparent 0%, rgb(var(--accent) / 0.55) 50%, transparent 100%);
+  box-shadow: 0 0 16px 1px rgb(var(--accent) / 0.18);
+  animation: pricing-edge-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards;
+}
+
+@keyframes pricing-edge-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+.pricing-modal-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent) / 0.05),
+    transparent 65%
+  );
+}
+
+.pricing-modal-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+@media (hover: hover) {
+  .pricing-modal-card:hover .pricing-modal-spotlight,
+  .pricing-modal-card:hover .pricing-modal-rim {
+    opacity: 1;
+  }
+}
+
+/* ---------- Left column (identity) ---------- */
+.pricing-modal-aside {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0) 45%,
+    rgb(var(--accent) / 0.035)
+  );
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.02);
+}
+
+@media (min-width: 768px) {
+  .pricing-modal-aside {
+    box-shadow:
+      inset -1px 0 0 rgba(0, 0, 0, 0.12),
+      inset -2px 0 0 rgba(255, 255, 255, 0.02),
+      inset -14px 0 20px -22px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Blueprint dot grid, fading out from the top-right */
+.pricing-modal-aside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(110% 80% at 100% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(110% 80% at 100% 0%, #000 0%, transparent 70%);
+}
+
+/* Price plate — engraved into the panel */
+.pricing-modal-plate {
+  border-radius: 1.1rem;
+  padding: 0.95rem 1.1rem 1rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.14));
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 -10px 18px -18px rgb(var(--accent) / 0.02),
+    0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Raised glass tile */
+.pricing-modal-raised {
+  border-radius: 1.1rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 -8px 14px -14px rgba(0, 0, 0, 0.07),
+    0 8px 20px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Tier pips */
+.pricing-pip {
+  display: block;
+  width: 1.1rem;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.09);
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.pricing-pip.is-active {
+  width: 1.9rem;
+  background: rgb(var(--accent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 12px rgb(var(--accent) / 0.6);
+}
+
+/* ---------- Right column (features) ---------- */
+.pricing-modal-well {
+  position: relative;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.12));
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.07),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.pricing-modal-scroll {
+  padding: 14px 8px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+}
+
+.pricing-modal-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.pricing-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pricing-modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+.pricing-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.pricing-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.pricing-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 0.85rem;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: pricing-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(240ms + var(--i, 0) * 32ms);
+}
+
+.pricing-feature-index {
+  margin-left: auto;
+  padding: 2px 0 0 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .pricing-feature-item:hover {
+    background: linear-gradient(90deg, rgb(var(--accent) / 0.06), transparent 85%);
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.07);
+  }
+  .pricing-feature-item:hover .pricing-feature-index {
+    color: rgb(var(--accent) / 0.6);
+  }
+}
+
+/* Staggered content reveal (uses --i from the markup) */
+.pricing-rise {
+  animation: pricing-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(140ms + var(--i, 0) * 60ms);
+}
+
+@keyframes pricing-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* ---------- Close button + Esc hint ---------- */
+.pricing-close-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.65);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.03);
+  transition:
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-close-btn svg {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-close-btn:hover {
+  color: #fff;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 18px -4px rgb(var(--accent) / 0.5);
+}
+
+.pricing-close-btn:hover svg {
+  transform: rotate(90deg);
+}
+
+.pricing-close-btn:active {
+  transform: scale(0.92);
+}
+
+.pricing-close-btn:focus-visible,
+.pricing-btn:focus-visible {
+  outline: 2px solid rgb(var(--accent) / 0.9);
+  outline-offset: 3px;
+}
+
+.pricing-kbd {
+  display: none;
+  align-items: center;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .pricing-kbd {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Action buttons ---------- */
+.pricing-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+.pricing-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pricing-btn:active {
+  transform: scale(0.975);
+}
+
+.pricing-btn .material-symbols-outlined {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary — soft white slab with a button-in-button arrow */
+.pricing-btn-primary {
+  justify-content: space-between;
+  padding: 0 7px 0 1.4rem;
+  font-weight: 600;
+  color: #0a0a0b;
+  background: linear-gradient(180deg, #ffffff 0%, #e9e9ea 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 24px -10px rgb(var(--accent) / 0.3);
+}
+
+.pricing-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  color: #fff;
+  background: linear-gradient(180deg, #1c1c1e, #0a0a0b);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pricing-btn-icon .material-symbols-outlined {
+  font-size: 17px;
+}
+
+/* Secondary — glass pill */
+.pricing-btn-secondary {
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.4rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -4px 8px -6px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 8px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+@media (hover: hover) {
+  .pricing-btn-primary:hover {
+    background: linear-gradient(180deg, #f6f6f7 0%, #cfcfd2 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.04),
+      0 0 0 1px rgba(255, 255, 255, 0.5),
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 14px 30px -10px rgb(var(--accent) / 0.35);
+  }
+  .pricing-btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+  .pricing-btn-primary:hover .pricing-btn-icon .material-symbols-outlined {
+    transform: translateX(2px);
+  }
+  .pricing-btn-primary:active {
+    transform: scale(0.975);
+  }
+
+  .pricing-btn-secondary:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -4px 8px -6px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 10px 22px -10px rgba(0, 0, 0, 0.75);
+  }
+  .pricing-btn-secondary:hover .material-symbols-outlined {
+    transform: translateX(3px);
+  }
+}
+
+/* Mobile: pin the actions to the bottom of the scrolling sheet */
+@media (max-width: 767px) {
+  .pricing-modal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-top: 0.25rem;
+    padding: 1.1rem 0 max(1.25rem, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, #0a0a0b 62%, rgba(10, 10, 11, 0));
+  }
+}
+
+/* ---------- Reduced motion: quick fades only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pricing-modal-card {
+    animation: pricing-fade-in 0.15s ease backwards;
+  }
+  dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
+    animation: pricing-fade-out 0.12s ease forwards;
+  }
+  dialog.pricing-modal-dialog::backdrop {
+    animation-duration: 0.15s;
+  }
+  dialog.pricing-modal-dialog[data-closing]::backdrop {
+    animation-duration: 0.12s;
+  }
+  .pricing-modal-core::before,
+  .pricing-rise,
+  .pricing-feature-item {
+    animation: none;
+  }
+  .pricing-btn-primary::after {
+    display: none;
+  }
+}
+
+/* Keep the check icons neutral inside the modal */
+.pricing-check {
+  display: inline-flex;
+  filter: grayscale(1) brightness(1.25);
+}
