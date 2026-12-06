@@ -129,58 +129,58 @@ export const SERVICE_CONTENT = {
     title1: "Web",
     title2: "Development",
     intro:
-      "Clean code meets robust infrastructure. We build scalable products while eliminating technical debt.",
+      "Fast today, flexible tomorrow, still standing in five years. That's web development built to last.",
     eyebrow: "Core Service Offering",
     mainlabel: "Performance First",
     main: "High-Performance<br/>Web Engineering",
     maincopy:
-      "We craft lightning-fast, secure, and SEO-optimized web applications using Next.js and TypeScript. Our architecture is built for speed and conversion.",
+      "Your visitors won't wait three seconds. We build sites that don't make them wait one.",
     label2: "Scalability",
     title2b: "Scalable<br/>Architecture",
     copy2:
-      "Clean code meets robust infrastructure. We ensure your product scales seamlessly while eliminating technical debt. Our systems are built for growth.",
+      "Clean code on a solid foundation, so your product handles ten users or ten million without a rebuild.",
     label3: "Technical Excellence",
     title3: "Technical<br/>Excellence",
     copy3:
-      "Next-Gen Infrastructure engineered for the future. We deliver pixel-perfect precision and industry-leading core web vitals for every project.",
+      "We obsess over the stuff nobody notices, so everyone notices how good it feels.",
   },
   "mobile-development": {
     title1: "Mobile",
     title2: "Development",
     intro:
-      "We build mobile experiences that help people use your product with confidence, wherever they are.",
+      "Forget clunky apps nobody opens twice. We build mobile experiences people actually reach for.",
     eyebrow: "Core Service Offering",
     mainlabel: "Mobile First",
     main: "Mobile Applications<br/>Built for People",
     maincopy:
-      "We create intuitive, responsive mobile applications with clear navigation, dependable performance, and useful features across modern devices.",
+      "Apps people keep on their home screen, open every day, and recommend to friends. That's the standard we build to.",
     label2: "User Experience",
     title2b: "Intuitive<br/>Interactions",
     copy2:
-      "Thoughtful screen flows, familiar mobile patterns, and accessible interfaces make everyday tasks easier for your users.",
+      "Familiar patterns, smooth flows, and zero confusion. Everyday tasks that take seconds, not stress.",
     label3: "Reliable Delivery",
     title3: "Secure &<br/>Connected",
     copy3:
-      "We connect your app to the services it needs while focusing on data protection, stable integrations, and a smooth release process.",
+      "Your users' data stays protected, your integrations stay stable, and your releases stay calm.",
   },
   "ui-ux-design": {
     title1: "UI/UX",
     title2: "Design",
     intro:
-      "We turn complex ideas into clear, thoughtful interfaces that help people move through your product with ease.",
+      "Good design doesn't ask for attention. It quietly guides people exactly where they want to go.",
     eyebrow: "Product Design",
     mainlabel: "People First",
     main: "Thoughtful UI/UX<br/>Design Systems",
     maincopy:
-      "We shape useful digital experiences through user research, clear information structure, and interfaces that connect user needs with business goals.",
+      "From messy idea to effortless interface. We do the hard thinking so your users never feel lost.",
     label2: "User Research",
     title2b: "Understand<br/>Your Users",
     copy2:
-      "We explore user goals, tasks, and pain points to guide design decisions with evidence and a clear purpose.",
+      "Before we design a single screen, we find out who it's for, what they want, and what gets in their way.",
     label3: "Interface Systems",
     title3: "Consistent<br/>Experiences",
     copy3:
-      "Reusable components, visual rules, and responsive layouts create a coherent experience across screens and devices.",
+      "Your product should feel like one product. We make sure every screen speaks the same language.",
   },
   "admin-panel-development": {
     title1: "Admin Panel",
@@ -205,16 +205,16 @@ export const SERVICE_CONTENT = {
     title1: "SEO",
     title2: "Services",
     intro:
-      "We improve the structure, content, and technical health of your website so the right people can discover your business.",
+      "Your customers are searching right now. Let's make sure they find you instead of your competitors.",
     eyebrow: "Search Visibility",
     mainlabel: "Search Ready",
     main: "Technical SEO<br/>& Visibility",
     maincopy:
-      "We strengthen your website foundations through technical reviews, useful content structure, and improvements that help search engines understand your pages.",
+      "We turn your website into a steady source of enquiries by making it easy to find, read, and trust.",
     label2: "Technical SEO",
     title2b: "Healthy Site<br/>Foundations",
     copy2:
-      "We review crawlability, indexing, site structure, page speed, and technical issues that can affect discovery.",
+      "We check what's slowing you down, blocking pages, or confusing Google, then clean it all up.",
     label3: "Content Strategy",
     title3: "Useful<br/>Content",
     copy3:
@@ -252,7 +252,7 @@ export const SERVICE_CONTENT = {
     label2: "Shopping Experience",
     title2b: "Effortless<br/>Checkout",
     copy2:
-      "Clean product browsing, intuitive carts, and a frictionless checkout help visitors turn into confident customers.",
+      "The ease of navigation, cart experience, and checkout made for good conversion of visitors to customers.",
     label3: "Store Management",
     title3: "Easy to<br/>Manage",
     copy3:

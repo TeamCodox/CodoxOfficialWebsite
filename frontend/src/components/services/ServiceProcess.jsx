@@ -2,10 +2,10 @@ import React from "react";
 import { SectionHeader } from "../ui";
 
 const steps = [
-  ["01 / STRATEGIC DISCOVERY", "Strategic Discovery", "Deep architecture and content modeling to architect your digital foundation."],
-  ["02 / SYSTEM ARCHITECTURE", "System Architecture", "Engineered for scale with robust, clean, and maintainable systems designed for future-proof growth."],
-  ["03 / PRECISION ENGINEERING", "Precision Engineering", "Translating complex designs into high-performance code with pixel-perfect accuracy and technical rigor."],
-  ["04 / GLOBAL LAUNCH", "Global Launch", "Seamless deployment with monitoring, optimization, and support - ensuring your product thrives post-launch."]
+  ["01 / DISCOVER", "Listen First", "We start by understanding your goals, your audience, and what success looks like for you."],
+  ["02 / PLAN", "Map the Blueprint", "Clear scope, smart structure, and a plan you can see before a single pixel is designed."],
+  ["03 / BUILD", "Design & Craft", "Sharp design and clean execution, with regular demos so you're never left guessing."],
+  ["04 / LAUNCH", "Go Live & Grow", "We launch smoothly, then stay close to test, tune, and support your growth."]
 ];
 
 export default function ServiceProcess() {
@@ -34,8 +34,8 @@ export default function ServiceProcess() {
           badge="the process"
           titlePrefix="Our Strategic"
           titleHighlight="Process"
-          subtitleEyebrow="From concept to launch"
-          subtitleDescription="A clear, collaborative process designed to turn ambitious ideas into high-performance digital solutions."
+          subtitleEyebrow="BLUEPRINT TO REALITY"
+          subtitleDescription="Great products aren't improvised. We plan, design, and build in stages, so every decision has a reason."
         />
 
         <div className="relative">
