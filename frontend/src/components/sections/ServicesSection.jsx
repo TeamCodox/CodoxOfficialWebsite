@@ -728,6 +728,31 @@ export default function ServicesSection() {
       <style>{NAV_CSS}</style>
       <style>{TICKET_CSS}</style>
 
+      {/* Subtle ambient glow + faded dot grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 55% at 62% 58%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 42%, transparent 75%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
+            maskImage:
+              "radial-gradient(ellipse 75% 65% at 55% 55%, #000 15%, transparent 78%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 65% at 55% 55%, #000 15%, transparent 78%)",
+          }}
+        />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-container-max">
         <SectionHeader
           badge="our services"
