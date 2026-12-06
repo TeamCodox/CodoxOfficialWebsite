@@ -154,16 +154,34 @@ export default function PricingCard({ plan, onOpenModal }) {
           </span>
         </a>
 
-        <a
-          href={plan.examplesHref}
-          className="mt-3 sm:mt-4 w-full py-2.5 sm:py-3 rounded-full font-body-md font-medium text-secondary/70 flex items-center justify-center gap-2 transition-all duration-300 hover:text-white hover:bg-white/5 group/view relative z-10 text-sm"
-          style={{ fontFamily: "Poppins, sans-serif" }}
-        >
-          View Examples
-          <span className="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover/view:translate-x-1">
-            arrow_right_alt
-          </span>
-        </a>
+        {plan.sampleProjects?.length > 0 && (
+          <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/[0.08] relative z-10">
+            <p className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-secondary/60 text-center mb-2.5">
+              View Examples
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              {plan.sampleProjects.map((project) => (
+                <a
+                  key={project.fullTitle}
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.fullTitle} live example (opens in new tab)`}
+                  title={project.fullTitle}
+                  className="group/thumb block w-16 h-10 sm:w-[72px] sm:h-11 shrink-0 rounded-md overflow-hidden border border-white/15 bg-black/40 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-primary/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.45),0_0_10px_rgba(173,198,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.fullTitle}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,3 +1,19 @@
+import { PROJECTS } from "./projects";
+
+const projectByNumber = Object.fromEntries(PROJECTS.map((p) => [p.number, p]));
+
+const buildSampleProjects = (items) =>
+  items.map(({ number, label }) => {
+    const project = projectByNumber[number];
+    return {
+      title: label || project.title,
+      fullTitle: project.title,
+      category: project.category,
+      image: project.image,
+      link: project.link,
+    };
+  });
+
 /**
  * Transparent Pricing Plans and Tiers.
  */
@@ -29,6 +45,10 @@ export const PRICING_PLANS = [
     badge: null,
     getStartedHref: "#contact",
     examplesHref: "#projects",
+    sampleProjects: buildSampleProjects([
+      { number: "06", label: "Yash Kalantri" },
+      { number: "05", label: "Laddha Developers" },
+    ]),
   },
   {
     number: "02",
@@ -57,6 +77,11 @@ export const PRICING_PLANS = [
     badge: "Most Common",
     getStartedHref: "#contact",
     examplesHref: "#projects",
+    sampleProjects: buildSampleProjects([
+      { number: "03", label: "Mundada Polychem" },
+      { number: "04", label: "Dhananjay Ent." },
+      { number: "02", label: "Kookies Factory" },
+    ]),
   },
   {
     number: "03",
@@ -91,6 +116,9 @@ export const PRICING_PLANS = [
     badge: null,
     getStartedHref: "#contact",
     examplesHref: "#projects",
+    sampleProjects: buildSampleProjects([
+      { number: "01", label: "UrbanPlek" },
+    ]),
   },
 ];
 
