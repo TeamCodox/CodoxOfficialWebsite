@@ -77,6 +77,43 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .portfolio-project-enter {
   animation: portfolio-project-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+@keyframes service-panel-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+.service-panel-enter {
+  animation: service-panel-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes service-progress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.service-progress-bar {
+  transform-origin: left center;
+  animation: service-progress 4200ms linear forwards;
+}
+@keyframes service-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.service-orbit-ring {
+  animation: service-orbit 28s linear infinite;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 .hero-highlight-word {
   animation: hero-highlight-enter 450ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
   transform-origin: center;
@@ -96,6 +133,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-underline-primary,
   .hero-underline-secondary,
   .portfolio-project-enter,
+  .service-panel-enter,
+  .service-progress-bar,
+  .service-orbit-ring,
   .animate-marquee,
   .animate-marquee-reverse,
   .hero-marquee-track {
