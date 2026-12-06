@@ -92,7 +92,7 @@ export default function PortfolioHero({ isLoading: propLoading }) {
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
               <Grid2X2 aria-hidden="true" size={18} className="text-white" />
-              <span className="tracking-tight">View Case Studies</span>
+              <span className="tracking-tight">View Projects</span>
               <ArrowRight
                 aria-hidden="true"
                 size={17}
