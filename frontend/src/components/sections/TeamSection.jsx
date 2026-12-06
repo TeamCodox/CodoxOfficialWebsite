@@ -103,28 +103,36 @@ export default function TeamSection() {
                 }}
               >
                 <div
-                  className="team-card relative aspect-[4/5] min-h-[360px] sm:min-h-[390px] max-h-[460px] w-full backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl transition-all duration-500 ease-out overflow-hidden flex flex-col"
+                  className={`team-card relative aspect-[4/5] min-h-[360px] sm:min-h-[390px] max-h-[460px] w-full backdrop-blur-xl bg-white/5 border rounded-2xl transition-all duration-700 ease-out overflow-hidden flex flex-col motion-reduce:transition-none ${
+                    isRevealed
+                      ? "border-white/25"
+                      : "border-white/10 group-hover:border-white/25 group-focus-within:border-white/25"
+                  }`}
                   style={{
                     transform: "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
                   }}
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:20px_20px] z-0 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:20px_20px] z-0" />
 
+                  {/* Full-size photo: slow zoom and a gentle dim on hover */}
                   <img
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}
                     loading="lazy"
-                    className={`team-image absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300 ${
+                    className={`team-image absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out will-change-transform motion-reduce:transition-none ${
                       isRevealed
-                        ? "opacity-15"
-                        : "opacity-100 group-hover:opacity-15 group-focus-within:opacity-15"
+                        ? "scale-105 brightness-[0.55]"
+                        : "scale-100 brightness-100 group-hover:scale-105 group-hover:brightness-[0.55] group-focus-within:scale-105 group-focus-within:brightness-[0.55]"
                     }`}
                   />
+
+                  {/* Soft fade from the bottom, deepens on hover */}
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent transition-opacity duration-300 ${
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent transition-opacity duration-700 motion-reduce:transition-none ${
                       isRevealed
-                        ? "opacity-95"
-                        : "opacity-85 group-hover:opacity-95 group-focus-within:opacity-95"
+                        ? "opacity-100"
+                        : "opacity-70 group-hover:opacity-100 group-focus-within:opacity-100"
                     }`}
                   />
 
@@ -135,7 +143,7 @@ export default function TeamSection() {
                         onClick={() => toggleMember(member.id)}
                         aria-expanded={isRevealed}
                         aria-label={isRevealed ? `Hide bio for ${member.name}` : `View bio for ${member.name}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-medium text-white/85 backdrop-blur-md transition-colors hover:border-primary/40 hover:text-primary lg:opacity-80 lg:group-hover:opacity-100"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-medium text-white/85 backdrop-blur-md transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                         <span>{isRevealed ? "Photo" : "Bio"}</span>
@@ -147,8 +155,10 @@ export default function TeamSection() {
                             <a
                               key={key}
                               href={member.socials[key]}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               aria-label={`${member.name} ${label}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/45 backdrop-blur-md hover:border-primary/40 hover:text-primary transition-colors duration-300"
+                              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/45 backdrop-blur-md transition-colors duration-300 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                             >
                               {icon}
                             </a>
@@ -158,11 +168,12 @@ export default function TeamSection() {
                     </div>
 
                     <div className="mt-auto">
+                      {/* Bio fades and slides up on hover */}
                       <div
-                        className={`overflow-hidden transition-all duration-300 ${
+                        className={`overflow-hidden transition-all duration-500 ease-out motion-reduce:transition-none ${
                           isRevealed
-                            ? "max-h-44 opacity-100 mb-4"
-                            : "max-h-0 opacity-0 group-hover:max-h-44 group-hover:opacity-100 group-hover:mb-4 group-focus-within:max-h-44 group-focus-within:opacity-100 group-focus-within:mb-4"
+                            ? "max-h-44 translate-y-0 opacity-100 mb-4"
+                            : "max-h-0 translate-y-3 opacity-0 group-hover:max-h-44 group-hover:translate-y-0 group-hover:opacity-100 group-hover:mb-4 group-focus-within:max-h-44 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:mb-4"
                         }`}
                       >
                         <p className="text-white/90 text-[13px] sm:text-sm leading-relaxed">
@@ -170,7 +181,16 @@ export default function TeamSection() {
                         </p>
                       </div>
 
-                      <div className="border-t border-white/10 pt-3.5">
+                      <div className="relative border-t border-white/10 pt-3.5">
+                        {/* Accent line sweeps across on hover */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -top-px left-0 h-px bg-primary transition-all duration-700 ease-out motion-reduce:transition-none ${
+                            isRevealed
+                              ? "w-full"
+                              : "w-10 group-hover:w-full group-focus-within:w-full"
+                          }`}
+                        />
                         <h3 className="text-white text-xl sm:text-headline-md font-bold leading-tight">
                           {member.name}
                         </h3>
