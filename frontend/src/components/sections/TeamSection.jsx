@@ -89,14 +89,14 @@ export default function TeamSection() {
           subtitleDescription="We are a collective of developers, designers, and strategists obsessed with crafting high-fidelity digital solutions."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
           {TEAM_MEMBERS.map((member) => {
             const isRevealed = activeMemberId === member.id;
 
             return (
               <div
                 key={member.id}
-                className="team-card-wrapper group relative sm:last:col-span-2 sm:last:w-full sm:last:max-w-[calc(50%-0.75rem)] sm:last:justify-self-center lg:last:col-span-1 lg:last:max-w-none"
+                className="team-card-wrapper group relative w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
                 style={{
                   perspective: "1000px",
                   transition: "opacity 0.8s ease-out, transform 0.8s ease-out",
