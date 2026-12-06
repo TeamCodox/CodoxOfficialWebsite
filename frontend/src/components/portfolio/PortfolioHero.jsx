@@ -57,7 +57,7 @@ export default function PortfolioHero({ isLoading: propLoading }) {
         <div className="text-center mx-auto max-w-4xl">
           <div className="flex justify-center mb-6 md:mb-7">
             <SectionBadge
-              label="Pioneering Next-Gen Digital Infrastructure"
+              label="Designed for Growth. Built to Last."
               className="px-3.5 py-2 font-mono tracking-[0.22em] text-white/85 text-[9px] sm:text-[10px]"
             />
           </div>
@@ -82,7 +82,7 @@ export default function PortfolioHero({ isLoading: propLoading }) {
           </div>
 
           <p className="mt-6 md:mt-7 font-body-md text-[15px] sm:text-[17px] md:text-lg max-w-xl mx-auto leading-relaxed text-white/75">
-            A curated gallery of high-impact digital products and experiences we&apos;ve engineered for visionary brands.
+            A hand-picked showcase of the digital experiences we've crafted for brands ready to lead.
           </p>
 
           <div className="mt-7 md:mt-8 flex justify-center">

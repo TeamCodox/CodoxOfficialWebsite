@@ -199,7 +199,7 @@ export default function ProjectsSection() {
           </div>
 
           <span className="mt-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-secondary/40">
-            Full Archive &bull; 2023 &mdash; 2026
+            Full Archive &bull; 2025 &mdash; 2026
           </span>
         </div>
       </div>

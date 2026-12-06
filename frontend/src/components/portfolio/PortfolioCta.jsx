@@ -194,7 +194,7 @@ export default function PortfolioCta({
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary">
-                    Next-Gen Delivery
+                    LET'S BUILD TOGETHER
                   </span>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function PortfolioCta({
                   </span>
                 </h2>
                 <p className="mx-auto max-w-2xl text-base leading-relaxed text-secondary/70 md:text-lg">
-                  Initiate the alpha phase of your project. We combine strategic design with elite engineering to build what&apos;s next.
+                  First impressions are won in three seconds. Let's make sure your competitors lose theirs.
                 </p>
               </div>
 

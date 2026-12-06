@@ -1,11 +1,14 @@
 import React from "react";
 
 const DEFAULT_ITEMS = [
-  "Brand Systems",
-  "Digital Products",
-  "Creative Engineering",
-  "Immersive Experiences",
-  "Motion & 3D",
+  "Blueprint To Launch",
+  "Sharp Ideas, Soft Edges",
+  "Depth In Every Pixel",
+  "Zero Template Energy",
+  "Glass-Smooth Motion",
+  "Cubes, Curves & Code",
+  "Grid-Perfect, Soul-Included",
+  "Taste Over Templates",
 ];
 
 export default function Marquee({ items = DEFAULT_ITEMS }) {
