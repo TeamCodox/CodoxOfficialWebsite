@@ -90,7 +90,7 @@ export default function FaqSection() {
                     />
                   </a>
                   <a
-                    href="#services"
+                    href="/#services"
                     className="group/services inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-5 py-2.5 text-sm font-medium text-secondary/80 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     Explore our services
