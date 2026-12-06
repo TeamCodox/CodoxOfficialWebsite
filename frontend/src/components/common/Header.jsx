@@ -1,4 +1,8 @@
+"use client";
+
 import React, { useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import Button from "../ui/Button";
 import { NAV_ITEMS } from "../../constants/navigation";
@@ -61,7 +65,8 @@ export default function Header({ position = "fixed" }) {
     };
   }, [menuOpen]);
 
-  const resolveHref = (href) => (position === "fixed" ? href : `/${href}`);
+  const resolveHref = (href) =>
+    position === "fixed" || !href.startsWith("#") ? href : `/${href}`;
   const contactHref = resolveHref("#contact");
 
   return (
@@ -78,17 +83,18 @@ export default function Header({ position = "fixed" }) {
         }`}
       >
         <div className="flex-shrink-0">
-          <a
+          <Link
             href="/"
             aria-label="Codox home"
             className="font-display-lg text-headline-md font-bold text-on-surface tracking-tight flex items-center"
           >
-            <img
+            <Image
               src={logoIMG}
               alt="Codox logo"
+              priority
               className="h-8 sm:h-9 md:h-10 w-auto object-contain"
             />
-          </a>
+          </Link>
         </div>
 
         <div
@@ -101,7 +107,7 @@ export default function Header({ position = "fixed" }) {
           <ul className="flex items-center space-x-0.5 lg:space-x-1">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={resolveHref(item.href)}
                   className={`px-2.5 lg:px-4 py-1.5 text-[13.5px] lg:text-[15px] font-body-md transition-all duration-300 tracking-tight cursor-pointer relative whitespace-nowrap ${
                     item.active
@@ -110,7 +116,7 @@ export default function Header({ position = "fixed" }) {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -156,7 +162,7 @@ export default function Header({ position = "fixed" }) {
         <ul className="grid grid-cols-1 gap-1">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
-              <a
+              <Link
                 href={resolveHref(item.href)}
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] font-medium text-on-surface/90 transition-colors hover:bg-white/[0.06] hover:text-primary"
@@ -165,18 +171,18 @@ export default function Header({ position = "fixed" }) {
                 <span className="material-symbols-outlined text-[16px] text-secondary/50">
                   arrow_forward
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
           <li>
-            <a
+            <Link
               href="/portfolio"
               onClick={() => setMenuOpen(false)}
               className="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary/10"
             >
               <span>All Projects</span>
               <span className="material-symbols-outlined text-[16px]">north_east</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

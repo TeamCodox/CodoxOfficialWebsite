@@ -1,6 +1,11 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import Header from "../common/Header";
 import heroBackground from "../../assets/hero.png";
+import { CALENDLY_URL } from "../../lib/calendly";
 import {
   CORNER_POSITIONS,
   FRAME_EDGES,
@@ -294,10 +299,13 @@ export default function HeroSection() {
       <Header />
 
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src={heroBackground}
           alt="Aurora Blend Background"
-          className="w-full h-full object-cover transition-opacity duration-700"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover transition-opacity duration-700"
         />
       </div>
 
@@ -307,7 +315,7 @@ export default function HeroSection() {
           className="relative mx-auto w-full px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-14 lg:px-16 lg:py-16"
         >
           <svg
-            className="absolute inset-0 w-full h-full overflow-visible"
+            className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -358,7 +366,7 @@ export default function HeroSection() {
             </div>
           ))}
 
-          <div className="flex justify-center mb-5 sm:mb-6">
+          <div className="relative z-10 flex justify-center mb-5 sm:mb-6">
             <div
               className="inline-flex max-w-full items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 shadow-lg bg-surface-container/40 backdrop-blur-xl"
               style={{
@@ -379,7 +387,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="text-center mx-auto max-w-container-max">
+          <div className="relative z-10 text-center mx-auto max-w-container-max">
             <div className="absolute inset-0 pointer-events-none z-20 overflow-visible">
               {CURSOR_LABELS.map((item) => (
                 <div
@@ -439,15 +447,10 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto">
-              {HERO_ACTIONS.map((action) => (
-                <a
-                  href={action.href}
-                  className={action.className}
-                  style={action.style}
-                  key={action.label}
-                >
-                  {action.label}
-                  {action.icon === "rocket" ? (
+              {HERO_ACTIONS.map((action) => {
+                const isCalendlyAction = action.actionType === "calendly";
+                const iconEl =
+                  action.icon === "rocket" ? (
                     <svg
                       width="18"
                       height="18"
@@ -466,9 +469,36 @@ export default function HeroSection() {
                     </svg>
                   ) : (
                     <span className="material-symbols-outlined text-[18px]">event</span>
-                  )}
-                </a>
-              ))}
+                  );
+
+                if (isCalendlyAction) {
+                  return (
+                    <a
+                      href={CALENDLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={action.className}
+                      style={action.style}
+                      key={action.label}
+                    >
+                      {action.label}
+                      {iconEl}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    href={action.href}
+                    className={action.className}
+                    style={action.style}
+                    key={action.label}
+                  >
+                    {action.label}
+                    {iconEl}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

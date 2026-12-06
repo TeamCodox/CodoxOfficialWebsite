@@ -1,281 +1,223 @@
-# Codox Official Website
+# Codox Frontend (`frontend`)
 
-A dark, editorial agency website built with React, Vite, and Tailwind CSS. It includes a homepage, filterable portfolio, six service-detail routes, and a privacy policy page, with glass surfaces, responsive navigation, 3D pointer effects, marquees, and reduced-motion support.
+The official web application for **Codox**, built with **Next.js 16** (App Router), **React 19** (with React Compiler enabled), and **Tailwind CSS v4**.
 
-![Codox](src/assets/logo.png)
+---
 
-## Table of contents
+## Table of Contents
 
-- [Features](#features)
-- [Technology stack](#technology-stack)
-- [Project structure](#project-structure)
-- [Routes](#routes)
-- [Getting started](#getting-started)
-- [Available scripts](#available-scripts)
-- [Configuration and content](#configuration-and-content)
-- [Routing and deployment](#routing-and-deployment)
-- [Interactive behavior](#interactive-behavior)
-- [Current integration status](#current-integration-status)
-- [Development notes](#development-notes)
-- [License](#license)
+- [Tech Stack & Versions](#tech-stack--versions)
+- [Next.js & Tooling Configuration](#nextjs--tooling-configuration)
+- [Directory Structure](#directory-structure)
+- [Prerequisites](#prerequisites)
+- [Environment Variables](#environment-variables)
+- [Getting Started](#getting-started)
+- [Routes & SEO Endpoints](#routes--seo-endpoints)
+- [Architecture & Key Patterns](#architecture--key-patterns)
+- [Updating Site Content](#updating-site-content)
 
-## Features
+---
 
-- Responsive homepage with hero, services, projects, team, pricing, testimonials, workflow, FAQ, contact, and footer sections
-- Portfolio page with category filtering and pagination
-- Dedicated detail pages for web development, mobile development, UI/UX design, admin panel development, SEO, and brand identity
-- Privacy policy page with in-page document navigation
-- Shared navigation, UI primitives, loading screen, and page data
-- Pointer-based 3D tilt and radial glare on cards
-- Elastic SVG wireframe interaction in the hero
-- Draggable, spring-animated liquid-glass magnifier on the portfolio
-- Infinite marquee tracks and scroll-reveal animations
-- Mobile navigation drawer with Escape, outside-click, and resize handling
-- Reduced-motion fallbacks and touch-device safeguards
-- Centralized content and technology registries in `src/constants`
+## Tech Stack & Versions
 
-## Technology stack
+Defined in `frontend/package.json`:
 
-| Area | Technology |
-| --- | --- |
-| UI | React 19 |
-| Build | Vite 8 with `@vitejs/plugin-react` |
-| Styling | Tailwind CSS 3.4, PostCSS, Autoprefixer |
-| Icons | Lucide React and Material Symbols |
-| Fonts | Hanken Grotesk, Poppins, Playfair Display |
-| Package lock | npm, lockfile version 3 |
+| Package | Version | Purpose |
+| --- | --- | --- |
+| `next` | `16.5.0` | App Router, static/dynamic rendering, Metadata API |
+| `react` / `react-dom` | `19.3.1` | UI library |
+| `tailwindcss` | `4.3.3` | Utility-first CSS with `@theme` design tokens |
+| `@tailwindcss/turbopack` | `4.3.3` | Turbopack CSS loader for Tailwind v4 |
+| `babel-plugin-react-compiler` | `1.0.0` | Automatic memoization via React Compiler |
+| `lucide-react` | `^1.88.0` | Primary icon library |
+| `react-icons` | `^5.7.0` | Brand & supplemental icons |
+| `eslint` | `^10` | JavaScript/JSX linting |
+| `eslint-config-next` | `16.5.0` | Next.js Core Web Vitals ESLint rules |
 
-The locked dependencies currently resolve to React 19.3.1, Vite 8.3.4, and Lucide React 1.77.0.
+---
 
-## Project structure
+## Next.js & Tooling Configuration
+
+- **`next.config.mjs`**:
+  - `poweredByHeader: false` — removes `X-Powered-By` header.
+  - `cacheComponents: true` & `partialPrefetching: true` — Next.js 16 caching & prefetching optimizations.
+  - `reactCompiler: true` — enables React Compiler (`babel-plugin-react-compiler`).
+  - `turbopack.rules` — wires `*.css` through `@tailwindcss/turbopack`.
+  - `images.remotePatterns` — allows `https://lh3.googleusercontent.com`.
+  - Security headers on `/(.*)`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **`jsconfig.json`**:
+  - Path alias `@/*` maps to `./src/*`.
+- **`eslint.config.mjs`**:
+  - Uses `eslint-config-next/core-web-vitals` and ignores `.next/**`, `out/**`, `build/**`, `next-env.d.ts`.
+
+---
+
+## Directory Structure
 
 ```text
-.
-├── index.html
+frontend/
+├── public/                        # Static favicons (favicon.png, favicon.svg)
+├── src/
+│   ├── app/                       # Next.js App Router pages & metadata routes
+│   │   ├── layout.js              # Root layout, Google Fonts, JSON-LD (Organization, WebSite), AppShell
+│   │   ├── page.js                # Home page (/) with FAQ JSON-LD & all landing sections
+│   │   ├── globals.css            # Tailwind v4 @import + @theme color/spacing/radius tokens
+│   │   ├── error.js               # Global error boundary
+│   │   ├── not-found.js           # Custom 404 page
+│   │   ├── manifest.js            # Web App Manifest (/manifest.webmanifest)
+│   │   ├── robots.js              # /robots.txt generator
+│   │   ├── sitemap.js             # /sitemap.xml generator (static + 9 service routes)
+│   │   ├── opengraph-image.js     # Dynamic OG image generator
+│   │   ├── twitter-image.js       # Dynamic Twitter card image generator
+│   │   ├── portfolio/page.js      # Portfolio showcase (/portfolio)
+│   │   ├── services/[slug]/page.js# Dynamic SSG service pages (/services/[slug])
+│   │   ├── privacy-policy/page.js # Privacy Policy (/privacy-policy)
+│   │   └── terms-of-service/page.js # Terms of Service (/terms-of-service)
+│   ├── assets/                    # Local images, SVGs, and expertise/tech-stack logos
+│   ├── components/
+│   │   ├── AppShell.jsx           # Client shell: route transition LoadingBar + useSiteInteractions
+│   │   ├── common/                # Header, Marquee, LiquidGlassMagnifier
+│   │   ├── legal/components/      # LegalHero, LegalContent, LegalSection, LegalContactInformation
+│   │   ├── portfolio/             # PortfolioHero, PortfolioProjects, PortfolioCta
+│   │   ├── sections/              # Landing sections (Hero, Services, Projects, Team, Pricing, etc.)
+│   │   │   └── pricing/           # PricingCard, PricingModal, PlanComparison
+│   │   ├── services/              # ServiceDetailHero, ServiceFeatureGrid, ServiceProcess, ServiceTechStack
+│   │   └── ui/                    # Reusable primitives (BentoCard, Button, LiquidGlass, TurnstileWidget, etc.)
+│   ├── constants/                 # Centralized site content & configuration
+│   │   ├── contact.js             # Contact info & social links
+│   │   ├── faqs.js                # FAQ items
+│   │   ├── hero.js                # Hero copy & CTAs
+│   │   ├── index.js               # Barrel export
+│   │   ├── legal.js               # Privacy Policy & Terms of Service content
+│   │   ├── navigation.js          # Header & footer navigation links
+│   │   ├── pricing.js             # Pricing plans & comparison matrix
+│   │   ├── projects.js            # Portfolio projects & case studies
+│   │   ├── services.js            # 9 services, slugs, features, & stack mappings
+│   │   ├── team.js                # Team members
+│   │   ├── techstack.js           # Tech stack logos & categories
+│   │   ├── testimonials.js        # Client testimonials
+│   │   └── workflow.js            # Process/workflow steps
+│   ├── context/
+│   │   └── LoadingContext.jsx     # Exposes loading state from AppShell
+│   ├── hooks/
+│   │   └── useSiteInteractions.js # 3D bento card tilt, pointer glare, & scroll reveal observers
+│   └── lib/
+│       ├── calendly.js            # Lazy-loads Calendly widget script/CSS & manages body scroll lock
+│       ├── seo.js                 # SITE_URL, SITE_CONFIG, createMetadata(), & JSON-LD schema builders
+│       └── utils.js               # Shared helper utilities
+├── .env.example
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.mjs
 ├── package.json
-├── package-lock.json
-├── postcss.config.js
-├── tailwind.config.js
-├── vite.config.js
-└── src/
-    ├── App.jsx                 # Route switching, loading state, and hash scrolling
-    ├── main.jsx                # React entry point
-    ├── assets/                 # Brand, loader, hero, and technology logos
-    ├── components/
-    │   ├── common/             # Header, marquee, and liquid magnifier
-    │   ├── legal/              # Privacy policy page components
-    │   ├── portfolio/          # Portfolio hero, project grid, and CTA
-    │   ├── sections/           # Homepage sections
-    │   ├── services/           # Service detail sections
-    │   └── ui/                 # Reusable cards, headings, buttons, and effects
-    ├── constants/              # Navigation and all content registries
-    ├── context/                # Loading provider
-    ├── hooks/                  # Shared DOM interaction lifecycle
-    ├── lib/                    # Small utilities
-    ├── pages/                  # Top-level portfolio, privacy, and service pages
-    └── styles/
-        └── index.css           # Tailwind directives and global animations
+└── README.md
 ```
 
-Important source locations:
+---
 
-- `src/App.jsx` contains the complete client-side route switch.
-- `src/constants/index.js` re-exports the content modules.
-- `src/components/ui/index.js` re-exports reusable UI primitives.
-- `src/hooks/useSiteInteractions.js` manages card tilt, glare, reveal, and cleanup behavior.
-- `src/styles/index.css` contains custom keyframes and global scroll behavior.
+## Prerequisites
 
-## Routes
+- **Node.js** `v20.18+` (recommended `v22+` / `v24+`)
+- **Backend API** running (see [`backend/README.md`](../backend/README.md)) for contact form submissions
 
-| Route | Source | Purpose |
-| --- | --- | --- |
-| `/` | `src/App.jsx` | Main agency landing page |
-| `/portfolio` | `src/pages/PortfolioPage.jsx` | Filterable project archive |
-| `/privacy-policy` | `src/pages/PrivacyPolicyPage.jsx` | Privacy policy document |
-| `/services/web-development` | `src/pages/ServiceDetailPage.jsx` | Web development detail |
-| `/services/mobile-development` | `src/pages/ServiceDetailPage.jsx` | Mobile development detail |
-| `/services/ui-ux-design` | `src/pages/ServiceDetailPage.jsx` | UI/UX design detail |
-| `/services/admin-panel-development` | `src/pages/ServiceDetailPage.jsx` | Admin panel detail |
-| `/services/seo-services` | `src/pages/ServiceDetailPage.jsx` | SEO services detail |
-| `/services/brand-identity` | `src/pages/ServiceDetailPage.jsx` | Brand identity detail |
+---
 
-Hash links such as `/#services`, `/#projects`, and `/#contact` scroll to sections after navigation. Unknown service slugs render a “Service not found” state.
+## Environment Variables
 
-## Getting started
-
-### Prerequisites
-
-- Node.js 20.19+ or 22.12+
-- npm
-
-These versions satisfy the engine requirement used by the locked Vite 8 toolchain.
-
-### Installation
+Copy `.env.example` to `.env.local`:
 
 ```bash
+cp .env.example .env.local
+```
+
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | No | `https://codox.in` | Canonical base URL for metadata, `sitemap.xml`, `robots.txt`, and JSON-LD (falls back to `VERCEL_PROJECT_PRODUCTION_URL` if set) |
+| `NEXT_PUBLIC_API_URL` | No | `http://localhost:5001` | Base URL of the Express backend (`ContactSection.jsx` posts to `${NEXT_PUBLIC_API_URL}/api/contact`) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommended | `""` | Cloudflare Turnstile public site key rendered by `TurnstileWidget.jsx` |
+| `NEXT_PUBLIC_CALENDLY_URL` | No | `https://calendly.com/codoxofficial/30min` | Calendly scheduling URL opened by `src/lib/calendly.js` |
+
+---
+
+## Getting Started
+
+```bash
+cd frontend
 npm install
-```
-
-Use `npm ci` for a clean install that exactly follows `package-lock.json`.
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`.
+Open `http://localhost:3000` in your browser.
 
-### Production build
+### Scripts
 
-```bash
-npm run build
-npm run preview
-```
+| Script | Command | Description |
+| --- | --- | --- |
+| `npm run dev` | `next dev` | Start Next.js development server |
+| `npm run build` | `next build` | Create optimized production build |
+| `npm start` | `next start` | Run production server (after `npm run build`) |
+| `npm run lint` | `eslint` | Run ESLint across the project |
 
-`npm run build` writes the static site to `dist/`. `npm run preview` serves that output locally.
+---
 
-The production build is currently verifiable and succeeds with Vite 8.
+## Routes & SEO Endpoints
 
-## Available scripts
+### Pages
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create an optimized production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
+| Route | Source | Rendering | Description |
+| --- | --- | --- | --- |
+| `/` | `src/app/page.js` | Static | Main landing page (Hero, Services, Projects, Team, Pricing, Testimonials, Workflow, FAQ, Contact, Footer) |
+| `/portfolio` | `src/app/portfolio/page.js` | Static | Full portfolio showcase with projects, CTA, FAQ, and Contact |
+| `/services/[slug]` | `src/app/services/[slug]/page.js` | Static (`generateStaticParams`) | Dedicated service detail pages |
+| `/privacy-policy` | `src/app/privacy-policy/page.js` | Static | Privacy Policy page |
+| `/terms-of-service` | `src/app/terms-of-service/page.js` | Static | Terms of Service page |
 
-There is no test runner or linter configured in `package.json`.
+**Available `/services/[slug]` routes** (defined in `src/constants/services.js`):
+- `/services/web-development`
+- `/services/mobile-development`
+- `/services/ui-ux-design`
+- `/services/admin-panel-development`
+- `/services/seo-services`
+- `/services/ai-automation`
+- `/services/ecommerce-development`
+- `/services/backend-development-apis`
+- `/services/website-maintenance`
 
-## Configuration and content
+### Metadata & Special Files
 
-Tailwind theme tokens are defined in `tailwind.config.js`. The global stylesheet is `src/styles/index.css`.
+- `/sitemap.xml` (`src/app/sitemap.js`) — Lists `/`, `/portfolio`, `/privacy-policy`, `/terms-of-service`, and all 9 `/services/[slug]` pages.
+- `/robots.txt` (`src/app/robots.js`) — Allows `/`, disallows `/api/` and `/_next/`, and links to `sitemap.xml`.
+- `/manifest.webmanifest` (`src/app/manifest.js`) — PWA manifest (`#000000` theme & background).
+- `opengraph-image.js` & `twitter-image.js` — Dynamic social preview images.
 
-### Navigation
+---
 
-Edit `src/constants/navigation.js`:
+## Architecture & Key Patterns
 
-- `NAV_ITEMS` — header links
-- `FOOTER_SECTIONS` — footer columns
-- `FOOTER_SOCIAL_LINKS` — footer social profiles
+1. **Global Shell & Interactions (`AppShell.jsx` + `useSiteInteractions.js`)**:
+   - Wraps all routes in `RootLayout` (`src/app/layout.js`).
+   - Displays `LoadingBar` on initial load and route transitions via `LoadingContext`.
+   - Re-binds `useSiteInteractions` on route changes to power 3D tilt/glare on `.bento-card-wrapper` elements and scroll-reveal animations (respecting `prefers-reduced-motion` and touch devices).
+   - Handles smooth scrolling to URL `#hash` targets after navigation.
+2. **Contact Form & Cloudflare Turnstile (`ContactSection.jsx` + `TurnstileWidget.jsx`)**:
+   - `TurnstileWidget.jsx` lazily injects `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit` in dark theme.
+   - `ContactSection.jsx` prevents submission until `turnstileToken` is present, sends `POST ${NEXT_PUBLIC_API_URL}/api/contact`, and resets the Turnstile widget after every submission attempt.
+3. **Calendly Integration (`src/lib/calendly.js`)**:
+   - Dynamically loads Calendly's external script and stylesheet only when triggered, and locks background page scroll while the `.calendly-overlay` modal is open.
+4. **SEO & Structured Data (`src/lib/seo.js`)**:
+   - `RootLayout` injects `Organization` and `WebSite` JSON-LD schemas.
+   - Individual pages inject `FAQPage`, `Service`, `CollectionPage`/`ItemList` (portfolio), and `BreadcrumbList` schemas via `serializeJsonLd()`.
+5. **Typography (`src/app/layout.js` & `src/app/globals.css`)**:
+   - Loads Google Fonts via `next/font/google`: `Hanken_Grotesk`, `Poppins`, `Playfair_Display` (italic), `Geist`, and `Aref_Ruqaa_Ink`, exposed as CSS variables (`--font-*`).
 
-The header resolves links differently based on whether it is fixed on the homepage or absolute on another page.
+---
 
-### Services
+## Updating Site Content
 
-Edit `src/constants/services.js`:
+All marketing copy and structured data live in `src/constants/`:
 
-- `SERVICES` — homepage service cards
-- `SERVICE_CONTENT` — copy for service-detail routes
-- `SERVICE_STACK_KEYS` — mapping between route slugs and technology-stack registries
-
-### Technology stacks
-
-Edit `src/constants/techstack.js`:
-
-- `TECH` — one-time registry for names and logo assets
-- `TECH_STACK` — technology groups for each service
-
-Technology details are presented in `src/components/services/ServiceTechStack.jsx`.
-
-### Projects
-
-Edit `src/constants/projects.js` and add or update entries in `PROJECTS`:
-
-```js
-{
-  number: "05",
-  title: "Example Product",
-  category: "Product Platform",
-  code: "// product.launch()",
-  image: "/path-to-preview.png",
-  imagePosition: "top center",
-  description: "Short description of the project.",
-  tags: ["React", "Tailwind CSS"],
-}
-```
-
-The same data is used by the homepage and portfolio. The portfolio currently duplicates the four real entries to generate 24 sample cards; set `USE_SAMPLE_DATA` and `SAMPLE_PROJECT_COUNT` in `src/components/portfolio/PortfolioProjects.jsx` to switch or tune this behavior.
-
-### Other content
-
-| Module | Primary export |
-| --- | --- |
-| `src/constants/pricing.js` | `PRICING_PLANS` |
-| `src/constants/testimonials.js` | `TESTIMONIALS` |
-| `src/constants/workflow.js` | `WORKFLOW` |
-| `src/constants/team.js` | `TEAM_MEMBERS` |
-| `src/constants/faqs.js` | `FAQS` |
-| `src/constants/contact.js` | `CONTACT_INFO`, `CONTACT_SOCIALS` |
-| `src/constants/hero.js` | Hero wireframe, cursor, and action data |
-| `src/constants/legal.js` | Privacy policy metadata, sections, and contact |
-
-## Routing and deployment
-
-Routing is implemented with browser `window.location.pathname` and `popstate`; it does not use React Router or another routing library.
-
-For a static host, configure an SPA fallback so every route serves `index.html`:
-
-- Netlify: create `_redirects` containing `/* /index.html 200`
-- Vercel: add framework-appropriate rewrite rules or deploy through Vite detection
-- Apache: enable a fallback rewrite to `index.html`
-- nginx: route unresolved paths to `index.html`
-
-Example nginx location:
-
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
-
-Because the project uses root-relative URLs, deploy it at the domain root or update asset and navigation URLs when hosting below a subpath.
-
-## Interactive behavior
-
-### Loading screen
-
-`LoadingBar` displays for 2 seconds on initial or route-level loads and honors `prefers-reduced-motion`.
-
-### Cards and reveals
-
-`useSiteInteractions` adds pointer tilt and radial glare to supported fine-pointer devices. It reveals project, team, and pricing cards with `IntersectionObserver`, and skips or disables those effects for reduced-motion users and touch devices.
-
-### Hero
-
-The hero models a wireframe with points and springs. Pointer movement or drag can deform edges, while pointer capture and boundary limits keep the interaction controlled.
-
-### Portfolio magnifier
-
-`LiquidGlassMagnifier` provides dragging and throwing with velocity, damping, and boundary bounce. `LiquidGlass` supplies the SVG/canvas displacement filter used by the magnifier.
-
-### Marquees
-
-Marquee tracks move in both directions and pause on hover where supported. Reduced-motion CSS should stop or suppress decorative movement.
-
-## Current integration status
-
-Some UI is intentionally decorative or awaiting a real backend integration:
-
-- The contact form prevents browser submission but does not send data anywhere.
-- Social and community entries in `src/constants/contact.js` may point to placeholder domains or `#`.
-- Several footer links are placeholders, including Terms of Service and Cookie Policy.
-- The portfolio currently uses sample pagination populated from the same four entries in `PROJECTS`.
-- Project cards load remote Google-hosted image URLs.
-- The privacy policy content and legal contact details are sample content that should be reviewed before production use.
-- No analytics, CMS, database, authentication, or form-service integration is configured.
-
-These items should be completed before using the site for a live business.
-
-## Development notes
-
-- Prefer editing constants instead of duplicating copy inside section components.
-- Use the UI exports in `src/components/ui/index.js` for shared visual primitives.
-- Add route-aware cleanup to new global DOM effects and respect `prefers-reduced-motion`.
-- Keep internal navigation rooted at `/` or `/#section` so hash navigation works across pages.
-- Replace placeholder or remote project assets with reviewed, locally or canonically hosted resources.
-- Add tests and linting before production; neither is currently configured.
-
-## License
-
-No license file or license declaration is currently present in this repository. All usage, distribution, and modification rights should be clarified before public release.
+- **Add or edit a service**: Update `SERVICES`, `SERVICE_CONTENT`, and `SERVICE_STACK_KEYS` in `src/constants/services.js`. `generateStaticParams()` and `sitemap.js` pick up new slugs automatically.
+- **Add a portfolio project**: Edit `src/constants/projects.js`.
+- **Update pricing tiers**: Edit `src/constants/pricing.js`.
+- **Update FAQs, Team, Testimonials, or Workflow**: Edit `faqs.js`, `team.js`, `testimonials.js`, or `workflow.js`.
+- **Update legal copy**: Edit `src/constants/legal.js`.

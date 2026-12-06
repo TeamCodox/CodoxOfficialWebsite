@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import {
   Activity,
   Cloud,
@@ -177,10 +180,11 @@ function TechLogo({ tech }) {
 
   if (tech.image && !imgError) {
     return (
-      <img
+      <Image
         src={tech.image}
         alt=""
-        loading="lazy"
+        width={32}
+        height={32}
         draggable={false}
         onError={() => setImgError(true)}
         className="h-8 w-8 object-contain opacity-95 transition-all duration-300 group-hover/chip:scale-110 group-hover/chip:opacity-100"

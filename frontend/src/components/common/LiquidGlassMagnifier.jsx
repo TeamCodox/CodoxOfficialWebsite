@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { LiquidGlass } from "../ui/LiquidGlass";
 

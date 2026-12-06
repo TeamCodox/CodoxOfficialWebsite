@@ -1,5 +1,9 @@
+"use client";
+
 import React, { useRef } from "react";
+import Link from "next/link";
 import { Magnetic } from "../ui";
+import { CALENDLY_URL } from "../../lib/calendly";
 
 export default function PortfolioCta({
   onStartProject,
@@ -193,7 +197,7 @@ export default function PortfolioCta({
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary">
-                    Next-Gen Delivery
+                    LET&apos;S BUILD TOGETHER
                   </span>
                 </div>
               </div>
@@ -215,13 +219,13 @@ export default function PortfolioCta({
                   </span>
                 </h2>
                 <p className="mx-auto max-w-2xl text-base leading-relaxed text-secondary/70 md:text-lg">
-                  Initiate the alpha phase of your project. We combine strategic design with elite engineering to build what&apos;s next.
+                  First impressions are won in three seconds. Let&apos;s make sure your competitors lose theirs.
                 </p>
               </div>
 
               <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-5">
                 <Magnetic>
-                  <a
+                  <Link
                     href={startHref}
                     onClick={onStartProject}
                     className="group/btn relative inline-flex w-full sm:w-auto justify-center items-center gap-2.5 overflow-hidden rounded-full px-7 sm:px-8 py-3.5 sm:py-4 font-body-md font-bold text-black shadow-[0_0_0_1px_rgba(255,255,255,0.2),0_8px_24px_-12px_rgba(255,255,255,0.25)] transition-all duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.3),0_10px_28px_-12px_rgba(255,255,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.96]"
@@ -242,12 +246,14 @@ export default function PortfolioCta({
                     >
                       north_east
                     </span>
-                  </a>
+                  </Link>
                 </Magnetic>
 
                 <Magnetic>
-                  <button
-                    type="button"
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={onScheduleDemo}
                     className="group/btn2 relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 sm:px-8 py-3.5 sm:py-4 font-bold text-on-surface backdrop-blur-md transition-all duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:shadow-[0_4px_20px_-12px_rgba(255,255,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.96]"
                     style={{ fontFamily: "Poppins, sans-serif" }}
@@ -263,7 +269,7 @@ export default function PortfolioCta({
                       calendar_today
                     </span>
                     <span className="relative">Schedule a Demo</span>
-                  </button>
+                  </a>
                 </Magnetic>
               </div>
 

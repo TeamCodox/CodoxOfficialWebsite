@@ -1,9 +1,9 @@
 import React from "react";
 import Header from "../../common/Header";
 import { SectionBadge } from "../../ui";
-import { LEGAL_PAGE_METADATA } from "../../../constants/legal";
+import { LEGAL_DOCUMENTS } from "../../../constants/legal";
 
-export default function LegalHero() {
+export default function LegalHero({ metadata = LEGAL_DOCUMENTS.privacy.metadata }) {
   return (
     <section
       className="relative flex min-h-[380px] sm:min-h-[420px] items-center overflow-hidden bg-[#0e0e0e] px-margin-mobile pt-28 pb-16 sm:pt-32 sm:pb-20 md:py-24 md:pt-36 md:px-margin-desktop"
@@ -44,20 +44,20 @@ export default function LegalHero() {
 
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center pt-8 text-center">
         <SectionBadge
-          label={LEGAL_PAGE_METADATA.eyebrow}
+          label={metadata.eyebrow}
           className="mb-6 px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.3em] text-white/90"
         />
 
         <h1 className="mb-6 sm:mb-8 text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] font-bold leading-[0.98] tracking-tighter text-white drop-shadow-[0_8px_32px_rgba(173,198,255,0.18)]">
-          {LEGAL_PAGE_METADATA.title}
+          {metadata.title}
         </h1>
 
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
           <span className="font-mono text-[12px] uppercase tracking-widest text-white/70">
-            {LEGAL_PAGE_METADATA.version}
+            {metadata.version}
           </span>
           <span className="font-mono text-[12px] uppercase tracking-widest text-white/70">
-            {LEGAL_PAGE_METADATA.lastUpdated}
+            {metadata.lastUpdated}
           </span>
         </div>
       </div>

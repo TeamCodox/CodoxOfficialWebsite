@@ -1,42 +1,41 @@
-# Dependencies
-node_modules/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Production build
-dist/
-dist-ssr/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# testing
+/coverage
 
-# Debug logs
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
-pnpm-debug.log*
-lerna-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Package manager files
-.npm/
+# env files (can opt-in for committing if needed)
+.env*
 
-# Testing and coverage
-coverage/
+# vercel
+.vercel
 
-# Editor and IDE files
-.vscode/*
-!.vscode/extensions.json
-.idea/
-*.swp
-*.swo
-
-# Operating system files
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Local development files
-*.local
-
-# Vite
-vite.config.*.timestamp-*
-vite.config.ts.timestamp-*
+# typescript
+*.tsbuildinfo
+next-env.d.ts

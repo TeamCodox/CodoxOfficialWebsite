@@ -1,21 +1,12 @@
+"use client";
+
 import React, { useState, useRef, useLayoutEffect } from "react";
 import { ProjectCard } from "../sections/ProjectsSection";
 import { PROJECTS } from "../../constants/projects";
 
 const ALL_CATEGORY = "All Projects";
-const PROJECTS_PER_PAGE = 6;
-const USE_SAMPLE_DATA = true;
-const SAMPLE_PROJECT_COUNT = 24;
-
-const SAMPLE_PROJECTS =
-  PROJECTS.length > 0
-    ? Array.from(
-        { length: SAMPLE_PROJECT_COUNT },
-        (_, i) => PROJECTS[i % PROJECTS.length]
-      )
-    : [];
-
-const ALL_PROJECTS = USE_SAMPLE_DATA ? SAMPLE_PROJECTS : PROJECTS;
+const PROJECTS_PER_PAGE = 4;
+const ALL_PROJECTS = PROJECTS;
 
 function getPageItems(current, total) {
   if (total <= 7) {
@@ -144,7 +135,7 @@ export default function PortfolioProjects() {
           </div>
 
           <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.25em] text-white/40 uppercase">
-            <span>INDEX // 01—04</span>
+            <span>INDEX // 01—{String(ALL_PROJECTS.length).padStart(2, "0")}</span>
             <span className="hidden sm:inline text-white/20">|</span>
             <span className="hidden sm:inline text-white/60">2025 — 2026</span>
           </div>
@@ -188,7 +179,7 @@ export default function PortfolioProjects() {
                 className="text-white text-base md:text-lg font-medium tracking-tight"
                 style={{ fontFamily: '"Hanken Grotesk", sans-serif' }}
               >
-                04 Featured Builds
+                {String(ALL_PROJECTS.length).padStart(2, "0")} Featured Builds
               </span>
             </div>
 

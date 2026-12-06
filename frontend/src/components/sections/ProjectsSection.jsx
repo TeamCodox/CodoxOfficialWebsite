@@ -1,4 +1,6 @@
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "../ui";
 import { PROJECTS } from "../../constants/projects";
@@ -45,11 +47,12 @@ export function ProjectCard({ project }) {
           <a href={link} target="_blank" rel="noopener noreferrer">
 
           <div className="relative mb-4 sm:mb-5 aspect-video w-full shrink-0 overflow-hidden rounded-md border border-white/[0.08] bg-[#050505]">
-            <img
+            <Image
               src={image}
               alt={title}
-              loading="lazy"
-              className="project-image h-full w-full object-cover brightness-[0.95] transition-all duration-700 group-hover:scale-[1.03] group-hover:brightness-100"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="project-image object-cover brightness-[0.95] transition-all duration-700 group-hover:scale-[1.03] group-hover:brightness-100"
               style={{
                 objectPosition: imagePosition,
                 transform: "translate(0px, 0px) scale(1)",
@@ -141,7 +144,7 @@ export default function ProjectsSection() {
         />
 
         <div className="relative z-10 grid auto-rows-fr grid-cols-1 gap-5 text-left md:grid-cols-2 md:gap-6">
-          {PROJECTS.map((project) => (
+          {PROJECTS.slice(0, 4).map((project) => (
             <ProjectCard key={project.number} project={project} />
           ))}
         </div>
@@ -153,7 +156,7 @@ export default function ProjectsSection() {
               className="hidden h-px max-w-[140px] flex-grow bg-gradient-to-r from-transparent to-white/10 sm:block"
             />
 
-            <a
+            <Link
               href="/portfolio"
               className="group/view-more relative inline-flex max-w-full items-center gap-3 sm:gap-4 overflow-hidden rounded-full border border-white/10 bg-[#0d0d0d] py-2 sm:py-2.5 pl-5 sm:pl-7 pr-2 sm:pr-2.5 text-white shadow-[0_10px_30px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.07)] transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-[#121212]"
             >
@@ -190,7 +193,7 @@ export default function ProjectsSection() {
                   className="absolute -translate-x-7 translate-y-7 transition-transform duration-500 ease-out group-hover/view-more:translate-x-0 group-hover/view-more:translate-y-0"
                 />
               </span>
-            </a>
+            </Link>
 
             <div
               aria-hidden="true"
@@ -199,7 +202,7 @@ export default function ProjectsSection() {
           </div>
 
           <span className="mt-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-secondary/40">
-            Full Archive &bull; 2023 &mdash; 2026
+            Full Archive &bull; 2025 &mdash; 2026
           </span>
         </div>
       </div>

@@ -1,11 +1,15 @@
+"use client";
+
 import React, { useCallback, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import { SectionBadge, TurnstileWidget } from "../ui";
 import { CONTACT_INFO, CONTACT_SOCIALS } from "../../constants/contact";
 import { SERVICES } from "../../constants/services";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5001";
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:5001";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 const INITIAL_FORM_STATE = {
   name: "",
@@ -161,50 +165,29 @@ export default function ContactSection() {
                 </p>
 
                 <div className="flex flex-wrap gap-3 sm:gap-4">
-                  {CONTACT_SOCIALS.map((social) => (
+                  {CONTACT_SOCIALS.map(({ name, href, icon: Icon }) => (
                     <a
-                      key={social.name}
-                      href={social.href}
-                      aria-label={social.name}
+                      key={name}
+                      href={href}
+                      aria-label={name}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group/icon relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 hover:bg-primary/20 hover:border-primary/50 hover:shadow-[0_0_25px_rgba(173,198,255,0.4)] hover:scale-[1.02]"
                     >
-                      {social.type === "svg" ? (
-                        <svg
-                          className="w-6 h-6 text-secondary group-hover/icon:text-primary transition-colors"
-                          fill="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path d={social.path} />
-                        </svg>
-                      ) : (
-                        <span className="material-symbols-outlined text-secondary group-hover/icon:text-primary transition-colors text-2xl">
-                          {social.iconName}
-                        </span>
-                      )}
+                      <Icon
+                        className="w-5 h-5 sm:w-6 sm:h-6 text-secondary group-hover/icon:text-primary transition-colors"
+                        aria-hidden="true"
+                      />
                     </a>
                   ))}
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-white/5 flex items-center gap-3 group/address">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 group-hover/address:border-primary/30 group-hover/address:bg-primary/5">
-                    <svg
+                    <MapPin
                       className="w-5 h-5 text-primary/60 group-hover/address:text-primary transition-colors"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-                      />
-                    </svg>
+                      aria-hidden="true"
+                    />
                   </div>
                   <div>
                     <p className="text-secondary/50 text-[10px] font-bold uppercase tracking-[0.2em] mb-0.5">
@@ -384,23 +367,27 @@ export default function ContactSection() {
                 }}
               >
                 {isSubmitting ? "Submitting..." : "Submit Request"}
-                <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover/submit:translate-x-1">
-                  arrow_forward
-                </span>
+                <ArrowRight
+                  className="w-5 h-5 transition-transform duration-300 group-hover/submit:translate-x-1"
+                  aria-hidden="true"
+                />
               </button>
 
               <p className="text-center text-secondary/60 text-[12px] font-body-md">
                 By submitting, you agree to our{" "}
-                <a href="#" className="underline hover:text-primary transition-colors">
+                <Link
+                  href="/terms-of-service"
+                  className="underline hover:text-primary transition-colors"
+                >
                   Terms of Service
-                </a>{" "}
+                </Link>{" "}
                 and{" "}
-                <a
+                <Link
                   href="/privacy-policy"
                   className="underline hover:text-primary transition-colors"
                 >
                   Privacy Policy
-                </a>
+                </Link>
                 .
               </p>
             </div>

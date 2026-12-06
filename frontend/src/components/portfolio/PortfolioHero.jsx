@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useRef } from "react";
+import Link from "next/link";
 import Header from "../common/Header";
 import LiquidGlassMagnifier from "../common/LiquidGlassMagnifier";
 import Marquee from "../common/Marquee";
@@ -57,7 +60,7 @@ export default function PortfolioHero({ isLoading: propLoading }) {
         <div className="text-center mx-auto max-w-4xl">
           <div className="flex justify-center mb-6 md:mb-7">
             <SectionBadge
-              label="Pioneering Next-Gen Digital Infrastructure"
+              label="Designed for Growth. Built to Last."
               className="px-3.5 py-2 font-mono tracking-[0.22em] text-white/85 text-[9px] sm:text-[10px]"
             />
           </div>
@@ -82,23 +85,23 @@ export default function PortfolioHero({ isLoading: propLoading }) {
           </div>
 
           <p className="mt-6 md:mt-7 font-body-md text-[15px] sm:text-[17px] md:text-lg max-w-xl mx-auto leading-relaxed text-white/75">
-            A curated gallery of high-impact digital products and experiences we&apos;ve engineered for visionary brands.
+            A hand-picked showcase of the digital experiences we&apos;ve crafted for brands ready to lead.
           </p>
 
           <div className="mt-7 md:mt-8 flex justify-center">
-            <a
+            <Link
               href="#projects"
               className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-sm font-bold text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/25 transition-all duration-300"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
               <Grid2X2 aria-hidden="true" size={18} className="text-white" />
-              <span className="tracking-tight">View Case Studies</span>
+              <span className="tracking-tight">View Projects</span>
               <ArrowRight
                 aria-hidden="true"
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

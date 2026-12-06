@@ -1,7 +1,11 @@
+"use client";
+
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Plus, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui";
 import { FAQS } from "../../constants/faqs";
+import { CALENDLY_URL } from "../../lib/calendly";
 
 export default function FaqSection() {
   const [openFaq, setOpenFaq] = useState(null);
@@ -45,7 +49,7 @@ export default function FaqSection() {
                   <Sparkles aria-hidden="true" size={21} strokeWidth={1.7} />
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.12em] text-secondary/55">
-                  // let’s talk()
+                  {"// let’s talk()"}
                 </span>
               </div>
 
@@ -76,7 +80,9 @@ export default function FaqSection() {
 
                 <div className="mt-6 flex flex-col gap-3">
                   <a
-                    href="#contact"
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#e2e2e2] to-[#c6c6c7] px-5 py-3 text-sm font-semibold text-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_4px_18px_rgba(173,198,255,0.12)] transition-all duration-300 hover:scale-[0.98] hover:shadow-[0_0_25px_rgba(173,198,255,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     Start a conversation
@@ -86,8 +92,8 @@ export default function FaqSection() {
                       className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                     />
                   </a>
-                  <a
-                    href="#services"
+                  <Link
+                    href="/#services"
                     className="group/services inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-5 py-2.5 text-sm font-medium text-secondary/80 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     Explore our services
@@ -96,7 +102,7 @@ export default function FaqSection() {
                       size={15}
                       className="transition-transform duration-300 group-hover/services:translate-x-1"
                     />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
