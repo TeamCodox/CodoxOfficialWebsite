@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 /**
  * Button
@@ -60,6 +61,14 @@ export default function Button({
   );
 
   if (href) {
+    const isInternal = href.startsWith("/") || href.startsWith("#");
+    if (isInternal) {
+      return (
+        <Link href={href} className={mergedClasses} style={mergedStyles} {...props}>
+          {content}
+        </Link>
+      );
+    }
     return (
       <a href={href} className={mergedClasses} style={mergedStyles} {...props}>
         {content}

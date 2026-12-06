@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeader } from "../ui";
@@ -11,11 +13,11 @@ function TestimonialCard({ item, className = "" }) {
       className={`group relative isolate flex flex-shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] via-white/[0.035] to-white/[0.015] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-300 before:absolute before:right-6 before:top-2 before:font-serif before:text-7xl before:leading-none before:text-primary/10 before:content-['“'] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)] md:p-8 md:before:right-7 md:before:text-8xl ${className}`}
     >
       <p className="relative z-10 mb-6 text-[15px] leading-7 text-white/85 md:mb-8 md:text-base">
-        "{item.quotePrefix}
+        &ldquo;{item.quotePrefix}
         <span className="rounded-sm bg-primary/20 px-1 text-primary">
           {item.highlight}
         </span>
-        {item.quoteSuffix}"
+        {item.quoteSuffix}&rdquo;
       </p>
       <div className="flex items-center gap-3.5 md:gap-4">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-bright text-sm font-bold text-primary md:h-12 md:w-12 md:text-base">

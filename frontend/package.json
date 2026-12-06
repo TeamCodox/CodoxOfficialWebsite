@@ -1,26 +1,25 @@
 {
-  "name": "codox-react-website",
+  "name": "frontend",
+  "version": "0.1.0",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
-    "lucide-react": "^1.77.0",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-icons": "^5.7.0",
-    "vercel": "^68.6.0",
-    "vite": "latest"
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
-    "@tailwindcss/forms": "^0.5.10",
-    "autoprefixer": "latest",
-    "postcss": "latest",
-    "tailwindcss": "^3.4.17"
+    "@tailwindcss/turbopack": "4.3.3",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3"
   }
 }

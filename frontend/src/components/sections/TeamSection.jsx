@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
+import Image from "next/image";
 import { SectionHeader } from "../ui";
 import { TEAM_MEMBERS } from "../../constants/team";
 
@@ -115,11 +118,12 @@ export default function TeamSection() {
                   <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:20px_20px] z-0" />
 
                   {/* Full-size photo: slow zoom and a gentle dim on hover */}
-                  <img
+                  <Image
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}
-                    loading="lazy"
-                    className={`team-image absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out will-change-transform motion-reduce:transition-none ${
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`team-image object-cover object-top transition-all duration-700 ease-out will-change-transform motion-reduce:transition-none ${
                       isRevealed
                         ? "scale-105 brightness-[0.55]"
                         : "scale-100 brightness-100 group-hover:scale-105 group-hover:brightness-[0.55] group-focus-within:scale-105 group-focus-within:brightness-[0.55]"

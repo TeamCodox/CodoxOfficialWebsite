@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
 
@@ -88,13 +90,7 @@ export function LiquidGlass({
   const [filter, setFilter] = useState(null);
   const [mode, setMode] = useState("pending");
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) {
-      setMode("opaque");
-    } else if (isSafariLike() || !supportsUrlBackdropFilter()) {
-      setMode("simple");
-    }
-  }, []);
+  useEffect(() => { let cancelled = false; queueMicrotask(() => { if (cancelled) return; if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) { setMode("opaque"); } else if (isSafariLike() || !supportsUrlBackdropFilter()) { setMode("simple"); } }); return () => { cancelled = true; }; }, []);
 
   useEffect(() => {
     const element = rootRef.current;

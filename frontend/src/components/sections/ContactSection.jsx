@@ -1,12 +1,15 @@
+"use client";
+
 import React, { useCallback, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { SectionBadge, TurnstileWidget } from "../ui";
 import { CONTACT_INFO, CONTACT_SOCIALS } from "../../constants/contact";
 import { SERVICES } from "../../constants/services";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5001";
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:5001";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 const INITIAL_FORM_STATE = {
   name: "",
@@ -372,19 +375,19 @@ export default function ContactSection() {
 
               <p className="text-center text-secondary/60 text-[12px] font-body-md">
                 By submitting, you agree to our{" "}
-                <a
+                <Link
                   href="/terms-of-service"
                   className="underline hover:text-primary transition-colors"
                 >
                   Terms of Service
-                </a>{" "}
+                </Link>{" "}
                 and{" "}
-                <a
+                <Link
                   href="/privacy-policy"
                   className="underline hover:text-primary transition-colors"
                 >
                   Privacy Policy
-                </a>
+                </Link>
                 .
               </p>
             </div>

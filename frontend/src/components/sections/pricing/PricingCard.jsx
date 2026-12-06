@@ -1,4 +1,8 @@
+"use client";
+
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CheckIcon } from "../../ui";
 
@@ -139,7 +143,7 @@ export default function PricingCard({ plan, onOpenModal }) {
           )}
         </div>
 
-        <a
+        <Link
           href={plan.getStartedHref}
           className={
             plan.highlighted
@@ -152,7 +156,7 @@ export default function PricingCard({ plan, onOpenModal }) {
           <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover:translate-x-1">
             arrow_forward
           </span>
-        </a>
+        </Link>
 
         {plan.sampleProjects?.length > 0 && (
           <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/[0.08] relative z-10">
@@ -169,13 +173,14 @@ export default function PricingCard({ plan, onOpenModal }) {
                   rel="noopener noreferrer"
                   aria-label={`View ${project.fullTitle} live example (opens in new tab)`}
                   title={project.fullTitle}
-                  className="group/thumb block w-16 h-10 sm:w-[72px] sm:h-11 shrink-0 rounded-md overflow-hidden border border-white/15 bg-black/40 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-primary/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.45),0_0_10px_rgba(173,198,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  className="group/thumb relative block w-16 h-10 sm:w-[72px] sm:h-11 shrink-0 rounded-md overflow-hidden border border-white/15 bg-black/40 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-primary/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.45),0_0_10px_rgba(173,198,255,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 >
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.fullTitle}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top"
+                    fill
+                    sizes="72px"
+                    className="object-cover object-top"
                   />
                 </a>
               ))}

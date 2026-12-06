@@ -1,4 +1,8 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import Header from "../common/Header";
 import heroBackground from "../../assets/hero.png";
 import { CALENDLY_URL } from "../../lib/calendly";
@@ -295,10 +299,13 @@ export default function HeroSection() {
       <Header />
 
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src={heroBackground}
           alt="Aurora Blend Background"
-          className="w-full h-full object-cover transition-opacity duration-700"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover transition-opacity duration-700"
         />
       </div>
 
@@ -442,37 +449,54 @@ export default function HeroSection() {
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5 max-w-xs sm:max-w-none mx-auto">
               {HERO_ACTIONS.map((action) => {
                 const isCalendlyAction = action.actionType === "calendly";
+                const iconEl =
+                  action.icon === "rocket" ? (
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-[18px] h-[18px] shrink-0"
+                    >
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                      <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
+                      <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
+                    </svg>
+                  ) : (
+                    <span className="material-symbols-outlined text-[18px]">event</span>
+                  );
+
+                if (isCalendlyAction) {
+                  return (
+                    <a
+                      href={CALENDLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={action.className}
+                      style={action.style}
+                      key={action.label}
+                    >
+                      {action.label}
+                      {iconEl}
+                    </a>
+                  );
+                }
+
                 return (
-                  <a
-                    href={isCalendlyAction ? CALENDLY_URL : action.href}
-                    target={isCalendlyAction ? "_blank" : undefined}
-                    rel={isCalendlyAction ? "noopener noreferrer" : undefined}
+                  <Link
+                    href={action.href}
                     className={action.className}
                     style={action.style}
                     key={action.label}
                   >
                     {action.label}
-                    {action.icon === "rocket" ? (
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="w-[18px] h-[18px] shrink-0"
-                      >
-                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                        <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
-                        <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
-                      </svg>
-                    ) : (
-                      <span className="material-symbols-outlined text-[18px]">event</span>
-                    )}
-                  </a>
+                    {iconEl}
+                  </Link>
                 );
               })}
             </div>

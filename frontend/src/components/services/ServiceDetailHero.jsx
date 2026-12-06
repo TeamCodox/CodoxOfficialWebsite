@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Header from "../common/Header";
 import Marquee from "../common/Marquee";
 import { CalendarDays, Rocket } from "lucide-react";
@@ -58,9 +61,7 @@ function SelectedTitle({ children, isLoading = false }) {
   // Trigger animations once page loading is complete
   useEffect(() => {
     if (isLoading) {
-      setCursorIn(false);
-      setSelected(false);
-      return;
+      return undefined;
     }
 
     const reduce =
@@ -69,9 +70,11 @@ function SelectedTitle({ children, isLoading = false }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduce) {
-      setCursorIn(true);
-      setSelected(true);
-      return;
+      const immediateTimer = setTimeout(() => {
+        setCursorIn(true);
+        setSelected(true);
+      }, 0);
+      return () => clearTimeout(immediateTimer);
     }
 
     // Remeasure once loader is removed to guarantee pixel-accurate size
@@ -98,6 +101,9 @@ function SelectedTitle({ children, isLoading = false }) {
     };
   }, [isLoading]);
 
+  const showCursor = !isLoading && cursorIn;
+  const showSelected = !isLoading && selected;
+
   return (
     <span className="relative inline-flex max-w-full items-baseline pb-[0.06em] pr-[0.04em] align-baseline">
       <span
@@ -112,7 +118,7 @@ function SelectedTitle({ children, isLoading = false }) {
         ref={boxRef}
         aria-hidden="true"
         className={`pointer-events-none absolute -left-1 -right-[0.04em] -top-1 -bottom-[0.06em] outline outline-1 transition-[outline-color] duration-150 motion-reduce:transition-none ${
-          selected ? "outline-primary" : "outline-transparent"
+          showSelected ? "outline-primary" : "outline-transparent"
         }`}
       >
         {/* Resize handles */}
@@ -120,16 +126,16 @@ function SelectedTitle({ children, isLoading = false }) {
           <span
             key={pos}
             className={`absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 border border-primary bg-[#0e0e0e] transition-opacity duration-150 motion-reduce:transition-none ${pos} ${
-              selected ? "opacity-100" : "opacity-0"
+              showSelected ? "opacity-100" : "opacity-0"
             }`}
-            style={{ transitionDelay: selected ? `${i * 12}ms` : "0ms" }}
+            style={{ transitionDelay: showSelected ? `${i * 12}ms` : "0ms" }}
           />
         ))}
 
         {/* Live size readout, centred under the box */}
         <span
           className={`absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap rounded-sm bg-primary px-1.5 py-0.5 text-[11px] font-medium leading-4 tracking-normal text-[#0e0e0e] transition-opacity duration-150 motion-reduce:transition-none ${
-            selected ? "opacity-100" : "opacity-0"
+            showSelected ? "opacity-100" : "opacity-0"
           }`}
           style={{ fontVariantNumeric: "tabular-nums", fontStyle: "normal", fontFamily: "Poppins, sans-serif" }}
         >
@@ -139,7 +145,7 @@ function SelectedTitle({ children, isLoading = false }) {
         {/* Cursor that lands on the bottom-right handle */}
         <span
           className={`absolute left-full top-full flex items-start transition-all duration-350 ease-out motion-reduce:transition-none ${
-            cursorIn
+            showCursor
               ? "translate-x-0 translate-y-0 opacity-100"
               : "translate-x-14 translate-y-10 opacity-0 pointer-events-none"
           }`}
@@ -218,7 +224,7 @@ export default function ServiceDetailHero({ service, isLoading: propLoading }) {
           </p>
 
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a
+            <Link
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-on-surface px-5 py-2.5 text-sm font-bold text-surface shadow-[0_3px_10px_rgba(0,0,0,0.18)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.32)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               href="/#contact"
               style={{ fontFamily: "Poppins, sans-serif" }}
@@ -229,7 +235,7 @@ export default function ServiceDetailHero({ service, isLoading: propLoading }) {
                 size={16}
                 className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
               />
-            </a>
+            </Link>
             <a
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0e0e0e] px-5 py-2.5 text-sm font-bold text-on-surface shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,0,0,0.28)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               href={CALENDLY_URL}

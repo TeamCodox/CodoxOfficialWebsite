@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useRef, useState } from "react";
 import { SectionHeader } from "../ui";
 import { PRICING_PLANS } from "../../constants/pricing";

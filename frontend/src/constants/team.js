@@ -11,7 +11,7 @@ export const TEAM_MEMBERS = [
     name: "Ritik Singh",
     role: "Co-Founder & Head of Engineering",
     image: RitikSinghImage,
-    bio: "Visionary design lead with over 12 years of experience crafting immersive digital ecosystems for Fortune 500 tech giants.",
+    bio: "Software Developer at Barclays, bringing enterprise-level engineering expertise to help businesses build secure, scalable, and reliable digital solutions.",
     socials: {
       linkedin: "https://www.linkedin.com/in/ritik-singh-171405212/",
       github: "https://github.com/RitikSingh30",

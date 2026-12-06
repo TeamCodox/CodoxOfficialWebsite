@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import Link from "next/link";
 import { Sparkles, X } from "lucide-react";
 import { CheckIcon } from "../../ui";
 import { PRICING_PLANS } from "../../../constants/pricing";
@@ -351,7 +354,7 @@ export default function PricingModal({
                   className="pricing-modal-footer pricing-rise shrink-0 grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3"
                   style={{ "--i": 2 }}
                 >
-                  <a
+                  <Link
                     href={activePlan.getStartedHref}
                     onClick={(event) => {
                       event.preventDefault();
@@ -364,20 +367,9 @@ export default function PricingModal({
                     <span className="pricing-btn-icon">
                       <span className="material-symbols-outlined">arrow_forward</span>
                     </span>
-                  </a>
+                  </Link>
 
-                  <a
-                    href={activePlan.examplesHref}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      closeModal(activePlan.examplesHref);
-                    }}
-                    className="pricing-btn pricing-btn-secondary flex-1"
-                    style={{ fontFamily: "Poppins, sans-serif" }}
-                  >
-                    <span>View Examples</span>
-                    <span className="material-symbols-outlined">arrow_right_alt</span>
-                  </a>
+                  
                 </div>
               </div>
             </div>

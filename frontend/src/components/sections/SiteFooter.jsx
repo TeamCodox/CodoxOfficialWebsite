@@ -1,7 +1,10 @@
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { FOOTER_SECTIONS, FOOTER_SOCIAL_LINKS } from "../../constants/navigation";
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  "use cache";
   return (
     <footer
       className="relative pt-20 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-20 px-margin-mobile md:px-margin-desktop overflow-hidden border-t border-white/5 bg-surface-container-lowest"
@@ -17,9 +20,11 @@ export default function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 lg:gap-20 mb-14 sm:mb-20 md:mb-24">
           <div className="md:col-span-5 space-y-6 sm:space-y-8 md:space-y-9">
             <div className="flex items-center gap-4">
-              <img
+              <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDWclpyHfRyXLWpeA4eRsRCh_PFFHFxTzioJgWiQbX47IHvBot6WHgQpTYjZl5jZ2a0autUR9A_Vl-uo2GiDSFVl28SRSV4o-EB6heCfjwrs_iPshiq56vcERU860ryO9kepnsjIhpv5I621z6CziuOoOK_zaAB2U7anoWmq503lLLzLwFkzR8b27mP_U2zV2gp5kW1M132DneiGbtWyjavGJ3u1SUUElF0aJHOzSLwmy5W09HmGnYwy45L2UxkNbC4Q6GBjVcgmMd"
                 alt="Codox Logo"
+                width={40}
+                height={40}
                 className="h-10 w-auto"
               />
               <span className="text-white font-bold text-3xl tracking-tighter font-display-lg">
@@ -59,12 +64,12 @@ export default function SiteFooter() {
                 <ul className="space-y-3 md:space-y-4">
                   {section.links.map((link) => (
                     <li key={link.label}>
-                      <a
+                      <Link
                         href={link.href}
                         className="text-secondary/70 hover:text-primary transition-colors duration-300 text-sm sm:text-base font-body-md"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

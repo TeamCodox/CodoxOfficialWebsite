@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { LEGAL_DOCUMENTS } from "../constants";
+import { LEGAL_DOCUMENTS } from "@/constants/legal";
 
 export default function LegalContactInformation({
   contact = LEGAL_DOCUMENTS.privacy.contact,

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { Check, ChevronDown, ChevronUp, Minus } from "lucide-react";
 import { SectionHeader } from "../../ui";

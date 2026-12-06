@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useRef } from "react";
+import Link from "next/link";
 import Header from "../common/Header";
 import LiquidGlassMagnifier from "../common/LiquidGlassMagnifier";
 import Marquee from "../common/Marquee";
@@ -82,11 +85,11 @@ export default function PortfolioHero({ isLoading: propLoading }) {
           </div>
 
           <p className="mt-6 md:mt-7 font-body-md text-[15px] sm:text-[17px] md:text-lg max-w-xl mx-auto leading-relaxed text-white/75">
-            A hand-picked showcase of the digital experiences we've crafted for brands ready to lead.
+            A hand-picked showcase of the digital experiences we&apos;ve crafted for brands ready to lead.
           </p>
 
           <div className="mt-7 md:mt-8 flex justify-center">
-            <a
+            <Link
               href="#projects"
               className="group inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-sm font-bold text-white bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/25 transition-all duration-300"
               style={{ fontFamily: "Poppins, sans-serif" }}
@@ -98,7 +101,7 @@ export default function PortfolioHero({ isLoading: propLoading }) {
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

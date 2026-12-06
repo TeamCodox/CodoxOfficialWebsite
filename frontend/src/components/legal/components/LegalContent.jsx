@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { LEGAL_DOCUMENTS } from "../../../constants/legal";
 import LegalContactInformation from "./LegalContactInformation";
 import LegalSection from "./LegalSection";
@@ -37,10 +40,9 @@ export default function LegalContent({ documentData = LEGAL_DOCUMENTS.privacy })
 
   const [activeId, setActiveId] = useState(navItems[0]?.id ?? "");
   const navListRef = useRef(null);
-
-  useEffect(() => {
-    setActiveId(navItems[0]?.id ?? "");
-  }, [navItems]);
+  const currentActiveId = navItems.some((item) => item.id === activeId)
+    ? activeId
+    : (navItems[0]?.id ?? "");
 
   useEffect(() => {
     const elements = navItems
@@ -125,10 +127,10 @@ export default function LegalContent({ documentData = LEGAL_DOCUMENTS.privacy })
                 className="space-y-2 overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.16)_transparent]"
               >
                 {navItems.map((item) => {
-                  const isActive = activeId === item.id;
+                  const isActive = currentActiveId === item.id;
                   return (
                     <li key={item.id}>
-                      <a
+                      <Link
                         href={`#${item.id}`}
                         aria-current={isActive ? "location" : undefined}
                         className={`group flex items-baseline gap-2.5 py-0.5 text-[12.5px] leading-4 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
@@ -145,7 +147,7 @@ export default function LegalContent({ documentData = LEGAL_DOCUMENTS.privacy })
                           {item.badge}
                         </span>
                         <span>{item.label}</span>
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}
@@ -156,7 +158,7 @@ export default function LegalContent({ documentData = LEGAL_DOCUMENTS.privacy })
 
         <div className="mt-16 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-[11px] text-secondary/40 sm:flex-row sm:items-center sm:justify-between">
           <span>{metadata.footerLabel}</span>
-          <span>© {new Date().getFullYear()} Codox</span>
+          <span>© 2026 Codox</span>
         </div>
       </div>
     </section>

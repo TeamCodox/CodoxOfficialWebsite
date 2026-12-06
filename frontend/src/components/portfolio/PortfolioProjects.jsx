@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useRef, useLayoutEffect } from "react";
 import { ProjectCard } from "../sections/ProjectsSection";
 import { PROJECTS } from "../../constants/projects";

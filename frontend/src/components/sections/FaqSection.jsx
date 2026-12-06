@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Plus, Sparkles } from "lucide-react";
 import { SectionHeader } from "../ui";
 import { FAQS } from "../../constants/faqs";
@@ -46,7 +49,7 @@ export default function FaqSection() {
                   <Sparkles aria-hidden="true" size={21} strokeWidth={1.7} />
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.12em] text-secondary/55">
-                  // let’s talk()
+                  {"// let’s talk()"}
                 </span>
               </div>
 
@@ -89,7 +92,7 @@ export default function FaqSection() {
                       className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                     />
                   </a>
-                  <a
+                  <Link
                     href="/#services"
                     className="group/services inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-5 py-2.5 text-sm font-medium text-secondary/80 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
@@ -99,7 +102,7 @@ export default function FaqSection() {
                       size={15}
                       className="transition-transform duration-300 group-hover/services:translate-x-1"
                     />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

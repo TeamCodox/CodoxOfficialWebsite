@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
 
 const TURNSTILE_SCRIPT_ID = "cf-turnstile-script";
@@ -52,7 +54,9 @@ export default function TurnstileWidget({
   const widgetIdRef = useRef(null);
   const callbacksRef = useRef({ onVerify, onExpire, onError });
 
-  callbacksRef.current = { onVerify, onExpire, onError };
+  useEffect(() => {
+    callbacksRef.current = { onVerify, onExpire, onError };
+  });
 
   useEffect(() => {
     if (!siteKey) return undefined;
@@ -100,7 +104,7 @@ export default function TurnstileWidget({
     return (
       <p className="text-xs text-amber-400/90">
         Turnstile site key is not configured (set{" "}
-        <code>VITE_TURNSTILE_SITE_KEY</code>).
+        <code>NEXT_PUBLIC_TURNSTILE_SITE_KEY</code>).
       </p>
     );
   }

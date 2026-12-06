@@ -1,9 +1,12 @@
+"use client";
+
 import React, {
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Scissors } from "lucide-react";
 import { SectionHeader } from "../ui";
 import { SERVICE_CONTENT, SERVICES } from "../../constants/services";
@@ -939,7 +942,7 @@ export default function ServicesSection() {
                     </div>
                   </div>
 
-                  <a
+                  <Link
                     href={`/services/${activeService.slug}`}
                     onClick={handleLearnMore}
                     className="ticket-cta group/btn inline-flex items-center gap-2.5 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-black transition-colors duration-300 hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -948,7 +951,7 @@ export default function ServicesSection() {
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-white transition-transform duration-300 group-hover/btn:rotate-45">
                       <ArrowUpRight aria-hidden="true" size={14} strokeWidth={2} />
                     </span>
-                  </a>
+                  </Link>
                 </div>
               </div>
 
