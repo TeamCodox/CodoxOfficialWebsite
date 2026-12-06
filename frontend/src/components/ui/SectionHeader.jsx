@@ -44,15 +44,27 @@ const useIsoLayoutEffect =
 
 /* Smallest / largest title size in px, per titleSize */
 const SIZE_LIMITS = {
-  small: { min: 16, max: 52 },
-  normal: { min: 24, max: 76 },
-  large: { min: 28, max: 96 },
+  small: { min: 15, max: 44 },
+  normal: { min: 20, max: 62 },
+  large: { min: 24, max: 78 },
 };
 
 const HEADER_CSS = `
+/* Custom palette for Aref Ruqaa Ink (COLRv1 color font) using website primary (#adc6ff) */
+@font-palette-values --sh-ruqaa-primary {
+  font-family: "Aref Ruqaa Ink";
+  base-palette: 0;
+  override-colors:
+    0 #adc6ff,
+    1 #7aa3ff,
+    2 #d8e2ff,
+    3 #4b8eff;
+}
+
 .sh-root {
   --ink: var(--sh-ink, #fff);
   --bg: var(--sh-bg, #000);
+  --sh-primary: #adc6ff;
   --edge: color-mix(in srgb, var(--ink) 55%, transparent);
   /* space beside the frame (right side leaves room for the cursor) */
   --ml: 14px;
@@ -78,10 +90,11 @@ const HEADER_CSS = `
   display: block;
   width: max-content;
   margin: 0;
-  padding-bottom: 0.04em;
+  padding-top: 0.03em;
+  padding-bottom: 0.06em;
   white-space: nowrap;
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.2;
   letter-spacing: -0.045em;
 
   /* Subtle top-to-bottom sheen so the title stays bold and crisp.
@@ -104,10 +117,26 @@ const HEADER_CSS = `
   -webkit-text-fill-color: transparent;
 }
 
+.sh-highlight {
+  font-family: "Aref Ruqaa Ink", serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 1.08em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-palette: --sh-ruqaa-primary;
+  color: var(--sh-primary);
+  -webkit-text-fill-color: var(--sh-primary);
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sh-primary) 26%, transparent));
+}
+
 /* Fallback sizes until the script has fitted the title */
-.sh-title--small  { font-size: clamp(1rem, 4.4vw, 3.25rem); }
-.sh-title--normal { font-size: clamp(1.5rem, 6vw, 4.75rem); }
-.sh-title--large  { font-size: clamp(1.75rem, 7.6vw, 6rem); }
+.sh-title--small  { font-size: clamp(0.9375rem, 3.8vw, 2.75rem); }
+.sh-title--normal { font-size: clamp(1.25rem, 5vw, 3.875rem); }
+.sh-title--large  { font-size: clamp(1.5rem, 6.2vw, 4.875rem); }
 
 /* ----------------------------- Frame + box ----------------------------- */
 .sh-frame {
@@ -339,12 +368,13 @@ function Cursor({ label }) {
   );
 }
 
-/* The title: one weight, fitted to its exact width, shown as a selected frame */
-function FramedTitle({ badge, text, size, cursorLabel }) {
+/* The title: fitted to its exact width, shown as a selected frame */
+function FramedTitle({ badge, prefix, highlight, suffix, size, cursorLabel }) {
   const frameRef = useRef(null);
   const titleRef = useRef(null);
   const [dims, setDims] = useState(null);
   const sizeKey = size === "small" || size === "large" ? size : "normal";
+  const titleSignature = `${prefix || ""}|${highlight || ""}|${suffix || ""}`;
 
   useIsoLayoutEffect(() => {
     const frame = frameRef.current;
@@ -436,7 +466,9 @@ function FramedTitle({ badge, text, size, cursorLabel }) {
       observer?.disconnect();
       window.removeEventListener("resize", run);
     };
-  }, [text, sizeKey]);
+  }, [titleSignature, sizeKey]);
+
+  const suffixNeedsSpace = suffix && !/^[.,!?;:]/.test(suffix);
 
   return (
     <div ref={frameRef} className="sh-frame">
@@ -470,7 +502,11 @@ function FramedTitle({ badge, text, size, cursorLabel }) {
       </span>
 
       <h2 ref={titleRef} className={`sh-title sh-title--${sizeKey}`}>
-        {text}
+        {prefix}
+        {prefix && highlight ? " " : null}
+        {highlight ? <span className="sh-highlight">{highlight}</span> : null}
+        {suffixNeedsSpace ? " " : null}
+        {suffix || null}
       </h2>
     </div>
   );
@@ -491,11 +527,6 @@ export default function SectionHeader({
 }) {
   const [rootRef, played] = usePlayOnView();
 
-  // One continuous string, one weight
-  const titleText = [titlePrefix, titleHighlight, titleSuffix]
-    .filter(Boolean)
-    .join(" ");
-
   /* ------------------------------ Centered ------------------------------ */
   if (centered) {
     return (
@@ -509,7 +540,9 @@ export default function SectionHeader({
         <div className="sh-col w-full">
           <FramedTitle
             badge={badge}
-            text={titleText}
+            prefix={titlePrefix}
+            highlight={titleHighlight}
+            suffix={titleSuffix}
             size={titleSize}
             cursorLabel={cursorLabel}
           />
@@ -542,7 +575,9 @@ export default function SectionHeader({
         <div className="sh-col w-full min-w-0 md:w-auto md:flex-1">
           <FramedTitle
             badge={badge}
-            text={titleText}
+            prefix={titlePrefix}
+            highlight={titleHighlight}
+            suffix={titleSuffix}
             size={titleSize}
             cursorLabel={cursorLabel}
           />
