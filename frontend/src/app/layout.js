@@ -6,6 +6,7 @@ import {
   Poppins,
 } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import AppShell from "@/components/AppShell";
 import {
   SITE_CONFIG,
@@ -134,6 +135,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteSchema) }}
         />
         <AppShell>{children}</AppShell>
+        <Analytics />
       </body>
     </html>
   );
