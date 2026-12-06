@@ -61,7 +61,8 @@ export default function Header({ position = "fixed" }) {
     };
   }, [menuOpen]);
 
-  const resolveHref = (href) => (position === "fixed" ? href : `/${href}`);
+  const resolveHref = (href) =>
+    position === "fixed" || !href.startsWith("#") ? href : `/${href}`;
   const contactHref = resolveHref("#contact");
 
   return (
