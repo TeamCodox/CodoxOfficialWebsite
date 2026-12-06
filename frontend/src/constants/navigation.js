@@ -28,7 +28,6 @@ export const FOOTER_SECTIONS = [
     title: "Explore",
     links: [
       { label: "Portfolio", href: "/portfolio" },
-      { label: "Projects", href: "/#projects" },
       { label: "How We Work", href: "/#how-we-work" },
       { label: "Pricing", href: "/#pricing" },
       { label: "Team", href: "/#team" },
