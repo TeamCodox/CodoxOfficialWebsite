@@ -8,6 +8,9 @@ import requestLogger from "./middleware/requestLogger.js";
 
 const app = express();
 
+// Trust the first proxy (Vercel edge / reverse proxy) for accurate req.ip
+app.set("trust proxy", 1);
+
 // Global middleware
 app.use(requestLogger);
 app.use(express.json({ limit: "10kb" }));
@@ -18,6 +21,14 @@ app.use(
     methods: ["POST"],
   })
 );
+
+// Health check route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Codox backend is running.",
+  });
+});
 
 // API routes
 app.use("/api/contact", contactRoutes);
