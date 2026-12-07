@@ -6,6 +6,7 @@ import {
   Poppins,
 } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import AppShell from "@/components/AppShell";
 import {
   SITE_CONFIG,
@@ -48,7 +49,7 @@ const arefRuqaaInk = Aref_Ruqaa_Ink({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    default: "Codox - Designed For Growth. Built To Last",
     template: `%s — ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
@@ -89,11 +90,11 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png?v=3", type: "image/png" },
-      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
+      { url: "/favicon.png?v=4", type: "image/png" },
+      { url: "/favicon.svg?v=4", type: "image/svg+xml" },
     ],
-    shortcut: "/favicon.png?v=3",
-    apple: "/favicon.png?v=3",
+    shortcut: "/favicon.png?v=4",
+    apple: "/favicon.png?v=4",
   },
 };
 
@@ -134,6 +135,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteSchema) }}
         />
         <AppShell>{children}</AppShell>
+        <Analytics />
       </body>
     </html>
   );

@@ -8,7 +8,7 @@ export const LEGAL_PAGE_METADATA = {
   eyebrow: "Legal Documentation",
   title: "Privacy Policy",
   version: "Version 2",
-  lastUpdated: "Last Updated: [Insert publication date]",
+  lastUpdated: "Last Updated: December 7, 2026",
 };
 
 export const PRIVACY_POLICY_SECTIONS = [
@@ -16,9 +16,9 @@ export const PRIVACY_POLICY_SECTIONS = [
     "title": "Introduction",
     "badge": "00",
     "paragraphs": [
-      "Welcome to Codox ([insert legal entity type and registration number, e.g., \"a sole proprietorship\" / \"Codox Technologies LLP, LLPIN: ...\"]) (\"we,\" \"our,\" \"us,\" \"Codox\"). Codox is committed to protecting your privacy and handling your personal information responsibly.",
-      "This Privacy Policy explains how we collect, use, store, and protect personal information when you visit our website ([insert website URL]), contact us, request a quote, or otherwise communicate with us as a prospective or current client.",
-      "Our services include website design, website development, web applications, e-commerce solutions, UI/UX design, landing pages, website maintenance, SEO, digital marketing, AI integrations, automation solutions, hosting, and deployment services.",
+      "Welcome to Codox (\"we,\" \"our,\" \"us,\" \"Codox\"), an Independent digital agency operated by it's co-founders from Bengaluru, Karnataka, India. Codox is committed to protecting your privacy and handling your personal information responsibly.",
+      "This Privacy Policy explains how we collect, use, store, and protect personal information when you visit our website https://codox.dev, contact us, request a quote, or otherwise communicate with us as a prospective or current client.",
+      "Our services include website development, e-commerce solutions, UI/UX design, landing pages, admin panel development, website maintenance, SEO, AI integrations, automation solutions, hosting, and deployment services.",
       "Scope of this policy: This Privacy Policy governs Codox's collection and use of personal information through our own website and client-inquiry channels, where Codox is the data controller (under GDPR) or data fiduciary (under India's Digital Personal Data Protection Act, 2023). If Codox processes personal data belonging to your own customers, employees, or end-users while building, hosting, or maintaining your website or application, that processing is governed separately by the Data Processing Addendum in your service agreement with Codox — not by this Privacy Policy.",
       "This Privacy Policy is designed with reference to:"
     ],
@@ -814,7 +814,7 @@ export const LEGAL_DOCUMENTS = {
       sectionTag: "Privacy / 02",
       subtitle:
         "How Codox collects, uses, stores, and protects personal information.",
-      effectiveDate: "Last Updated: [Insert publication date]",
+      effectiveDate: "Last Updated: December 7, 2026",
       footerLabel: "Codox Privacy Policy",
       navAriaLabel: "Privacy policy sections",
     },
