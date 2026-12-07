@@ -20,67 +20,21 @@ export default async function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#050507",
-          backgroundImage:
-            "radial-gradient(circle at 50% 42%, rgba(173, 198, 255, 0.22) 0%, rgba(10, 14, 24, 0.45) 42%, rgba(5, 5, 7, 1) 75%)",
-          position: "relative",
+          backgroundColor: "#000000",
         }}
       >
-        <div
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logoSrc}
+          alt="Codox"
+          width={360}
+          height={360}
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "28px 44px",
-            borderRadius: "36px",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
-            backgroundColor: "rgba(255, 255, 255, 0.03)",
+            objectFit: "contain",
           }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={logoSrc}
-            alt="Codox"
-            width={240}
-            height={240}
-            style={{
-              objectFit: "contain",
-            }}
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 32,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 10,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 44,
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              color: "#ffffff",
-            }}
-          >
-            Codox
-          </div>
-          <div
-            style={{
-              fontSize: 22,
-              fontWeight: 400,
-              color: "#adc6ff",
-              letterSpacing: "0.02em",
-            }}
-          >
-            Digital Experiences • Web & Mobile • Brand Identity
-          </div>
-        </div>
+        />
       </div>
     ),
     {
