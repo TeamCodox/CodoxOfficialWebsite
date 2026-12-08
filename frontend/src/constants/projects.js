@@ -2,12 +2,12 @@
  * Portfolio Projects.
  */
 
-import UrbanPlekImage from "../assets/projects/urbanplek.png";
-import KookiesFactoryImage from "../assets/projects/kookiesfactory.png";
-import MundadaPolychemImage from "../assets/projects/mundadapolychem.png";
-import LaddhaDevelopersImage from "../assets/projects/laddhadevelopers.png";
-import DhananjayEnterprisesImage from "../assets/projects/dhananjayenterprises.png";
-import YashKalantriImage from "../assets/projects/yashkalantri.png";
+import UrbanPlekImage from "../assets/projects/urbanplek.webp";
+import KookiesFactoryImage from "../assets/projects/kookiesfactory.webp";
+import MundadaPolychemImage from "../assets/projects/mundadapolychem.webp";
+import LaddhaDevelopersImage from "../assets/projects/laddhadevelopers.webp";
+import DhananjayEnterprisesImage from "../assets/projects/dhananjayenterprises.webp";
+import YashKalantriImage from "../assets/projects/yashkalantri.webp";
 
 export const PROJECTS = [
   {
