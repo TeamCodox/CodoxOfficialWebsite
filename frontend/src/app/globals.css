@@ -995,3 +995,23 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
   display: inline-flex;
   filter: grayscale(1) brightness(1.25);
 }
+
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px) {
+    [class*="backdrop-blur"] {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    [class*="blur-"] {
+      filter: none !important;
+    }
+
+    .will-change-transform,
+    .animate-marquee,
+    .animate-marquee-reverse,
+    .hero-marquee-track {
+      will-change: auto;
+    }
+  }
+}
