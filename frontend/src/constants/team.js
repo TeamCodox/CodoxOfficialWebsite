@@ -1,9 +1,9 @@
 /**
  * Team Members and Behind-the-Scenes Personnel.
  */
-import RitikSinghImage from "../assets/team/ritik.png";
-import ParthKabraImage from "../assets/team/parth.png";
-import TejasDesaiImage from "../assets/team/tejas.png";
+import RitikSinghImage from "../assets/team/ritik.webp";
+import ParthKabraImage from "../assets/team/parth.webp";
+import TejasDesaiImage from "../assets/team/tejas.webp";
 
 export const TEAM_MEMBERS = [
   {
