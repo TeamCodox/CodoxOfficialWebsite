@@ -1,6 +1,5 @@
 import {
   Aref_Ruqaa_Ink,
-  Geist,
   Hanken_Grotesk,
   Playfair_Display,
   Poppins,
@@ -33,11 +32,6 @@ const playfairDisplay = Playfair_Display({
   style: ["italic"],
   weight: ["500", "600"],
   variable: "--font-playfair-display",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
 });
 
 const arefRuqaaInk = Aref_Ruqaa_Ink({
@@ -109,22 +103,8 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`dark ${hankenGrotesk.variable} ${poppins.variable} ${playfairDisplay.variable} ${geist.variable} ${arefRuqaaInk.variable}`}
+      className={`dark ${hankenGrotesk.variable} ${poppins.variable} ${playfairDisplay.variable} ${arefRuqaaInk.variable}`}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* Icon font uses display=block intentionally so ligature names never flash as raw text */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font, @next/next/google-font-display */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          rel="stylesheet"
-        />
-      </head>
       <body className="min-h-screen bg-black text-on-surface antialiased">
         <script
           type="application/ld+json"

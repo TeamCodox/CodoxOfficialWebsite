@@ -66,9 +66,9 @@
   --font-body-md: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
   --font-body-lg: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
   --font-headline-lg: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
-  --font-label-sm: var(--font-geist), "Geist", sans-serif;
+  --font-label-sm: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
   --font-headline-md: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
-  --font-label-md: var(--font-geist), "Geist", sans-serif;
+  --font-label-md: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
   --font-display-lg-mobile: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
 
   --text-display-lg: 72px;
@@ -526,7 +526,7 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
   pointer-events: none;
   opacity: 0.035;
   mix-blend-mode: overlay;
-  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  background-image: url("/noise.svg");
 }
 
 @media (hover: hover) {
@@ -994,4 +994,28 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
 .pricing-check {
   display: inline-flex;
   filter: grayscale(1) brightness(1.25);
+}
+
+@media (max-width: 767px) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [class*="blur-"] {
+    filter: none !important;
+  }
+
+  .will-change-transform {
+    will-change: auto;
+  }
+
+  .marquee,
+  .marquee-reverse,
+  .hero-marquee,
+  .service-orbit-ring,
+  .animate-pulse,
+  .animate-ping {
+    animation-duration: 20s;
+  }
 }

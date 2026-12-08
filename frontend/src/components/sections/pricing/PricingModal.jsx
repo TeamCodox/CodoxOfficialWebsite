@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import { Sparkles, X } from "lucide-react";
+import { ArrowRight, Sparkles, X } from "lucide-react";
 import { CheckIcon } from "../../ui";
 import { PRICING_PLANS } from "../../../constants/pricing";
 
@@ -365,7 +365,7 @@ export default function PricingModal({
                   >
                     <span>Get Started</span>
                     <span className="pricing-btn-icon">
-                      <span className="material-symbols-outlined">arrow_forward</span>
+                      <ArrowRight className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </Link>
 
