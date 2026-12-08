@@ -52,7 +52,6 @@ export default function TurnstileWidget({
 }) {
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
-  const [isVisible, setIsVisible] = React.useState(false);
   const callbacksRef = useRef({ onVerify, onExpire, onError });
 
   useEffect(() => {
@@ -60,24 +59,7 @@ export default function TurnstileWidget({
   });
 
   useEffect(() => {
-    if (!siteKey || !containerRef.current) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px 0px" }
-    );
-
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, [siteKey]);
-
-  useEffect(() => {
-    if (!siteKey || !isVisible) return undefined;
+    if (!siteKey) return undefined;
 
     let isCancelled = false;
 
@@ -110,7 +92,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey, isVisible]);
+  }, [siteKey]);
 
   useEffect(() => {
     if (resetTrigger > 0 && widgetIdRef.current !== null && window.turnstile) {
