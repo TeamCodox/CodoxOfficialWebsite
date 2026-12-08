@@ -67,13 +67,7 @@ export default function useSiteInteractions(routeKey = "/", isReady = true) {
       const setupRevealObserver = (elements, staggerMs = 0) => {
         if (elements.length === 0) return;
 
-        // Keep cards immediately visible on touch/mobile devices so fast flick-scrolling never reveals blank areas
-        const isCompactOrTouch = !canHoverFine || window.innerWidth < 768;
-        if (
-          prefersReducedMotion ||
-          isCompactOrTouch ||
-          typeof IntersectionObserver === "undefined"
-        ) {
+        if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
           return;
         }
 
@@ -91,7 +85,7 @@ export default function useSiteInteractions(routeKey = "/", isReady = true) {
               }
             });
           },
-          { threshold: 0.01, rootMargin: "0px 0px 120px 0px" }
+          { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
         );
         observers.push(observer);
 

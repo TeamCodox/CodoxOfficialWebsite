@@ -22,8 +22,8 @@ export default function PricingCard({ plan, onOpenModal }) {
       <div
         className={
           plan.highlighted
-            ? "pricing-card relative isolate h-full overflow-visible rounded-2xl border border-primary/30 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-5 sm:p-7 md:p-8 xl:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:backdrop-blur-xl transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col"
-            : "pricing-card relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-5 sm:p-7 md:p-8 xl:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:backdrop-blur-xl transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primary/20 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col"
+            ? "pricing-card relative isolate h-full overflow-visible rounded-2xl border border-primary/30 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-5 sm:p-7 md:p-8 xl:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col"
+            : "pricing-card relative isolate h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-5 sm:p-7 md:p-8 xl:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primary/20 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col"
         }
         style={{
           transform: "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
