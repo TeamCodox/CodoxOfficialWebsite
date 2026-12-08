@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import Button from "../ui/Button";
 import { NAV_ITEMS } from "../../constants/navigation";
 import logoIMG from "../../assets/logo.png";
@@ -128,9 +128,10 @@ export default function Header({ position = "fixed" }) {
             variant="primary"
             className="!px-3.5 !py-2 sm:!px-4 sm:!py-2.5 lg:!px-5 text-[13px] sm:text-[14px] lg:text-[15px] whitespace-nowrap"
             icon={
-              <span className="material-symbols-outlined text-[15px] sm:text-[16px]">
-                north_east
-              </span>
+              <ArrowUpRight
+                className="h-[15px] w-[15px] sm:h-4 sm:w-4"
+                aria-hidden="true"
+              />
             }
             iconPosition="right"
           >
@@ -168,9 +169,10 @@ export default function Header({ position = "fixed" }) {
                 className="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] font-medium text-on-surface/90 transition-colors hover:bg-white/[0.06] hover:text-primary"
               >
                 <span>{item.label}</span>
-                <span className="material-symbols-outlined text-[16px] text-secondary/50">
-                  arrow_forward
-                </span>
+                <ArrowRight
+                  className="h-4 w-4 text-secondary/50"
+                  aria-hidden="true"
+                />
               </Link>
             </li>
           ))}
@@ -181,7 +183,7 @@ export default function Header({ position = "fixed" }) {
               className="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary/10"
             >
               <span>All Projects</span>
-              <span className="material-symbols-outlined text-[16px]">north_east</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </li>
         </ul>

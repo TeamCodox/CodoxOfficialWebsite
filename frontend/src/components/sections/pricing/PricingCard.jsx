@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CheckIcon } from "../../ui";
 
 /**
@@ -49,7 +49,7 @@ export default function PricingCard({ plan, onOpenModal }) {
         <div
           className="absolute inset-0 rounded-2xl pointer-events-none opacity-[0.03] mix-blend-overlay"
           style={{
-            backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")',
+            backgroundImage: 'url("/noise.svg")',
           }}
         />
 
@@ -153,9 +153,10 @@ export default function PricingCard({ plan, onOpenModal }) {
           style={{ fontFamily: "Poppins, sans-serif" }}
         >
           Get Started
-          <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover:translate-x-1">
-            arrow_forward
-          </span>
+          <ArrowRight
+            className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </Link>
 
         {plan.sampleProjects?.length > 0 && (

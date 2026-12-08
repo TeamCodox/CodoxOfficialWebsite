@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
+import { ArrowUpRight, CalendarDays, CheckCircle2 } from "lucide-react";
 import { Magnetic } from "../ui";
 import { CALENDLY_URL } from "../../lib/calendly";
 
@@ -240,12 +241,10 @@ export default function PortfolioCta({
                       className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 transition-all duration-700 ease-out group-hover/btn:left-[130%] group-hover/btn:opacity-100"
                     />
                     <span className="relative">Start Project</span>
-                    <span
+                    <ArrowUpRight
                       aria-hidden="true"
-                      className="material-symbols-outlined relative text-[20px] transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
-                    >
-                      north_east
-                    </span>
+                      className="relative h-5 w-5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                    />
                   </Link>
                 </Magnetic>
 
@@ -262,12 +261,10 @@ export default function PortfolioCta({
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 -translate-y-full bg-gradient-to-b from-white/[0.07] to-transparent transition-transform duration-500 group-hover/btn2:translate-y-0"
                     />
-                    <span
+                    <CalendarDays
                       aria-hidden="true"
-                      className="material-symbols-outlined relative text-[18px] text-white transition-transform duration-300 group-hover/btn2:scale-105"
-                    >
-                      calendar_today
-                    </span>
+                      className="relative h-[18px] w-[18px] text-white transition-transform duration-300 group-hover/btn2:scale-105"
+                    />
                     <span className="relative">Schedule a Demo</span>
                   </a>
                 </Magnetic>
@@ -277,12 +274,10 @@ export default function PortfolioCta({
                 {["Reply within 24 hours", "Weekly demos", "Fixed-scope pricing"].map(
                   (item) => (
                     <span key={item} className="inline-flex items-center gap-2">
-                      <span
+                      <CheckCircle2
                         aria-hidden="true"
-                        className="material-symbols-outlined text-[14px] text-primary"
-                      >
-                        check_circle
-                      </span>
+                        className="h-[14px] w-[14px] text-primary"
+                      />
                       {item}
                     </span>
                   )
