@@ -60,6 +60,59 @@ export default function AppShell({ children }) {
     requestAnimationFrame(scrollToHashTarget);
   }, [pathname]);
 
+  // Handle same-page #hash clicks globally (including Next.js <Link>) so repeat clicks always scroll
+  useEffect(() => {
+    const handleDocumentClick = (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const anchor = event.target.closest?.("a[href]");
+      if (!anchor || anchor.target === "_blank") return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.includes("#")) return;
+
+      let url;
+      try {
+        url = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname ||
+        !url.hash
+      ) {
+        return;
+      }
+
+      let targetId = url.hash.slice(1);
+      try {
+        targetId = decodeURIComponent(targetId);
+      } catch {
+        // Ignore malformed percent-encoding in URL hash
+      }
+
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    document.addEventListener("click", handleDocumentClick, true);
+    return () => document.removeEventListener("click", handleDocumentClick, true);
+  }, []);
+
   return (
     <LoadingProvider isLoading={loaderState.isLoading}>
       {loaderState.showLoader && (

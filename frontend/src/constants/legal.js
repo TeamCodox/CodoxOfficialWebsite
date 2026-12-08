@@ -16,7 +16,7 @@ export const PRIVACY_POLICY_SECTIONS = [
     "title": "Introduction",
     "badge": "00",
     "paragraphs": [
-      "Welcome to Codox (\"we,\" \"our,\" \"us,\" \"Codox\"), an Independent digital agency operated by it's co-founders from Bengaluru, Karnataka, India. Codox is committed to protecting your privacy and handling your personal information responsibly.",
+      "Welcome to Codox (\"we,\" \"our,\" \"us,\" \"Codox\"), an independent digital agency operated by its co-founders from Bengaluru, Karnataka, India. Codox is committed to protecting your privacy and handling your personal information responsibly.",
       "This Privacy Policy explains how we collect, use, store, and protect personal information when you visit our website https://codox.dev, contact us, request a quote, or otherwise communicate with us as a prospective or current client.",
       "Our services include website development, e-commerce solutions, UI/UX design, landing pages, admin panel development, website maintenance, SEO, AI integrations, automation solutions, hosting, and deployment services.",
       "Scope of this policy: This Privacy Policy governs Codox's collection and use of personal information through our own website and client-inquiry channels, where Codox is the data controller (under GDPR) or data fiduciary (under India's Digital Personal Data Protection Act, 2023). If Codox processes personal data belonging to your own customers, employees, or end-users while building, hosting, or maintaining your website or application, that processing is governed separately by the Data Processing Addendum in your service agreement with Codox — not by this Privacy Policy.",
@@ -80,17 +80,17 @@ export const PRIVACY_POLICY_SECTIONS = [
       {
         "title": "1.2 Payment Information",
         "paragraphs": [
-          "If you make a payment to us, that payment is processed directly by our payment service provider(s) [insert the actual processor(s) you use, e.g., Razorpay, Stripe, or PayPal]. We do not store complete credit card, debit card, or banking information on our servers. Our payment service providers process this information under their own privacy policies and applicable security standards, such as PCI-DSS."
+          "If you make a payment to us, that payment is processed directly by our payment service provider's - e.g. Razorpay, Stripe or PayPal etc. We do not store complete credit card, debit card, or banking information on our servers. Our payment service providers process this information under their own privacy policies and applicable security standards, such as PCI-DSS."
         ]
       },
       {
         "title": "1.3 Automatically Collected Information",
         "paragraphs": [
-          "When you visit our website, the following is collected automatically, through the cookies and tools described in Section 4:"
+          "When you visit our website, the following is collected automatically, through the technical tools and essential integrations described in Sections 4 and 5:"
         ],
         "items": [
           {
-            "text": "IP address (stored [confirm: in truncated/anonymised form, if applicable])"
+            "text": "IP address (if applicable)"
           },
           {
             "text": "Browser type"
@@ -201,9 +201,16 @@ export const PRIVACY_POLICY_SECTIONS = [
     ]
   },
   {
+    "title": "4. Cookies and Similar Technologies",
+    "paragraphs": [
+      "We do not currently use advertising, tracking, or non-essential cookies on our website. Essential third-party integrations (described in Section 6) may use strictly necessary cookies or technical storage solely to provide security and core functionality, in accordance with their own privacy policies.",
+      "If we introduce non-essential cookies in the future, we will update this Privacy Policy and request your consent where required by law."
+    ]
+  },
+  {
     "title": "5. Analytics Services",
     "paragraphs": [
-      "We use third-party analytics services, such as Google Analytics, to understand how visitors interact with our website. These services may collect pages visited, device information, browser information, approximate location, and website interaction data. IP anonymisation [confirm: is / is not] enabled for this analytics account. Analytics information is used only to improve our website and services, and is loaded only after you have consented under Section 4, where consent is required."
+      "We use privacy-focused, cookieless third-party analytics services (such as Vercel Analytics) to understand how visitors interact with our website. These services collect aggregated usage data such as pages visited, device type, browser type, and approximate location without storing full IP addresses or setting cross-site tracking cookies. Analytics information is used only to improve our website and services."
     ]
   },
   {
@@ -231,6 +238,9 @@ export const PRIVACY_POLICY_SECTIONS = [
         "text": "Scheduling platforms, such as Calendly (if enabled)"
       },
       {
+        "text": "Messaging and notification providers"
+      },
+      {
         "text": "Email service providers, for communication and automated emails"
       },
       {
@@ -238,20 +248,17 @@ export const PRIVACY_POLICY_SECTIONS = [
       },
       {
         "text": "AI service providers, such as OpenAI, where AI-assisted features are used in delivering our services"
-      },
-      {
-        "text": "[This list should include only the providers Codox actually uses — remove any that don't apply before publishing.]"
       }
     ],
     "trailingParagraphs": [
-      "These providers process limited information only as necessary to provide their services, under data processing agreements requiring them to protect your information and use it only as instructed. [Confirm a data processing agreement is executed with each provider before publishing this sentence.]",
+      "These providers process limited information only as necessary to provide their services, in accordance with their respective terms, privacy policies, and applicable data protection commitments.",
       "We do not sell, rent, or trade your personal information to third parties."
     ]
   },
   {
     "title": "7. International Data Transfers",
     "paragraphs": [
-      "Some third-party service providers we use may process information in countries outside India or your country of residence. Under India's DPDP Act, 2023, cross-border transfer of personal data is permitted except to countries the Central Government specifically restricts by notification (none notified as of the date of this policy). Where GDPR applies, we rely on appropriate safeguards for such transfers, such as Standard Contractual Clauses or a vendor's certification under the EU-U.S. Data Privacy Framework, as applicable to each processor. [Confirm the specific safeguard relied on per vendor before publishing.]"
+      "Some third-party service providers we use may process information in countries outside India or your country of residence. Under India's DPDP Act, 2023, cross-border transfer of personal data is permitted except to countries the Central Government specifically restricts by notification (none notified as of the date of this policy). Where GDPR applies, we rely on appropriate safeguards provided by our processors, such as Standard Contractual Clauses or certification under the EU-U.S. Data Privacy Framework, where applicable."
     ]
   },
   {
@@ -263,7 +270,7 @@ export const PRIVACY_POLICY_SECTIONS = [
   {
     "title": "9. Data Security",
     "paragraphs": [
-      "We implement technical and organisational measures to protect personal information from unauthorized access, loss or misuse, accidental disclosure, and alteration or destruction, including: [insert concrete measures actually in place, e.g., encrypted transmission via HTTPS/TLS; access restricted to authorised personnel; regular backups]. Server logs (Section 1.3) form part of these measures by helping us detect and respond to security incidents. However, no method of internet transmission or storage can be guaranteed to be completely secure."
+      "We implement technical and organisational measures to protect personal information from unauthorized access, loss or misuse, accidental disclosure, and alteration or destruction, including encrypted transmission via HTTPS/TLS, input validation, automated abuse protection, and restricting access to authorised personnel only. Server logs (Section 1.3) form part of these measures by helping us detect and respond to security incidents. However, no method of internet transmission or storage can be guaranteed to be completely secure."
     ]
   },
   {
@@ -273,13 +280,13 @@ export const PRIVACY_POLICY_SECTIONS = [
     ],
     "items": [
       {
-        "text": "Inquiry or contact data that does not result in a client engagement: retained for up to [insert period, e.g., 24 months] from your last contact with us, then deleted or anonymised."
+        "text": "Inquiry or contact data that does not result in a client engagement: retained for up to 12 months from your last contact with us, then deleted or anonymised."
       },
       {
-        "text": "Client engagement and invoicing records: retained for the period required under applicable Indian tax and company-law record-keeping rules [confirm exact statutory period with your accountant, e.g., up to 8 years]."
+        "text": "Client engagement and invoicing records: retained for the period required under applicable Indian tax and accounting laws."
       },
       {
-        "text": "Server logs: retained for a defined, limited period sufficient for security, troubleshooting, fraud-prevention, and performance-monitoring purposes [insert period, e.g., 90 days], then deleted or anonymised."
+        "text": "Server logs: retained for a defined, limited period sufficient for security, troubleshooting, fraud-prevention, and performance-monitoring purposes (typically up to 30 days, in line with our hosting provider's retention cycle), then automatically deleted or anonymised."
       },
       {
         "text": "Records needed to resolve an active dispute or legal obligation: retained until that matter is resolved."
@@ -314,7 +321,7 @@ export const PRIVACY_POLICY_SECTIONS = [
         "text": "Correct inaccurate or incomplete information (DPDP Act §12; GDPR Art. 16)"
       },
       {
-        "text": "Erase your personal information, and seek grievance redressal (DPDP Act §13; GDPR Art. 17)"
+        "text": "Erase your personal information, and seek grievance redressal (DPDP Act §12–13; GDPR Art. 17)"
       },
       {
         "text": "Nominate another individual to exercise these rights on your behalf in the event of your death or incapacity (DPDP Act §14 — unique to Indian law)"
@@ -357,21 +364,21 @@ export const PRIVACY_POLICY_SECTIONS = [
 export const PRIVACY_CONTACT = {
   "heading": "17. Grievance Officer & Contact Us",
   "introduction": "If you have questions, concerns, or requests regarding this Privacy Policy or your personal information, you may contact our Grievance Officer:",
-  "team": "[Insert legal entity name]",
+  "team": "Codox",
   "emailLabel": "Email",
   "email": "codoxofficial@gmail.com",
-  "officeLabel": "Registered Address",
+  "officeLabel": "Grievance Officer Address",
   "officeLines": [
-    "[Insert full registered address; \"Bengaluru, Karnataka, India\" alone is not sufficient]"
+    "Gandharv Nagari Moshi Pune, Maharashtra 412105",
   ],
   "extraDetails": [
     {
       "label": "Grievance Officer",
-      "value": "[Insert full name and designation]"
+      "value": "Ritik Singh, Co-Founder & Head of Engineering"
     },
     {
       "label": "Website",
-      "value": "[Insert website URL]"
+      "value": "https://codox.dev"
     }
   ],
   "closingParagraphs": [
@@ -385,9 +392,9 @@ export const TERMS_SECTIONS = [
     "title": "1. Definitions and Interpretation",
     "paragraphs": [
       "In these Terms & Conditions (\"Terms\"):",
-      "\"Codox\", \"the Agency\", \"the Company\", \"we\", \"us\", or \"our\" means Codox, a web development and digital solutions agency based in Bengaluru, Karnataka, India, together with its owners, employees, and authorised contractors.",
+      "\"Codox\", \"the Agency\", \"we\", \"us\", or \"our\" means Codox, a web development and digital solutions agency based in Bengaluru, Karnataka, India, together with its owners, employees, and authorised contractors.",
       "\"Client\", \"you\", or \"your\" means the individual or entity engaging Codox for Services.",
-      "\"Services\" means website design and development, custom web applications, e-commerce website development, UI/UX design, landing page development, website maintenance and support, search engine optimisation (SEO), digital marketing, AI integrations and automation solutions, hosting and deployment assistance, and any other services described in a Proposal.",
+      "\"Services\" means website design and development, custom web applications, e-commerce website development, UI/UX design, landing page development, website maintenance and support, search engine optimisation (SEO), AI integrations and automation solutions, hosting and deployment assistance, and any other services described in a Proposal.",
       "\"Proposal\" or \"SOW\" means a project proposal, quotation, scope document, statement of work, or invoice issued by Codox and accepted by the Client, describing the specific Services, Deliverables, timeline, and fees for an engagement.",
       "\"Deliverables\" means the specific outputs (websites, applications, designs, code, content, or other work product) to be provided by Codox under a Proposal.",
       "\"Confidential Information\" has the meaning given in Clause 16.",
@@ -399,7 +406,7 @@ export const TERMS_SECTIONS = [
   {
     "title": "2. Acceptance of These Terms",
     "paragraphs": [
-      "These Terms apply to every engagement between Codox and a Client. A binding agreement is formed on whichever of the following occurs first: (a) the Client's electronic or physical signature on a Proposal; (b) the Client's written confirmation by email accepting a Proposal; (c) the Client making any payment (including an advance) toward a Proposal; or (d) the Client's other clear affirmative acceptance (e.g., an \"I Agree\" action) in connection with a Proposal. Mere browsing of the Codox website constitutes acceptance only of the general, informational terms applicable to website visitors (Clauses 17 and 22) and does not by itself create a paid engagement.",
+      "These Terms apply to every engagement between Codox and a Client. A binding agreement is formed on whichever of the following occurs first: (a) the Client's electronic or physical signature on a Proposal; (b) the Client's written confirmation by email accepting a Proposal; (c) the Client making any payment (including an advance) toward a Proposal; or (d) the Client's other clear affirmative acceptance (e.g., an \"I Agree\" action) in connection with a Proposal. Mere browsing of the Codox website constitutes acceptance only of the general, informational terms applicable to website visitors (Clauses 17, 21, 22, and 26, and Codox's intellectual property rights in its own website content) and does not by itself create a paid engagement.",
       "Electronic acceptance under this Clause 2 is legally valid and binding under Section 10A of the Information Technology Act, 2000 (India), the Electronic Signatures in Global and National Commerce Act and the Uniform Electronic Transactions Act (United States), and the eIDAS Regulation (EU) 910/2014 (European Union), each of which recognises electronic contracts and signatures as enforceable.",
       "If you do not agree to these Terms, please do not engage Codox's Services."
     ]
@@ -432,9 +439,6 @@ export const TERMS_SECTIONS = [
         "text": "Search engine optimisation (SEO)"
       },
       {
-        "text": "Digital marketing services"
-      },
-      {
         "text": "AI integrations and automation solutions"
       },
       {
@@ -464,7 +468,7 @@ export const TERMS_SECTIONS = [
       {
         "title": "4.3 Project Inactivity and Abandonment",
         "paragraphs": [
-          "A project may be treated as inactive if the Client fails to provide required information, approvals, content, or communication for thirty (30) consecutive calendar days. In that event, Codox may: pause the project; archive project files; revise the delivery schedule; and require a new quotation or a reasonable reactivation fee before resuming work. Where a project is abandoned, Codox may retain amounts corresponding to the Services actually performed and costs reasonably and demonstrably incurred up to the date of abandonment; any balance of advance payments beyond that amount will be refunded to the Client."
+          "A project may be treated as inactive if the Client fails to provide required information, approvals, content, or communication for thirty (30) consecutive calendar days. In that event, Codox may: pause the project, archive project files, revise the delivery schedule, and require a new quotation or a reasonable reactivation fee before resuming work. Where a project is abandoned, Codox may retain amounts corresponding to the Services actually performed and costs reasonably and demonstrably incurred up to the date of abandonment; any balance of advance payments beyond that amount will be refunded to the Client."
         ]
       }
     ]
@@ -476,22 +480,22 @@ export const TERMS_SECTIONS = [
     ],
     "items": [
       {
-        "text": "Provide accurate project information;"
+        "text": "Provide accurate project information"
       },
       {
-        "text": "Provide required content, materials, and feedback on time;"
+        "text": "Provide required content, materials, and feedback on time"
       },
       {
-        "text": "Review and approve Deliverables within reasonable timelines;"
+        "text": "Review and approve Deliverables within reasonable timelines"
       },
       {
-        "text": "Ensure it has all necessary legal rights, licences, and permissions for any materials it provides to Codox;"
+        "text": "Ensure it has all necessary legal rights, licences, and permissions for any materials it provides to Codox"
       },
       {
-        "text": "Communicate clearly regarding project requirements; and"
+        "text": "Communicate clearly regarding project requirements"
       },
       {
-        "text": "Comply with applicable law in its use of the Services and Deliverables, and not instruct Codox to build or include anything unlawful or infringing."
+        "text": "Comply with applicable law in its use of the Services and Deliverables, and not instruct Codox to build or include anything unlawful or infringing"
       }
     ],
     "trailingParagraphs": [
@@ -549,7 +553,7 @@ export const TERMS_SECTIONS = [
       {
         "title": "9.1 Ownership of Deliverables",
         "paragraphs": [
-          "Subject to full and final payment of all fees due under the applicable Proposal, and the Client's acceptance of these Terms under Clause 2, Codox assigns to the Client all right, title, and interest (including copyright) in the final, approved Deliverables created specifically for that Client under the Proposal. This assignment takes effect upon the later of full payment and the Client's signed or electronic acceptance of the governing Proposal, in satisfaction of the requirement under Section 19 of the Copyright Act, 1957 (India) that an assignment of copyright be in writing and signed by the assignor. Codox warrants that it has the right to assign the intellectual property it created for the Client, subject to Clauses 9.2 and 9.3 below."
+          "Subject to full and final payment of all fees due under the applicable Proposal, and the Client's acceptance of these Terms under Clause 2, Codox assigns to the Client all right, title, and interest (including copyright) in the final, approved Deliverables created specifically for that Client under the Proposal. Until full payment is received, all Deliverables remain the property of Codox and no production licence is granted; any rejected or unused concepts, drafts, or proposals also remain Codox's intellectual property. This assignment takes effect upon the later of full payment and the Client's signed or electronic acceptance of the governing Proposal, in satisfaction of the requirement under Section 19 of the Copyright Act, 1957 (India) that an assignment of copyright be in writing and signed by the assignor. Codox warrants that it has the right to assign the intellectual property it created for the Client, subject to Clauses 9.2 and 9.3 below."
         ]
       },
       {
@@ -591,7 +595,7 @@ export const TERMS_SECTIONS = [
       {
         "title": "12.1 Limited Warranty",
         "paragraphs": [
-          "Unless otherwise agreed in writing, Codox provides a sixty (60) day limited warranty from the date of delivery of a Deliverable, covering defects where the delivered Deliverable does not function in accordance with the agreed project specifications set out in the Proposal (a \"Bug\"). During this period, Codox will remedy qualifying Bugs at no additional charge."
+          "Unless otherwise agreed in writing, Codox provides a sixty (60) day limited warranty from the date of delivery (or deemed acceptance under Clause 4.2) of a Deliverable, covering defects where the delivered Deliverable does not function in accordance with the agreed project specifications set out in the Proposal (a \"Bug\"). During this period, Codox will remedy qualifying Bugs at no additional charge."
         ]
       },
       {
@@ -664,7 +668,7 @@ export const TERMS_SECTIONS = [
   {
     "title": "15. Third-Party Services, SEO, and Marketing",
     "paragraphs": [
-      "Projects may rely on third-party platforms, APIs, plugins, software, cloud services, payment gateways, hosting providers, or external vendors. Codox works with providers it considers reliable but is not responsible for their service outages, pricing changes, feature removals, policy changes, API modifications, licensing changes, or discontinuation; any resulting project changes may require additional work and charges. Where a Proposal includes payment gateway integration, responsibility for PCI-DSS compliance is allocated as set out in that Proposal. While Codox applies industry best practices for SEO and digital marketing, it does not guarantee search rankings, traffic, leads, sales, or revenue, which depend on factors outside Codox's control. Compliance of SEO/marketing activity with each platform's terms of service and applicable advertising rules (such as ASCI guidelines in India or FTC guidance in the US) is a shared responsibility between Codox and the Client."
+      "Projects may rely on third-party platforms, APIs, plugins, software, cloud services, payment gateways, hosting providers, or external vendors. Codox works with providers it considers reliable but is not responsible for their service outages, pricing changes, feature removals, policy changes, API modifications, licensing changes, or discontinuation; any resulting project changes may require additional work and charges. Where a Proposal includes payment gateway integration, responsibility for PCI-DSS compliance is allocated as set out in that Proposal. While Codox applies industry best practices for SEO, it does not guarantee search rankings, traffic, leads, sales, or revenue, which depend on factors outside Codox's control. Compliance of SEO/marketing activity with each platform's terms of service and applicable advertising rules (such as ASCI guidelines in India or FTC guidance in the US) is a shared responsibility between Codox and the Client."
     ]
   },
   {
@@ -694,13 +698,13 @@ export const TERMS_SECTIONS = [
   {
     "title": "20. Indemnification",
     "paragraphs": [
-      "The Client will defend, indemnify, and hold harmless Codox from and against third-party claims, losses, and reasonable expenses arising from: (a) Client-supplied materials or instructions that infringe a third party's rights or breach applicable law (see also Clause 9.4); (b) the Client's unlawful use of the Services or Deliverables; or (c) the Client's material breach of these Terms. Codox will defend, indemnify, and hold harmless the Client from and against third-party claims that the original Deliverables created by Codox (excluding Client-supplied materials, open-source components, and third-party services under Clauses 9.3 and 15) infringe a third party's intellectual property rights, provided the Client promptly notifies Codox of the claim and allows Codox to control its defence and settlement. This Clause 20 is subject to the limitations in Clause 21."
+      "The Client will defend, indemnify, and hold harmless Codox from and against third-party claims, losses, and reasonable expenses arising from: (a) Client-supplied materials or instructions that infringe a third party's rights or breach applicable law (see also Clause 9.4); (b) the Client's unlawful use of the Services or Deliverables; or (c) the Client's material breach of these Terms. Codox will defend, indemnify, and hold harmless the Client from and against third-party claims that the original Deliverables created by Codox (excluding Client-supplied materials, Client specifications or instructions, post-delivery modifications by the Client or any third party, open-source components, and third-party services under Clauses 9.3 and 15) infringe a third party's intellectual property rights, provided the Client promptly notifies Codox of the claim and allows Codox to control its defence and settlement. This Clause 20 is subject to the limitations in Clause 21."
     ]
   },
   {
     "title": "21. Limitation of Liability",
     "paragraphs": [
-      "To the maximum extent permitted by applicable law, neither party is liable to the other for indirect, incidental, special, or consequential losses, including loss of revenue, business interruption, or loss of data, arising from or in connection with the Services. Each party's total aggregate liability arising from an engagement is limited to the greater of (a) the total fees actually paid by the Client for the specific Services giving rise to the claim, or (b) the fees paid by the Client in the twelve (12) months preceding the event giving rise to the claim. Nothing in these Terms excludes or limits either party's liability for: death or personal injury caused by negligence; fraud or fraudulent misrepresentation; gross negligence or wilful misconduct; or any other liability that cannot lawfully be excluded or limited under applicable law."
+      "To the maximum extent permitted by applicable law, neither party is liable to the other for indirect, incidental, special, or consequential losses, including loss of revenue, business interruption, or loss of data, arising from or in connection with the Services. Each party's total aggregate liability arising from an engagement is limited to the total fees actually paid by the Client under the specific Proposal giving rise to the claim (or, for ongoing subscription services, the fees paid under that Proposal in the twelve (12) months preceding the event giving rise to the claim). Nothing in these Terms excludes or limits either party's liability for: death or personal injury caused by negligence; fraud or fraudulent misrepresentation; gross negligence or wilful misconduct; or any other liability that cannot lawfully be excluded or limited under applicable law."
     ]
   },
   {
@@ -712,7 +716,7 @@ export const TERMS_SECTIONS = [
   {
     "title": "23. Termination",
     "paragraphs": [
-      "Either party may terminate an engagement in accordance with the terms of the applicable Proposal. Codox may suspend or terminate Services if: payments remain unpaid after the notice described in Clause 6.2; the Client violates these Terms; the Client provides unlawful materials; or the project cannot reasonably continue. On termination: (a) any outstanding payments for work already completed remain payable; (b) each party will, on request, return or securely destroy the other party's Confidential Information, except as required to be retained by law; and (c) Clauses 9 (Intellectual Property), 16 (Confidentiality), 20 (Indemnification), and 21 (Limitation of Liability) survive termination."
+      "Either party may terminate an engagement in accordance with the terms of the applicable Proposal. Codox may suspend or terminate Services if: payments remain unpaid after the notice described in Clause 6.2; the Client violates these Terms; the Client provides unlawful materials; or the project cannot reasonably continue. On termination: (a) any outstanding payments for work already completed remain payable; (b) each party will, on request, return or securely destroy the other party's Confidential Information, except as required to be retained by law; and (c) Clauses 6 (Fees, Payment, and Taxes), 8 (Refunds and Cancellation), 9 (Intellectual Property), 16 (Confidentiality), 20 (Indemnification), 21 (Limitation of Liability), 25 (Notices), and 26 (Governing Law and Dispute Resolution) survive termination."
     ]
   },
   {
@@ -797,7 +801,11 @@ export const TERMS_CONTACT = {
   "extraDetails": [
     {
       "label": "Grievance Officer",
-      "value": "[Insert Name and Title]"
+      "value": "Ritik Singh, Co-Founder & Head of Engineering"
+    },
+    {
+      "label": "Grievance Officer Address",
+      "value": "Gandharv Nagari Moshi Pune, Maharashtra 412105"
     }
   ],
   "closingParagraphs": [
@@ -827,11 +835,11 @@ export const LEGAL_DOCUMENTS = {
       eyebrow: "Legal Documentation",
       title: "TERMS & CONDITIONS",
       version: "Codox",
-      lastUpdated: "Effective Date: [Insert Date Upon Publishing]",
+      lastUpdated: "Effective Date: December 7, 2026",
       sectionTag: "Terms / 01",
       subtitle:
         "Bengaluru, Karnataka, India  |  codoxofficial@gmail.com",
-      effectiveDate: "Effective Date: [Insert Date Upon Publishing]",
+      effectiveDate: "Effective Date: December 7, 2026",
       footerLabel: "Codox Terms & Conditions",
       navAriaLabel: "Terms of service sections",
     },
