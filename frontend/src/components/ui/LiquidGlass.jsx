@@ -165,10 +165,10 @@ export function LiquidGlass({
     mode === "opaque"
       ? "none"
       : mode === "simple"
-        ? "blur(20px) saturate(1.4)"
+        ? "blur(0.5px) saturate(1.85) brightness(1.02)"
         : filter
           ? `url(#${filter.id}) blur(0.5px) saturate(1.85) brightness(1.02)`
-          : "blur(10px) saturate(1.6) brightness(1.04)";
+          : "blur(0.5px) saturate(1.85) brightness(1.02)";
 
   return (
     <div
@@ -176,13 +176,12 @@ export function LiquidGlass({
       data-refract={mode === "pending" && filter ? "true" : "false"}
       className={cn(
         "relative overflow-hidden",
-        mode === "simple" && "bg-white/70",
         mode === "opaque" && "bg-white",
         className,
       )}
       style={{
         borderRadius: radius,
-        backgroundColor: mode === "pending" ? `rgb(255 255 255 / ${tint})` : undefined,
+        backgroundColor: mode === "opaque" ? undefined : `rgb(255 255 255 / ${tint})`,
         backdropFilter: backdrop,
         WebkitBackdropFilter: backdrop,
         ...style,
