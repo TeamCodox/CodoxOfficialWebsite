@@ -22,6 +22,9 @@ export default function useSiteInteractions(routeKey = "/", isReady = true) {
       const prefersReducedMotion =
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isMobileViewport =
+        typeof window !== "undefined" &&
+        window.matchMedia("(max-width: 767px)").matches;
 
       const enableTilt = canHoverFine && !prefersReducedMotion;
 
@@ -67,7 +70,11 @@ export default function useSiteInteractions(routeKey = "/", isReady = true) {
       const setupRevealObserver = (elements, staggerMs = 0) => {
         if (elements.length === 0) return;
 
-        if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+        if (
+          isMobileViewport ||
+          prefersReducedMotion ||
+          typeof IntersectionObserver === "undefined"
+        ) {
           return;
         }
 

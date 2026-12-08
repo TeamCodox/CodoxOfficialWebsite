@@ -3,7 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays } from "lucide-react";
 import Header from "../common/Header";
 import heroBackground from "../../assets/hero.png";
 import { CALENDLY_URL } from "../../lib/calendly";
@@ -469,10 +468,7 @@ export default function HeroSection() {
                       <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
                     </svg>
                   ) : (
-                    <CalendarDays
-                      className="h-[18px] w-[18px] shrink-0"
-                      aria-hidden="true"
-                    />
+                    <span className="material-symbols-outlined text-[18px]">event</span>
                   );
 
                 if (isCalendlyAction) {
