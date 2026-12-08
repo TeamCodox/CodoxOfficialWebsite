@@ -17,7 +17,7 @@ export function ProjectCard({ project }) {
       style={{ perspective: "1800px" }}
     >
       <article
-        className="project-card relative isolate flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0c0c0c]/95 p-4 sm:p-5 lg:p-6 backdrop-blur-xl transition-all duration-500 ease-out group-hover:border-white/20 group-hover:shadow-[0_18px_45px_rgba(0,0,0,0.55)]"
+        className="project-card relative isolate flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0c0c0c]/95 p-4 sm:p-5 lg:p-6 md:backdrop-blur-xl transition-all duration-500 ease-out group-hover:border-white/20 group-hover:shadow-[0_18px_45px_rgba(0,0,0,0.55)]"
         style={{
           transform: "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
           transformStyle: "preserve-3d",

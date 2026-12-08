@@ -106,7 +106,7 @@ export default function TeamSection() {
                 }}
               >
                 <div
-                  className={`team-card relative aspect-[4/5] min-h-[360px] sm:min-h-[390px] max-h-[460px] w-full backdrop-blur-xl bg-white/5 border rounded-2xl transition-all duration-700 ease-out overflow-hidden flex flex-col motion-reduce:transition-none ${
+                  className={`team-card relative aspect-[4/5] min-h-[360px] sm:min-h-[390px] max-h-[460px] w-full md:backdrop-blur-xl bg-white/5 border rounded-2xl transition-all duration-700 ease-out overflow-hidden flex flex-col motion-reduce:transition-none ${
                     isRevealed
                       ? "border-white/25"
                       : "border-white/10 group-hover:border-white/25 group-focus-within:border-white/25"

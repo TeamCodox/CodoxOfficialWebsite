@@ -32,7 +32,7 @@ export default function FaqSection() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-6">
           <aside className="md:col-span-4">
-            <div className="group/contact relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] md:p-7">
+            <div className="group/contact relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.035] to-white/[0.015] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.1)] md:p-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/[0.12] blur-3xl transition-opacity duration-500 group-hover/contact:opacity-100"

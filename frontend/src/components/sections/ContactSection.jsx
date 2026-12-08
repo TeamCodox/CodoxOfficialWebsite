@@ -129,7 +129,7 @@ export default function ContactSection() {
 
           <div className="grid grid-cols-1 gap-8 relative z-10">
             <div
-              className="group/connect relative overflow-hidden rounded-3xl border border-primary/20 bg-[#0a0a0a] backdrop-blur-2xl p-5 sm:p-7 md:p-8 transition-all hover:border-primary/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(173,198,255,0.15)] duration-500"
+              className="group/connect relative overflow-hidden rounded-3xl border border-primary/20 bg-[#0a0a0a] md:backdrop-blur-2xl p-5 sm:p-7 md:p-8 transition-all hover:border-primary/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(173,198,255,0.15)] duration-500"
               style={{ animationDuration: "8s" }}
             >
               <div
