@@ -1002,20 +1002,62 @@ dialog.pricing-modal-dialog[data-closing] .pricing-modal-card {
     backdrop-filter: none !important;
   }
 
-  [class*="blur-"]:not([class*="backdrop-blur"]) {
+  [class*="blur-"]:not([class*="backdrop-blur"]):not(.portfolio-mobile-glow) {
     filter: none !important;
     -webkit-mask-image: radial-gradient(
       ellipse at center,
-      #000 30%,
-      #000 45%,
-      transparent 82%
+      #000 20%,
+      rgba(0, 0, 0, 0.7) 55%,
+      transparent 100%
     );
     mask-image: radial-gradient(
       ellipse at center,
-      #000 30%,
-      #000 45%,
-      transparent 82%
+      #000 20%,
+      rgba(0, 0, 0, 0.7) 55%,
+      transparent 100%
     );
+  }
+
+  .portfolio-mobile-glow {
+    filter: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .portfolio-mobile-glow--hero-left {
+    background: radial-gradient(
+      circle,
+      rgba(173, 198, 255, 0.12) 0%,
+      rgba(173, 198, 255, 0.04) 55%,
+      transparent 100%
+    ) !important;
+  }
+
+  .portfolio-mobile-glow--hero-right {
+    background: radial-gradient(
+      circle,
+      rgba(173, 198, 255, 0.16) 0%,
+      rgba(173, 198, 255, 0.05) 55%,
+      transparent 100%
+    ) !important;
+  }
+
+  .portfolio-mobile-glow--cta-left {
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.025) 55%,
+      transparent 100%
+    ) !important;
+  }
+
+  .portfolio-mobile-glow--cta-right {
+    background: radial-gradient(
+      circle,
+      rgba(173, 198, 255, 0.2) 0%,
+      rgba(173, 198, 255, 0.07) 55%,
+      transparent 100%
+    ) !important;
   }
 
   .service-panel-enter {

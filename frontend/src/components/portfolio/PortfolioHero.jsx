@@ -39,15 +39,19 @@ export default function PortfolioHero({ isLoading: propLoading }) {
         />
 
         <div
-          className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[min(780px,95vw)] h-[420px] rounded-full blur-[130px] opacity-40"
+          className="portfolio-mobile-glow absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[min(780px,95vw)] h-[420px] rounded-full blur-[130px] opacity-40"
           style={{
             background:
               "radial-gradient(circle, rgba(173,198,255,0.22) 0%, rgba(120,119,198,0.10) 45%, transparent 75%)",
           }}
         />
 
-        <div className="absolute -top-[18%] -left-[10%] w-[42%] h-[42%] rounded-full bg-primary/15 blur-[130px]" />
-        <div className="absolute -bottom-[22%] -right-[10%] w-[55%] h-[55%] rounded-full bg-primary/20 blur-[140px]" />
+        <div
+          className="portfolio-mobile-glow portfolio-mobile-glow--hero-left absolute -top-[18%] -left-[10%] w-[42%] h-[42%] rounded-full bg-primary/15 blur-[130px]"
+        />
+        <div
+          className="portfolio-mobile-glow portfolio-mobile-glow--hero-right absolute -bottom-[22%] -right-[10%] w-[55%] h-[55%] rounded-full bg-primary/20 blur-[140px]"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/40 via-transparent to-[#0e0e0e]" />
       </div>
 

@@ -105,12 +105,12 @@ export default function PortfolioCta({
 
       <div
         aria-hidden="true"
-        className="cta-anim pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-white/[0.07] blur-[100px]"
+        className="portfolio-mobile-glow portfolio-mobile-glow--cta-left cta-anim pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-white/[0.07] blur-[100px]"
         style={{ animation: "cta-float 9s ease-in-out infinite" }}
       />
       <div
         aria-hidden="true"
-        className="cta-anim pointer-events-none absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-primary/20 blur-[110px]"
+        className="portfolio-mobile-glow portfolio-mobile-glow--cta-right cta-anim pointer-events-none absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-primary/20 blur-[110px]"
         style={{ animation: "cta-float 11s ease-in-out infinite reverse" }}
       />
 
