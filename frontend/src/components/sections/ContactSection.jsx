@@ -200,7 +200,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-primary/10 blur-[100px] rounded-full group-hover/connect:bg-primary/25 transition-all duration-1000" />
+              <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-primary/10 blur-[32px] md:blur-[100px] rounded-full group-hover/connect:bg-primary/25 transition-all duration-1000" />
             </div>
           </div>
         </div>
