@@ -8,6 +8,7 @@ const RESTITUTION = 0.8;
 const DAMPING = 0.35;
 const MAX_SPEED = 2500;
 const IDLE_DRIFT = 18;
+const MOBILE_QUERY = "(max-width: 767px)";
 
 function getInitialPosition(area, anchor, size) {
   const width = area.clientWidth;
@@ -31,12 +32,14 @@ export default function LiquidGlassMagnifier({
   areaRef,
   anchorRef,
   size = 160,
+  mobileSize = 112,
   className = "",
 }) {
   const lensRef = useRef(null);
   const physics = useRef({
     x: 0,
     y: 0,
+    size,
     vx: 0,
     vy: 0,
     dragging: false,
@@ -58,7 +61,15 @@ export default function LiquidGlassMagnifier({
     const positionLens = () => {
       const area = areaRef.current;
       if (!area) return;
-      const { x, y } = getInitialPosition(area, anchorRef?.current, size);
+      const lensSize = window.matchMedia(MOBILE_QUERY).matches
+        ? mobileSize
+        : size;
+      if (lensRef.current) {
+        lensRef.current.style.width = `${lensSize}px`;
+        lensRef.current.style.height = `${lensSize}px`;
+      }
+      physics.current.size = lensSize;
+      const { x, y } = getInitialPosition(area, anchorRef?.current, lensSize);
       physics.current.x = x;
       physics.current.y = y;
       physics.current.positioned = true;
@@ -80,7 +91,7 @@ export default function LiquidGlassMagnifier({
       window.removeEventListener("resize", positionLens);
       resizeObserver?.disconnect();
     };
-  }, [areaRef, anchorRef, size]);
+  }, [areaRef, anchorRef, mobileSize, size]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -100,15 +111,21 @@ export default function LiquidGlassMagnifier({
           const { x, y } = getInitialPosition(
             area,
             anchorRef?.current,
-            size
+            current.size
           );
           current.x = x;
           current.y = y;
           current.positioned = true;
         }
 
-        const maxX = Math.max(MARGIN, area.clientWidth - size - MARGIN);
-        const maxY = Math.max(MARGIN, area.clientHeight - size - MARGIN);
+        const maxX = Math.max(
+          MARGIN,
+          area.clientWidth - current.size - MARGIN
+        );
+        const maxY = Math.max(
+          MARGIN,
+          area.clientHeight - current.size - MARGIN
+        );
 
         if (!reduceMotion) {
           current.vx += Math.sin(now / 1700 + 1) * IDLE_DRIFT * delta;
@@ -142,7 +159,7 @@ export default function LiquidGlassMagnifier({
 
     animationFrame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animationFrame);
-  }, [areaRef, anchorRef, size]);
+  }, [areaRef, anchorRef]);
 
   const startDrag = (event) => {
     if (event.button !== undefined && event.button !== 0) return;
@@ -164,8 +181,8 @@ export default function LiquidGlassMagnifier({
     const area = areaRef.current;
     if (!area) return;
     const rect = area.getBoundingClientRect();
-    const maxX = Math.max(MARGIN, rect.width - size - MARGIN);
-    const maxY = Math.max(MARGIN, rect.height - size - MARGIN);
+    const maxX = Math.max(MARGIN, rect.width - current.size - MARGIN);
+    const maxY = Math.max(MARGIN, rect.height - current.size - MARGIN);
     current.x = Math.max(
       MARGIN,
       Math.min(maxX, event.clientX - rect.left - current.offsetX)
@@ -235,7 +252,7 @@ export default function LiquidGlassMagnifier({
         className="h-full w-full border border-white/35 shadow-[0_16px_48px_rgba(0,0,0,0.45),0_0_30px_rgba(173,198,255,0.12),inset_0_1px_0_rgba(255,255,255,0.55)]"
       >
         <div className="absolute inset-2.5 rounded-full border border-white/15" />
-        <div className="absolute left-[30px] top-[22px] h-[46px] w-[72px] rotate-[-28deg] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.42),rgba(255,255,255,0.06)_58%,transparent_68%)] blur-[1px]" />
+        <div className="absolute left-[19%] top-[14%] h-[29%] w-[45%] rotate-[-28deg] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.42),rgba(255,255,255,0.06)_58%,transparent_68%)] blur-[1px]" />
       </LiquidGlass>
     </div>
   );
