@@ -203,7 +203,7 @@ function MobileTestimonialsCarousel({ items }) {
         tabIndex={0}
         role="group"
         aria-label="Testimonials"
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.125rem,calc((100vw-min(80vw,360px))/2))] py-2 touch-pan-x focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.125rem,calc((100vw-min(80vw,360px))/2))] py-2 touch-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {items.map((item, idx) => (
           <div
