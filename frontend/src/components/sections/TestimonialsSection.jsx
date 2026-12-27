@@ -203,7 +203,7 @@ function MobileTestimonialsCarousel({ items }) {
         tabIndex={0}
         role="group"
         aria-label="Testimonials"
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.125rem,calc((100vw-min(80vw,360px))/2))] py-2 touch-pan-x focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.125rem,calc((100vw-min(80vw,360px))/2))] py-2 touch-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {items.map((item, idx) => (
           <div
@@ -299,8 +299,8 @@ export default function TestimonialsSection() {
     >
       {/* Background ambient lighting */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] bg-[radial-gradient(circle_at_center,rgba(173,198,255,0.15)_0%,transparent_70%)] blur-[100px] duration-[8s] ease-in-out infinite" />
-        <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[80%] bg-[radial-gradient(circle_at_center,rgba(173,198,255,0.12)_0%,transparent_70%)] blur-[100px] duration-[10s] ease-in-out infinite delay-1000" />
+        <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] bg-[radial-gradient(circle_at_center,rgba(173,198,255,0.15)_0%,transparent_70%)] blur-[32px] md:blur-[100px] duration-[8s] ease-in-out infinite" />
+        <div className="absolute -top-[20%] -right-[10%] w-[60%] h-[80%] bg-[radial-gradient(circle_at_center,rgba(173,198,255,0.12)_0%,transparent_70%)] blur-[32px] md:blur-[100px] duration-[10s] ease-in-out infinite delay-1000" />
       </div>
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />

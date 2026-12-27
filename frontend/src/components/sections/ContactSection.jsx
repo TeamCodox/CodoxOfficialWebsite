@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
 import { SectionBadge, TurnstileWidget } from "../ui";
 import { CONTACT_INFO, CONTACT_SOCIALS } from "../../constants/contact";
 import { SERVICES } from "../../constants/services";
@@ -200,7 +200,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-primary/10 blur-[100px] rounded-full group-hover/connect:bg-primary/25 transition-all duration-1000" />
+              <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-primary/10 blur-[32px] md:blur-[100px] rounded-full group-hover/connect:bg-primary/25 transition-all duration-1000" />
             </div>
           </div>
         </div>
@@ -296,7 +296,7 @@ export default function ContactSection() {
                     required
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full min-h-[48px] bg-[#141414] border border-white/10 p-3.5 sm:p-4 md:p-5 rounded-xl text-white focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
+                    className="w-full min-h-[48px] appearance-none bg-[#141414] border border-white/10 p-3.5 pr-12 sm:p-4 sm:pr-12 md:p-5 md:pr-12 rounded-xl text-white focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md text-base sm:text-lg hover:border-white/20 duration-300"
                   >
                     {SERVICES.map((item) => (
                       <option key={item.slug} value={item.title}>
@@ -305,6 +305,10 @@ export default function ContactSection() {
                     ))}
                     <option value="Other">Other</option>
                   </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary/70"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
 

@@ -9,8 +9,8 @@ export default function LegalHero({ metadata = LEGAL_DOCUMENTS.privacy.metadata 
       className="relative flex min-h-[380px] sm:min-h-[420px] items-center overflow-hidden bg-[#0e0e0e] px-margin-mobile pt-28 pb-16 sm:pt-32 sm:pb-20 md:py-24 md:pt-36 md:px-margin-desktop"
       style={{ backgroundColor: "rgb(14, 14, 14)" }}
     >
-      <div className="pointer-events-none absolute -bottom-32 -right-32 z-0 h-[800px] w-[800px] rounded-full bg-primary/15 opacity-60 blur-[120px]" />
-      <div className="pointer-events-none absolute -top-12 left-0 z-0 h-[600px] w-[600px] rounded-full bg-primary/25 opacity-45 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 z-0 h-[800px] w-[800px] rounded-full bg-primary/15 opacity-60 blur-[32px] md:blur-[120px]" />
+      <div className="pointer-events-none absolute -top-12 left-0 z-0 h-[600px] w-[600px] rounded-full bg-primary/25 opacity-45 blur-[32px] md:blur-[120px]" />
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-[0.22]"
         style={{

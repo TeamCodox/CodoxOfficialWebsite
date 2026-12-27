@@ -16,7 +16,7 @@ export default function ServiceProcess() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-primary/[0.07] blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-primary/[0.07] blur-[32px] md:blur-[120px]"
       />
       <div
         aria-hidden="true"

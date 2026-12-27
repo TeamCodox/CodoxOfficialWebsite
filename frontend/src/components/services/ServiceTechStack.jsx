@@ -335,7 +335,7 @@ export default function ServiceTechStack({
     <section className="relative overflow-hidden bg-[#000000] px-margin-mobile py-20 md:px-margin-desktop md:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-10 h-[480px] w-[min(500px,90vw)] -translate-x-1/2 rounded-full bg-white/[0.035] blur-[140px]"
+        className="pointer-events-none absolute left-1/2 top-10 h-[480px] w-[min(500px,90vw)] -translate-x-1/2 rounded-full bg-white/[0.035] blur-[40px] md:blur-[140px]"
       />
       <div
         aria-hidden="true"
